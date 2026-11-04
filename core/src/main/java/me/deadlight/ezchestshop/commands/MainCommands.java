@@ -1,5 +1,4 @@
 package me.deadlight.ezchestshop.commands;
-import com.palmergames.bukkit.towny.utils.ShopPlotUtil;
 import me.deadlight.ezchestshop.data.Config;
 import me.deadlight.ezchestshop.data.DatabaseManager;
 import me.deadlight.ezchestshop.data.LanguageManager;
@@ -13,7 +12,6 @@ import me.deadlight.ezchestshop.utils.objects.ShopSettings;
 import me.deadlight.ezchestshop.utils.Utils;
 import me.deadlight.ezchestshop.utils.worldguard.FlagRegistry;
 import me.deadlight.ezchestshop.utils.worldguard.WorldGuardUtils;
-import me.mrCookieSlime.Slimefun.api.BlockStorage;
 import org.bukkit.*;
 import org.bukkit.block.*;
 import org.bukkit.command.Command;
@@ -287,14 +285,6 @@ public class MainCommands implements CommandExecutor, TabCompleter {
 
         if (target != null && target.getType() != Material.AIR) {
             BlockState blockState = target.getState();
-            //slimefun check
-            if (EzChestShop.slimefun) {
-                boolean sfresult = BlockStorage.hasBlockInfo(target.getLocation());
-                if (sfresult) {
-                    player.sendMessage(lm.slimeFunBlockNotSupported());
-                    return;
-                }
-            }
 
             if (EzChestShop.worldguard) {
                 if (!WorldGuardUtils.queryStateFlag(FlagRegistry.CREATE_SHOP, player)) {
@@ -308,18 +298,6 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                 if (Utils.isApplicableContainer(target)) {
 
                     if (checkIfLocation(target.getLocation(), player)) {
-
-                    if (EzChestShop.towny && Config.towny_integration_shops_only_in_shop_plots) {
-                        if (!ShopPlotUtil.isShopPlot(target.getLocation())) {
-                            player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
-                            return;
-                        }
-                        if (!(ShopPlotUtil.doesPlayerOwnShopPlot(player, target.getLocation()) ||
-                                ShopPlotUtil.doesPlayerHaveAbilityToEditShopPlot(player, target.getLocation()))) {
-                            player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
-                            return;
-                        }
-                    }
                     TileState state = (TileState) blockState;
 
                     PersistentDataContainer container = state.getPersistentDataContainer();
@@ -330,7 +308,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     //item (String) (itemstack)
 
                     //already a shop
-                    if (container.has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING) || ifItsADoubleChestShop(target) != null) {
+                    if (container.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING) || ifItsADoubleChestShop(target) != null) {
 
                         player.sendMessage(lm.alreadyAShop());
 
@@ -362,18 +340,18 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                                     (sellprice == 0 ? 1 : (Config.settings_defaults_dsell ? 1 : 0))
                                     : (Config.settings_defaults_dsell ? 1 : 0);
 
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING, player.getUniqueId().toString());
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "buy"), PersistentDataType.DOUBLE, buyprice);
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "sell"), PersistentDataType.DOUBLE, sellprice);
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING, player.getUniqueId().toString());
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"), PersistentDataType.DOUBLE, buyprice);
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"), PersistentDataType.DOUBLE, sellprice);
                             //add new settings data later
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER, Config.settings_defaults_transactions ? 1 : 0);
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"), PersistentDataType.INTEGER, isDbuy);
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "dsell"), PersistentDataType.INTEGER, isDSell);
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING, "none");
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"), PersistentDataType.INTEGER, Config.settings_defaults_shareprofits ? 1 : 0);
-                            //container.set(new NamespacedKey(EzChestShop.getPlugin(), "trans"), PersistentDataType.STRING, "none");
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"), PersistentDataType.INTEGER, 0);
-                            container.set(new NamespacedKey(EzChestShop.getPlugin(), "rotation"), PersistentDataType.STRING, Config.settings_defaults_rotation);
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER, Config.settings_defaults_transactions ? 1 : 0);
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER, isDbuy);
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER, isDSell);
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING, "none");
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER, Config.settings_defaults_shareprofits ? 1 : 0);
+                            //container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("trans"), PersistentDataType.STRING, "none");
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"), PersistentDataType.INTEGER, 0);
+                            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING, Config.settings_defaults_rotation);
 
 
 
@@ -434,20 +412,20 @@ public class MainCommands implements CommandExecutor, TabCompleter {
             }
             //is the owner remove it
             PersistentDataContainer container = ((TileState) blockState).getPersistentDataContainer();
-            container.remove(new NamespacedKey(EzChestShop.getPlugin(), "owner"));
-            container.remove(new NamespacedKey(EzChestShop.getPlugin(), "buy"));
-            container.remove(new NamespacedKey(EzChestShop.getPlugin(), "sell"));
-            container.remove(new NamespacedKey(EzChestShop.getPlugin(), "item"));
+            container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"));
+            container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"));
+            container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"));
+            container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("item"));
             //add new settings data later
             try {
-                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"));
-                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"));
-                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "dsell"));
-                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "admins"));
-                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"));
-                //container.remove(new NamespacedKey(EzChestShop.getPlugin(), "trans"));
-                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"));
-                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "rotation"));
+                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"));
+                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"));
+                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"));
+                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"));
+                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"));
+                //container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("trans"));
+                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"));
+                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"));
                 //msgtoggle 0/1
                 //dbuy 0/1
                 //dsell 0/1
@@ -517,14 +495,14 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             if (adminString != null && !adminString.equalsIgnoreCase("none")) {
                                 List<String> adminList = Arrays.asList(adminString.split("@"));
                                 if (adminList != null && !adminList.isEmpty()) {
-                                    player.sendMessage(ChatColor.GREEN + "Admins:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + adminList.stream().map(s -> Bukkit.getOfflinePlayer(
+                                    player.sendMessage(ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + adminList.stream().map(s -> Bukkit.getOfflinePlayer(
                                             UUID.fromString(s)).getName()).collect(
                                             Collectors.joining("\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW)));
                                 } else {
-                                    player.sendMessage(ChatColor.GREEN + "Admins:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + lm.nobodyStatusAdmins());
+                                    player.sendMessage(ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + lm.nobodyStatusAdmins());
                                 }
                             }else {
-                                player.sendMessage(ChatColor.GREEN + "Admins:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + lm.nobodyStatusAdmins());
+                                player.sendMessage(ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + lm.nobodyStatusAdmins());
                             }
                         }
                     }
@@ -678,17 +656,17 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     "shareIncome", "shopdata", settings.isShareincome());
             db.setString("location", sloc,
                     "rotation", "shopdata", settings.getRotation());
-            container.set(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER,
+            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER,
                     settings.isMsgtoggle() ? 1 : 0);
-            container.set(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"), PersistentDataType.INTEGER,
+            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER,
                     settings.isDbuy() ? 1 : 0);
-            container.set(new NamespacedKey(EzChestShop.getPlugin(), "dsell"), PersistentDataType.INTEGER,
+            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER,
                     settings.isDsell() ? 1 : 0);
-            container.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING,
+            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING,
                     admins);
-            container.set(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"), PersistentDataType.INTEGER,
+            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER,
                     settings.isShareincome() ? 1 : 0);
-            container.set(new NamespacedKey(EzChestShop.getPlugin(), "rotation"), PersistentDataType.STRING,
+            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING,
                     settings.getRotation());
             ShopHologram shopHologram = ShopHologram.getHologram(blockState.getLocation(), player);
             shopHologram.updatePosition();
@@ -722,7 +700,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     case "toggle-message": {
                         db.setBool("location", sloc,
                                 "msgToggle", "shopdata", settings.isMsgtoggle());
-                        container.set(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER,
+                        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER,
                                 settings.isMsgtoggle() ? 1 : 0);
                         newSettings.setMsgtoggle(settings.isMsgtoggle());
                         break;
@@ -730,7 +708,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     case "toggle-buying": {
                         db.setBool("location", sloc,
                                 "buyDisabled", "shopdata", settings.isDbuy());
-                        container.set(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"), PersistentDataType.INTEGER,
+                        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER,
                                 settings.isDbuy() ? 1 : 0);
                         newSettings.setDbuy(settings.isDbuy());
                         ShopHologram.getHologram(blockState.getLocation(), player).updateDbuy();
@@ -739,7 +717,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     case "toggle-selling": {
                         db.setBool("location", sloc,
                                 "sellDisabled", "shopdata", settings.isDsell());
-                        container.set(new NamespacedKey(EzChestShop.getPlugin(), "dsell"), PersistentDataType.INTEGER,
+                        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER,
                                 settings.isDsell() ? 1 : 0);
                         newSettings.setDsell(settings.isDsell());
                         ShopHologram.getHologram(blockState.getLocation(), player).updateDsell();
@@ -749,7 +727,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                         String admins = settings.getAdmins() == null ? "none" : settings.getAdmins();
                         db.setString("location", sloc,
                                 "admins", "shopdata", admins);
-                        container.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING,
+                        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING,
                                 admins);
                         newSettings.setAdmins(settings.getAdmins());
                         break;
@@ -757,7 +735,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     case "toggle-shared-income": {
                         db.setBool("location", sloc,
                                 "shareIncome", "shopdata", settings.isShareincome());
-                        container.set(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"), PersistentDataType.INTEGER,
+                        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER,
                                 settings.isShareincome() ? 1 : 0);
                         newSettings.setShareincome(settings.isShareincome());
                         break;
@@ -765,7 +743,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     case "change-rotation": {
                         db.setString("location", sloc,
                                 "rotation", "shopdata", settings.getRotation());
-                        container.set(new NamespacedKey(EzChestShop.getPlugin(), "rotation"), PersistentDataType.STRING,
+                        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING,
                                 settings.getRotation());
                         ShopHologram.getHologram(blockState.getLocation(), player).updatePosition();
                         newSettings.setRotation(settings.getRotation());
@@ -792,7 +770,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     settings.setDbuy(data.equals("") ? !settings.isDbuy() : data.equals("true"));
                     db.setBool("location", sloc,
                             "buyDisabled", "shopdata", settings.isDbuy());
-                    container.set(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"), PersistentDataType.INTEGER,
+                    container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER,
                             settings.isDbuy() ? 1: 0);
                     if (settings.isDbuy()) {
                         player.sendMessage(lm.disableBuyingOnInChat());
@@ -805,7 +783,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     settings.setDsell(data.equals("") ? !settings.isDsell() : data.equals("true"));
                     db.setBool("location", sloc,
                             "sellDisabled", "shopdata", settings.isDsell());
-                    container.set(new NamespacedKey(EzChestShop.getPlugin(), "dsell"), PersistentDataType.INTEGER,
+                    container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER,
                             settings.isDsell() ? 1 : 0);
                     if (settings.isDsell()) {
                         player.sendMessage(lm.disableSellingOnInChat());
@@ -823,8 +801,8 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                         List<UUID> oldData = (settings.getAdmins() == null || settings.getAdmins().equals("none")) ? new ArrayList<>() :
                                 new ArrayList<>(Arrays.asList(settings.getAdmins().split("@")))
                                         .stream().map(UUID::fromString).collect(Collectors.toList());
-                        List<UUID> newPlayers = Arrays.asList(data.split(",")).stream().map(p -> Bukkit.getOfflinePlayer(p))
-                                .filter(p -> p.hasPlayedBefore()).map(p -> p.getUniqueId()).filter(id -> !oldData.contains(id)).collect(Collectors.toList());
+                        List<UUID> newPlayers = Arrays.asList(data.split(",")).stream().map(p -> me.deadlight.ezchestshop.integrations.KokonutNames.resolve(p).orElse(null))
+                                .filter(Objects::nonNull).map(p -> p.getUniqueId()).filter(id -> !oldData.contains(id)).collect(Collectors.toList());
                         String newData = newPlayers.stream().map(s -> s.toString()).collect(Collectors.joining("@"));
                         if (newData != null && !newData.equalsIgnoreCase("")) {
                             if (!newPlayers.contains(player.getUniqueId())) {
@@ -849,8 +827,8 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                         data = data.replace("-", "");
                         List<String> oldData = (settings.getAdmins() == null || settings.getAdmins().equalsIgnoreCase("none"))
                                 ? new ArrayList<>() : new ArrayList<>(Arrays.asList(settings.getAdmins().split("@")));
-                        List<UUID> newPlayers= new ArrayList<>(Arrays.asList(data.split(",")).stream().map(p -> Bukkit.getOfflinePlayer(p))
-                                .filter(p -> p.hasPlayedBefore()).map(p -> p.getUniqueId()).collect(Collectors.toList()));
+                        List<UUID> newPlayers= new ArrayList<>(Arrays.asList(data.split(",")).stream().map(p -> me.deadlight.ezchestshop.integrations.KokonutNames.resolve(p).orElse(null))
+                                .filter(Objects::nonNull).map(p -> p.getUniqueId()).collect(Collectors.toList()));
                         if (newPlayers != null && !newPlayers.isEmpty()) {
                             List<String> newData = newPlayers.stream().map(p -> p.toString()).collect(Collectors.toList());
                             oldData.removeAll(newData);
@@ -875,14 +853,14 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     String admins = settings.getAdmins() == null ? "none" : settings.getAdmins();
                     db.setString("location", sloc,
                             "admins", "shopdata", admins);
-                    container.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING,
+                    container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING,
                             admins);
                     break;
                 case TOGGLE_MSG:
                     settings.setMsgtoggle(!settings.isMsgtoggle());
                     db.setBool("location", sloc,
                             "msgToggle", "shopdata", settings.isMsgtoggle());
-                    container.set(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER,
+                    container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER,
                             settings.isMsgtoggle() ? 1 : 0);
                     if (settings.isMsgtoggle()) {
                         player.sendMessage(lm.toggleTransactionMessageOnInChat());
@@ -894,7 +872,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     settings.setShareincome(!settings.isShareincome());
                     db.setBool("location", sloc,
                             "shareIncome", "shopdata", settings.isShareincome());
-                    container.set(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"), PersistentDataType.INTEGER,
+                    container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER,
                             settings.isShareincome() ? 1 : 0);
                     if (settings.isShareincome()) {
                         player.sendMessage(lm.sharedIncomeOnInChat());
@@ -906,7 +884,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     settings.setRotation(Utils.rotations.contains(data) ? data : Utils.getNextRotation(settings.getRotation()));
                     db.setString("location", sloc,
                             "rotation", "shopdata", settings.getRotation());
-                    container.set(new NamespacedKey(EzChestShop.getPlugin(), "rotation"), PersistentDataType.STRING,
+                    container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING,
                             settings.getRotation());
                     player.sendMessage(lm.rotateHologramInChat(settings.getRotation()));
                     ShopHologram.getHologram(blockState.getLocation(), player).updatePosition();
@@ -959,7 +937,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                 Chest leftchest = (Chest) doubleChest.getLeftSide();
                 Chest rightchest = (Chest) doubleChest.getRightSide();
 
-                if (leftchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING) || rightchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+                if (leftchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING) || rightchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
                     Chest rightone = null;
 
@@ -979,13 +957,6 @@ public class MainCommands implements CommandExecutor, TabCompleter {
     private BlockState getLookedAtBlockStateIfOwner(Player player, boolean sendErrors, boolean isCreateOrRemove, Block target) {
         if (target != null && target.getType() != Material.AIR) {
             BlockState blockState = target.getState();
-            if (EzChestShop.slimefun) {
-                boolean sfresult = BlockStorage.hasBlockInfo(blockState.getBlock().getLocation());
-                if (sfresult) {
-                    player.sendMessage(lm.slimeFunBlockNotSupported());
-                    return null;
-                }
-            }
             if (blockState instanceof TileState) {
 
                 if (Utils.isApplicableContainer(target)) {
@@ -1010,7 +981,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                         PersistentDataContainer container = ((TileState) blockState).getPersistentDataContainer();
                         Chest chkIfDCS = ifItsADoubleChestShop(target);
 
-                        if (container.has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING) || chkIfDCS != null) {
+                        if (container.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING) || chkIfDCS != null) {
 
                             if (chkIfDCS != null) {
                                 BlockState newBlockState = chkIfDCS.getBlock().getState();
@@ -1018,7 +989,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             }
 
 
-                            String owner = Bukkit.getOfflinePlayer(UUID.fromString(container.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING))).getName();
+                            String owner = Bukkit.getOfflinePlayer(UUID.fromString(container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING))).getName();
 
                             if (player.getName().equalsIgnoreCase(owner)) {
                                 return blockState;
@@ -1057,8 +1028,8 @@ public class MainCommands implements CommandExecutor, TabCompleter {
             Chest leftchest = (Chest) doubleChest.getLeftSide();
             Chest rightchest = (Chest) doubleChest.getRightSide();
 
-            if (leftchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)
-                    || rightchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+            if (leftchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)
+                    || rightchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
 
                 if (!leftchest.getPersistentDataContainer().isEmpty()) {

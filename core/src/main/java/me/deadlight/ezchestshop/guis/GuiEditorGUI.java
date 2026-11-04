@@ -6,7 +6,7 @@ import me.deadlight.ezchestshop.data.gui.ContainerGui;
 import me.deadlight.ezchestshop.data.gui.ContainerGuiItem;
 import me.deadlight.ezchestshop.data.gui.GuiData;
 import me.deadlight.ezchestshop.EzChestShop;
-import me.deadlight.ezchestshop.listeners.UpdateChecker;
+import me.deadlight.ezchestshop.listeners.GuiLayoutChecker;
 import me.deadlight.ezchestshop.utils.Utils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.ChatColor;
@@ -34,9 +34,17 @@ public class GuiEditorGUI {
     public static HashMap<Player, Boolean> guiItemSelector = new HashMap<>();
     public static HashMap<Player, String> guiItemMover = new HashMap<>();
 
+    private static String guiTitle(GuiData.GuiType type) {
+        return switch (type) {
+            case SHOP_GUI -> "상점 화면";
+            case SHOP_SETTINGS -> "상점 설정";
+            case TRANSACTION_LOGS -> "거래 기록";
+            case HOLOGRAM_MESSAGES_MANAGER -> "상자 위 문구";
+        };
+    }
     public void showGuiEditorOverview(Player player) {
 
-        Gui gui = Gui.gui().rows(3).title(Component.text(ChatColor.AQUA + "Gui Editor")).create();
+        Gui gui = Gui.gui().rows(3).title(Component.text(ChatColor.AQUA + "화면 편집기")).create();
         gui.setDefaultClickAction(event -> event.setCancelled(true));
         gui.getFiller().fill(ContainerGui.getDefaultBackground());
         AtomicInteger i = new AtomicInteger();
@@ -57,7 +65,7 @@ public class GuiEditorGUI {
                     item = new ItemStack(Material.CHEST);
             }
             ItemMeta meta = item.getItemMeta();
-            meta.setDisplayName(ChatColor.YELLOW + Utils.capitalizeFirstSplit(type.toString()));
+            meta.setDisplayName(ChatColor.YELLOW + guiTitle(type));
             item.setItemMeta(meta);
             GuiItem GuiItem = new GuiItem(item, event -> {
                 event.setCancelled(true);
@@ -78,49 +86,49 @@ public class GuiEditorGUI {
         FileConfiguration config = GuiData.getConfig();
         ContainerGui container = GuiData.getViaType(type);
 
-        Gui gui = Gui.gui().rows(4).title(Component.text(ChatColor.AQUA + Utils.capitalizeFirstSplit(type.toString()) + "Settings")).create();
+        Gui gui = Gui.gui().rows(4).title(Component.text(ChatColor.AQUA + guiTitle(type) + " 설정")).create();
         gui.setDefaultClickAction(event -> event.setCancelled(true));
         gui.getFiller().fill(ContainerGui.getDefaultBackground());
 
         // Items:
         ItemStack itemsInfo = new ItemStack(Material.PAPER);
         ItemMeta itemsInfoMeta = itemsInfo.getItemMeta();
-        itemsInfoMeta.setDisplayName(ChatColor.YELLOW + "Modify the Items");
+        itemsInfoMeta.setDisplayName(ChatColor.YELLOW + "화면 항목 편집");
         itemsInfo.setItemMeta(itemsInfoMeta);
         gui.setItem(2, 3, new GuiItem(itemsInfo, event -> {
             event.setCancelled(true);
         }));
         ItemStack itemItem = new ItemStack(Material.CHEST);
         ItemMeta itemMeta = itemItem.getItemMeta();
-        itemMeta.setDisplayName(ChatColor.YELLOW + "Items: " + ChatColor.WHITE + container.getItemKeys().size());
-        itemMeta.setLore(Arrays.asList(ChatColor.YELLOW + "Click here to change the", ChatColor.YELLOW + "items in this gui"));
+        itemMeta.setDisplayName(ChatColor.YELLOW + "항목 수: " + ChatColor.WHITE + container.getItemKeys().size());
+        itemMeta.setLore(Arrays.asList(ChatColor.YELLOW + "클릭하여 변경하세요:", ChatColor.YELLOW + "화면의 항목"));
         itemItem.setItemMeta(itemMeta);
         gui.setItem(3, 3, new GuiItem(itemItem, event -> {
             event.setCancelled(true);
-            if (UpdateChecker.getGuiOverflow(type) == -1) {
+            if (GuiLayoutChecker.getGuiOverflow(type) == -1) {
                 showGuiInEditor(player, type);
             } else {
-                player.sendMessage(ChatColor.RED + "You have too many items in this gui, they are overflowing the rows! " +
-                        "You need at least " + UpdateChecker.getGuiOverflow(type) + " rows to fit all the items!");
+                player.sendMessage(ChatColor.RED + "화면 범위를 벗어나는 항목이 있습니다! " +
+                        "필요한 최소 줄 수: " + GuiLayoutChecker.getGuiOverflow(type) + "줄");
             }
         }));
 
         // Background:
         ItemStack backgroundInfo = new ItemStack(Material.PAPER);
         ItemMeta backgroundInfoMeta = backgroundInfo.getItemMeta();
-        backgroundInfoMeta.setDisplayName(ChatColor.YELLOW + "Modify the Background");
+        backgroundInfoMeta.setDisplayName(ChatColor.YELLOW + "배경 편집");
         backgroundInfo.setItemMeta(backgroundInfoMeta);
         gui.setItem(2, 5, new GuiItem(backgroundInfo, event -> {
             event.setCancelled(true);
         }));
         ItemStack backgroundItem = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
         ItemMeta backgroundItemMeta = backgroundItem.getItemMeta();
-        if (container.getBackground() != null) {backgroundItemMeta.setDisplayName(ChatColor.YELLOW + "Background: " + ChatColor.WHITE +
-                (config.isString(guiName + ".background") && config.getString(guiName + ".background").equals("default") ? "Default" : "Custom"));
+        if (container.getBackground() != null) {backgroundItemMeta.setDisplayName(ChatColor.YELLOW + "배경: " + ChatColor.WHITE +
+                (config.isString(guiName + ".background") && config.getString(guiName + ".background").equals("default") ? "Default" : "사용자 지정"));
         } else {
-            backgroundItemMeta.setDisplayName(ChatColor.YELLOW + "Background: " + ChatColor.WHITE + "None");
+            backgroundItemMeta.setDisplayName(ChatColor.YELLOW + "배경: " + ChatColor.WHITE + "없음");
         }
-        backgroundItemMeta.setLore(Arrays.asList(ChatColor.YELLOW + "Click here to change", ChatColor.YELLOW + "the background item"));
+        backgroundItemMeta.setLore(Arrays.asList(ChatColor.YELLOW + "클릭하여 변경", ChatColor.YELLOW + "배경 아이템"));
         backgroundItem.setItemMeta(backgroundItemMeta);
         gui.setItem(3, 5, new GuiItem(backgroundItem, event -> {
             event.setCancelled(true);
@@ -130,16 +138,16 @@ public class GuiEditorGUI {
         // Rows:
         ItemStack rowsInfo = new ItemStack(Material.PAPER);
         ItemMeta rowsInfoMeta = rowsInfo.getItemMeta();
-        rowsInfoMeta.setDisplayName(ChatColor.YELLOW + "Change the number of Rows");
+        rowsInfoMeta.setDisplayName(ChatColor.YELLOW + "화면 줄 수 변경");
         rowsInfo.setItemMeta(rowsInfoMeta);
         gui.setItem(2, 7, new GuiItem(rowsInfo, event -> {
             event.setCancelled(true);
         }));
         ItemStack rowsItem = new ItemStack(Material.RAIL);
         ItemMeta rowsItemMeta = rowsItem.getItemMeta();
-        rowsItemMeta.setDisplayName(ChatColor.YELLOW + "Rows: " + ChatColor.WHITE + container.getRows());
-        rowsItemMeta.setLore(Arrays.asList(ChatColor.YELLOW + "Click here to change", ChatColor.YELLOW + "the number of rows",
-                ChatColor.GRAY + "Left click to decrease", ChatColor.GRAY + "Right click to increase"));
+        rowsItemMeta.setDisplayName(ChatColor.YELLOW + "줄 수: " + ChatColor.WHITE + container.getRows());
+        rowsItemMeta.setLore(Arrays.asList(ChatColor.YELLOW + "클릭하여 변경", ChatColor.YELLOW + "the 줄 수",
+                ChatColor.GRAY + "왼쪽 클릭: 감소", ChatColor.GRAY + "오른쪽 클릭: 증가"));
         rowsItem.setItemMeta(rowsItemMeta);
         gui.setItem(3, 7, new GuiItem(rowsItem, event -> {
             event.setCancelled(true);
@@ -153,7 +161,7 @@ public class GuiEditorGUI {
                         e.printStackTrace();
                     }
                     showGuiSettingsEditor(player, type);
-                    new UpdateChecker().resetGuiCheck();
+                    new GuiLayoutChecker().resetGuiCheck();
                 }
             } else if (event.isLeftClick()) {
                 if (container.getRows() > 1) {
@@ -165,7 +173,7 @@ public class GuiEditorGUI {
                         e.printStackTrace();
                     }
                     showGuiSettingsEditor(player, type);
-                    new UpdateChecker().resetGuiCheck();
+                    new GuiLayoutChecker().resetGuiCheck();
                 }
             }
         }));
@@ -173,7 +181,7 @@ public class GuiEditorGUI {
         // Back:
         ItemStack back = new ItemStack(Material.ARROW);
         ItemMeta backMeta = back.getItemMeta();
-        backMeta.setDisplayName(ChatColor.RED + "Back");
+        backMeta.setDisplayName(ChatColor.RED + "돌아가기");
         back.setItemMeta(backMeta);
         gui.setItem(4, 1, new GuiItem(back, event -> {
             event.setCancelled(true);
@@ -189,18 +197,18 @@ public class GuiEditorGUI {
         FileConfiguration config = GuiData.getConfig();
         ContainerGui container = GuiData.getViaType(type);
 
-        Gui gui = Gui.gui().rows(container.getRows()).title(Component.text(ChatColor.AQUA + Utils.capitalizeFirstSplit(type.toString()) + "Editor")).create();
+        Gui gui = Gui.gui().rows(container.getRows()).title(Component.text(ChatColor.AQUA + guiTitle(type) + " 편집")).create();
         gui.setDefaultClickAction(event -> event.setCancelled(true));
         GuiItem filler = container.getBackground();
         ItemStack fillerItem = new ItemStack(filler.getItemStack().clone());
         if (fillerItem.getType() == Material.AIR) {
             fillerItem = new ItemStack(Material.BLACK_STAINED_GLASS, 1);
             ItemMeta materialMeta = fillerItem.getItemMeta();
-            materialMeta.setDisplayName(ChatColor.RED + "AIR");
+            materialMeta.setDisplayName(ChatColor.RED + "빈 칸");
             fillerItem.setItemMeta(materialMeta);
         }
         ItemMeta fillerMeta = fillerItem.getItemMeta();
-        fillerMeta.setLore(Arrays.asList(ChatColor.GRAY + "- Swap Hand click (F) to add", ChatColor.GRAY + "  a new (valid) item."));
+        fillerMeta.setLore(Arrays.asList(ChatColor.GRAY + "- F 키: 항목 추가", ChatColor.GRAY + "  새 항목을 선택하세요."));
         fillerItem.setItemMeta(fillerMeta);
         GuiItem fillerModified = new GuiItem(fillerItem, event -> event.setCancelled(true));
         gui.getFiller().fill(fillerModified);
@@ -234,11 +242,11 @@ public class GuiEditorGUI {
                 ContainerGuiItem cgi = container.getItem(key);
                 ItemStack item = new ItemStack(Material.CHEST);
                 ItemMeta meta = item.getItemMeta();
-                meta.setDisplayName(ChatColor.GOLD + "Shop Item");
-                meta.setLore(Arrays.asList(ChatColor.GRAY + "- Left click to modify", ChatColor.GRAY + "  this item!",
-                        ChatColor.GRAY + "- Drop click (Q) to remove", ChatColor.GRAY + "- Shift click to start moving",
-                        ChatColor.GRAY + "  click again to place the item.", ChatColor.GRAY + "- Swap Hand click (F) to add",
-                        ChatColor.GRAY + "  a new (valid) item."));
+                meta.setDisplayName(ChatColor.GOLD + "상점 아이템");
+                meta.setLore(Arrays.asList(ChatColor.GRAY + "- 왼쪽 클릭: 항목 편집", ChatColor.GRAY + "  항목 설정을 엽니다.",
+                        ChatColor.GRAY + "- Q 키: 항목 제거", ChatColor.GRAY + "- Shift 클릭: 이동 시작",
+                        ChatColor.GRAY + "  다시 클릭하여 배치합니다.", ChatColor.GRAY + "- F 키: 항목 추가",
+                        ChatColor.GRAY + "  새 항목을 선택하세요."));
                 item.setItemMeta(meta);
                 gui.setItem(cgi.getSlot(), new GuiItem(item, event -> {
                     event.setCancelled(true);
@@ -268,10 +276,10 @@ public class GuiEditorGUI {
                 ItemStack item = cgi.getItem().clone();
                 ItemMeta meta = item.getItemMeta();
                 meta.setDisplayName(ChatColor.YELLOW +Utils.capitalizeFirstSplit(key.replace("-", "_")));
-                meta.setLore(Arrays.asList(ChatColor.GRAY + "- Left click to modify", ChatColor.GRAY + "  this item!",
-                        ChatColor.GRAY + "- Drop click (Q) to remove", ChatColor.GRAY + "- Shift click to start moving",
-                        ChatColor.GRAY + "  click again to place the item.", ChatColor.GRAY + "- Swap Hand click (F) to add",
-                        ChatColor.GRAY + "  a new (valid) item."));
+                meta.setLore(Arrays.asList(ChatColor.GRAY + "- 왼쪽 클릭: 항목 편집", ChatColor.GRAY + "  항목 설정을 엽니다.",
+                        ChatColor.GRAY + "- Q 키: 항목 제거", ChatColor.GRAY + "- Shift 클릭: 이동 시작",
+                        ChatColor.GRAY + "  다시 클릭하여 배치합니다.", ChatColor.GRAY + "- F 키: 항목 추가",
+                        ChatColor.GRAY + "  새 항목을 선택하세요."));
                 item.setItemMeta(meta);
                 gui.setItem(cgi.getSlot(), new GuiItem(item, event -> {
                     event.setCancelled(true);
@@ -313,13 +321,13 @@ public class GuiEditorGUI {
                         return ChatColor.GRAY + "   " + ChatColor.GRAY + Utils.capitalizeFirstSplit(s.replace("-", "_"));
                     }
                 }).collect(Collectors.toList());
-                lore.add(0, ChatColor.RED + "Multiple Items in this spot!");
-                lore.add(1, ChatColor.GRAY + "- Right click to cycle through:");
+                lore.add(0, ChatColor.RED + "이 칸에 여러 항목이 있습니다!");
+                lore.add(1, ChatColor.GRAY + "- 오른쪽 클릭: 항목 전환");
                 lore.add("");
-                lore.addAll(Arrays.asList(ChatColor.GRAY + "- Left click to modify", ChatColor.GRAY + "  this item!",
-                        ChatColor.GRAY + "- Drop click (Q) to remove", ChatColor.GRAY + "- Shift click to start moving",
-                        ChatColor.GRAY + "  click again to place the item.", ChatColor.GRAY + "- Swap Hand click (F) to add",
-                        ChatColor.GRAY + "  a new (valid) item."));
+                lore.addAll(Arrays.asList(ChatColor.GRAY + "- 왼쪽 클릭: 항목 편집", ChatColor.GRAY + "  항목 설정을 엽니다.",
+                        ChatColor.GRAY + "- Q 키: 항목 제거", ChatColor.GRAY + "- Shift 클릭: 이동 시작",
+                        ChatColor.GRAY + "  다시 클릭하여 배치합니다.", ChatColor.GRAY + "- F 키: 항목 추가",
+                        ChatColor.GRAY + "  새 항목을 선택하세요."));
                 meta.setLore(lore);
                 item.setItemMeta(meta);
                 gui.setItem(slot, new GuiItem(item, event -> {
@@ -359,7 +367,7 @@ public class GuiEditorGUI {
         FileConfiguration config = GuiData.getConfig();
         ContainerGui container = GuiData.getViaType(type);
 
-        Gui gui = Gui.gui().rows(3).title(Component.text(ChatColor.AQUA + Utils.capitalizeFirstSplit(type.toString()) + "Item Editor")).create();
+        Gui gui = Gui.gui().rows(3).title(Component.text(ChatColor.AQUA + guiTitle(type) + "항목 편집")).create();
         gui.getFiller().fill(ContainerGui.getDefaultBackground());
 
         gui.setDefaultClickAction(event -> {
@@ -399,25 +407,25 @@ public class GuiEditorGUI {
         if (!material.hasItemMeta() && material.getType() == Material.AIR) {
             material = new ItemStack(Material.BLACK_STAINED_GLASS, 1);
             ItemMeta materialMeta = material.getItemMeta();
-            materialMeta.setDisplayName(ChatColor.RED + "AIR");
+            materialMeta.setDisplayName(ChatColor.RED + "빈 칸");
             material.setItemMeta(materialMeta);
         } else {
             ItemMeta materialMeta = material.getItemMeta();
-            materialMeta.setDisplayName(ChatColor.GOLD + "Material & Amount");
+            materialMeta.setDisplayName(ChatColor.GOLD + "아이템 종류 및 수량");
             material.setItemMeta(materialMeta);
         }
         ItemMeta materialMeta = material.getItemMeta();
         List<String> materialLore = new ArrayList<>();
-        materialLore.add(ChatColor.GRAY + "Material: " + ChatColor.YELLOW + material.getType().toString());
-        materialLore.add(ChatColor.GRAY + "Amount: " + ChatColor.YELLOW + material.getAmount());
+        materialLore.add(ChatColor.GRAY + "아이템 종류: " + ChatColor.YELLOW + material.getType().toString());
+        materialLore.add(ChatColor.GRAY + "수량: " + ChatColor.YELLOW + material.getAmount());
         if (guiItemSelector.containsKey(player)) {
-            materialLore.add(ChatColor.GRAY + "Click to change!");
+            materialLore.add(ChatColor.GRAY + "클릭하여 변경하세요!");
         } else {
-            materialLore.add(ChatColor.GREEN + "Click to select!");
+            materialLore.add(ChatColor.GREEN + "클릭하여 선택하세요!");
         }
         if (item.equals("background")) {
-            materialLore.add(ChatColor.GRAY + "Press Q to switch to and");
-            materialLore.add(ChatColor.GRAY + "between the default/air.");
+            materialLore.add(ChatColor.GRAY + "Q 키로 기본 배경과");
+            materialLore.add(ChatColor.GRAY + "빈 배경을 전환합니다.");
         }
         materialMeta.setLore(materialLore);
         material.setItemMeta(materialMeta);
@@ -449,10 +457,10 @@ public class GuiEditorGUI {
         boolean isEnchanted = (material.getEnchantments().size() > 0);
         ItemStack enchanted = new ItemStack(isEnchanted ? Material.ENCHANTED_BOOK : Material.BOOK);
         ItemMeta enchantedMeta = enchanted.getItemMeta();
-        enchantedMeta.setDisplayName(ChatColor.GOLD + "Enchanted");
+        enchantedMeta.setDisplayName(ChatColor.GOLD + "반짝임");
         List<String> enchantedLore = new ArrayList<>();
-        enchantedLore.add(ChatColor.GRAY + "Enchanted: " + ChatColor.YELLOW + "" + isEnchanted);
-        enchantedLore.add(ChatColor.GRAY + "Click to toggle");
+        enchantedLore.add(ChatColor.GRAY + "반짝임: " + ChatColor.YELLOW + "" + isEnchanted);
+        enchantedLore.add(ChatColor.GRAY + "클릭하여 전환");
         enchantedMeta.setLore(enchantedLore);
         enchanted.setItemMeta(enchantedMeta);
         gui.setItem(2, 6, new GuiItem(enchanted, event -> {
@@ -475,7 +483,7 @@ public class GuiEditorGUI {
         // Back:
         ItemStack back = new ItemStack(Material.ARROW);
         ItemMeta backMeta = back.getItemMeta();
-        backMeta.setDisplayName(ChatColor.RED + "Back");
+        backMeta.setDisplayName(ChatColor.RED + "돌아가기");
         back.setItemMeta(backMeta);
         gui.setItem(3, 1, new GuiItem(back, event -> {
             event.setCancelled(true);
@@ -495,7 +503,7 @@ public class GuiEditorGUI {
         FileConfiguration config = GuiData.getConfig();
         ContainerGui container = GuiData.getViaType(type);
 
-        PaginatedGui gui = Gui.paginated().rows(3).title(Component.text(ChatColor.AQUA + Utils.capitalizeFirstSplit(type.toString()) + "Item Adder")).create();
+        PaginatedGui gui = Gui.paginated().rows(3).title(Component.text(ChatColor.AQUA + guiTitle(type) + "항목 추가")).create();
         gui.getFiller().fillBottom(ContainerGui.getDefaultBackground());
 
         gui.setDefaultClickAction(event -> {
@@ -559,7 +567,7 @@ public class GuiEditorGUI {
         // Back:
         ItemStack back = new ItemStack(Material.DARK_OAK_DOOR);
         ItemMeta backMeta = back.getItemMeta();
-        backMeta.setDisplayName(ChatColor.RED + "Back");
+        backMeta.setDisplayName(ChatColor.RED + "돌아가기");
         back.setItemMeta(backMeta);
         gui.setItem(3, 1, new GuiItem(back, event -> {
             event.setCancelled(true);
@@ -569,7 +577,7 @@ public class GuiEditorGUI {
         // Prev
         ItemStack prev = new ItemStack(Material.ARROW);
         ItemMeta prevMeta = prev.getItemMeta();
-        prevMeta.setDisplayName(ChatColor.YELLOW + "Prev");
+        prevMeta.setDisplayName(ChatColor.YELLOW + "이전");
         prev.setItemMeta(prevMeta);
         gui.setItem(3, 2, new GuiItem(prev, event -> {
             event.setCancelled(true);
@@ -579,7 +587,7 @@ public class GuiEditorGUI {
         // Next
         ItemStack next = new ItemStack(Material.ARROW);
         ItemMeta nextMeta = next.getItemMeta();
-        nextMeta.setDisplayName(ChatColor.YELLOW + "Next");
+        nextMeta.setDisplayName(ChatColor.YELLOW + "다음");
         next.setItemMeta(nextMeta);
         gui.setItem(3, 8, new GuiItem(next, event -> {
             event.setCancelled(true);

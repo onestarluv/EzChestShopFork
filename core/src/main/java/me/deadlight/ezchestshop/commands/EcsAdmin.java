@@ -13,7 +13,6 @@ import me.deadlight.ezchestshop.utils.Utils;
 import me.deadlight.ezchestshop.utils.worldguard.FlagRegistry;
 import me.deadlight.ezchestshop.utils.worldguard.WorldGuardUtils;
 import me.deadlight.ezchestshop.utils.holograms.ShopHologram;
-import me.mrCookieSlime.Slimefun.api.BlockStorage;
 import org.bukkit.*;
 import org.bukkit.block.*;
 import org.bukkit.command.Command;
@@ -78,7 +77,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                     } else if (firstarg.equalsIgnoreCase("reload") && (player.hasPermission("ecs.admin.reload") || player.hasPermission("ecs.admin"))) {
 
                         reload();
-                        player.sendMessage(Utils.colorify("&aEzChestShop successfully reloaded!"));
+                        player.sendMessage(Utils.colorify("&a상점 설정을 다시 불러왔습니다!"));
 
                     } else if (firstarg.equalsIgnoreCase("create") && (player.hasPermission("ecs.admin.create") || player.hasPermission("ecs.admin"))) {
                         Block target = getCorrectBlock(player.getTargetBlockExact(6));
@@ -107,9 +106,9 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                         Block target = getCorrectBlock(player.getTargetBlockExact(6));
                         if (size == 2) {
 
-                            OfflinePlayer op = Bukkit.getOfflinePlayer(args[1]);
+                            OfflinePlayer op = me.deadlight.ezchestshop.integrations.KokonutNames.resolve(args[1]).orElse(null);
 
-                            if (op != null && op.hasPlayedBefore()) {
+                            if (op != null) {
                                 BlockState blockState = getLookedAtBlockState(player, true, false, target);
                                 if (blockState != null) {
                                     player.spigot().sendMessage(lm.shopTransferConfirm(args[1], true)); // Confirmation message similar to the clearprofit message.
@@ -119,9 +118,9 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                             }
 
                         } else if (size == 3 && args[2].equals("-confirm")) {
-                            OfflinePlayer op = Bukkit.getOfflinePlayer(args[1]);
+                            OfflinePlayer op = me.deadlight.ezchestshop.integrations.KokonutNames.resolve(args[1]).orElse(null);
 
-                            if (op != null && op.hasPlayedBefore()) {
+                            if (op != null) {
 
                                 BlockState blockState = getLookedAtBlockState(player, true, false, target);
                                 if (blockState != null) {
@@ -140,7 +139,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                         new GuiEditorGUI().showGuiEditorOverview(player);
                     } else if (firstarg.equalsIgnoreCase("shop-commands")) {
                         if (!Config.shopCommandsEnabled) {
-                            player.sendMessage(ChatColor.RED +  "Enable this setting in the config!");
+                            player.sendMessage(ChatColor.RED +  "설정 파일에서 이 기능을 활성화하세요!");
                             return false;
                         }
                         if (args.length == 1) {
@@ -236,9 +235,9 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
         } else {
             if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
                 reload();
-                sender.sendMessage(Utils.colorify("&aEzChestShop successfully reloaded!"));
+                sender.sendMessage(Utils.colorify("&a상점 설정을 다시 불러왔습니다!"));
             } else {
-                sender.sendMessage(Utils.colorify("&cThis command can only be executed by a player or when used for reloading!"));
+                sender.sendMessage(Utils.colorify("&c콘솔에서는 새로고침만 사용할 수 있습니다!"));
             }
         }
 
@@ -265,7 +264,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
             if (p.getTargetBlockExact(6) != null) {
                 list_shop_commands_1 = Arrays.asList(Utils.LocationRoundedtoString(p.getTargetBlockExact(6).getLocation(), 0));
             } else {
-                list_shop_commands_1 = Arrays.asList("Look at a shop for auto location completion!");
+                list_shop_commands_1 = Arrays.asList("상점을 바라보면 위치가 자동완성됩니다!");
             }
             List<String> list_shop_commands_2 = Arrays.asList(Arrays.stream(ShopCommandManager.ShopAction.values()).map(Enum::name).toArray(String[]::new));
             List<String> list_shop_commands_3 = Arrays.asList("[option]");
@@ -327,14 +326,6 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
 
         if (target != null && target.getType() != Material.AIR) {
 
-            //slimefun check
-            if (EzChestShop.slimefun) {
-                boolean sfresult = BlockStorage.hasBlockInfo(target.getLocation());
-                if (sfresult) {
-                    player.sendMessage(lm.slimeFunBlockNotSupported());
-                    return;
-                }
-            }
             BlockState blockState = target.getState();
             if (blockState instanceof TileState) {
 
@@ -344,10 +335,10 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
 
                         PersistentDataContainer container = ((TileState) blockState).getPersistentDataContainer();
 
-                        if (container.has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+                        if (container.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
                             if (EzChestShop.worldguard) {
-                                if (container.get(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"), PersistentDataType.INTEGER) == 1) {
+                                if (container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"), PersistentDataType.INTEGER) == 1) {
                                     if (!WorldGuardUtils.queryStateFlag(FlagRegistry.REMOVE_ADMIN_SHOP, player)) {
                                         player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
                                         return;
@@ -360,20 +351,20 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                                 }
                             }
 
-                                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "owner"));
-                                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "buy"));
-                                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "sell"));
-                                container.remove(new NamespacedKey(EzChestShop.getPlugin(), "item"));
+                                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"));
+                                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"));
+                                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"));
+                                container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("item"));
 
                                 try {
 
-                                    container.remove(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"));
-                                    container.remove(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"));
-                                    container.remove(new NamespacedKey(EzChestShop.getPlugin(), "dsell"));
-                                    container.remove(new NamespacedKey(EzChestShop.getPlugin(), "admins"));
-                                    container.remove(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"));
-                                    container.remove(new NamespacedKey(EzChestShop.getPlugin(), "trans"));
-                                    container.remove(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"));
+                                    container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"));
+                                    container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"));
+                                    container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"));
+                                    container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"));
+                                    container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"));
+                                    container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("trans"));
+                                    container.remove(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"));
                                     //msgtoggle 0/1
                                     //dbuy 0/1
                                     //dsell 0/1
@@ -426,22 +417,6 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
 
         if (target != null && target.getType() != Material.AIR) {
             BlockState blockState = target.getState();
-            //slimefun check
-            if (EzChestShop.slimefun) {
-                boolean sfresult = BlockStorage.hasBlockInfo(target.getLocation());
-                if (sfresult) {
-                    player.sendMessage(lm.slimeFunBlockNotSupported());
-                    return;
-                }
-            }
-            //slimefun check
-            if (EzChestShop.slimefun) {
-                boolean sfresult = BlockStorage.hasBlockInfo(target.getLocation());
-                if (sfresult) {
-                    player.sendMessage(lm.slimeFunBlockNotSupported());
-                    return;
-                }
-            }
 
             if (EzChestShop.worldguard) {
                 if (!WorldGuardUtils.queryStateFlag(FlagRegistry.CREATE_ADMIN_SHOP, player)) {
@@ -464,7 +439,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                         //item (String) (itemstack)
 
                         //already a shop
-                        if (container.has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+                        if (container.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
                             player.sendMessage(lm.alreadyAShop());
 
@@ -490,17 +465,17 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                                         (sellprice == 0 ? 1 : (Config.settings_defaults_dsell ? 1 : 0))
                                         : (Config.settings_defaults_dsell ? 1 : 0);
 
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING, player.getUniqueId().toString());
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "buy"), PersistentDataType.DOUBLE, buyprice);
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "sell"), PersistentDataType.DOUBLE, sellprice);
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING, player.getUniqueId().toString());
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"), PersistentDataType.DOUBLE, buyprice);
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"), PersistentDataType.DOUBLE, sellprice);
                                 //add new settings data later
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER, Config.settings_defaults_transactions ? 1 : 0);
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"), PersistentDataType.INTEGER, isDBuy);
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "dsell"), PersistentDataType.INTEGER, isDSell);
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING, "none");
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"), PersistentDataType.INTEGER, Config.settings_defaults_shareprofits ? 1 : 0);
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"), PersistentDataType.INTEGER, 1);
-                                container.set(new NamespacedKey(EzChestShop.getPlugin(), "rotation"), PersistentDataType.STRING, Config.settings_defaults_rotation);
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER, Config.settings_defaults_transactions ? 1 : 0);
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER, isDBuy);
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER, isDSell);
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING, "none");
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER, Config.settings_defaults_shareprofits ? 1 : 0);
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"), PersistentDataType.INTEGER, 1);
+                                container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING, Config.settings_defaults_rotation);
 
                                 ShopContainer.createShop(target.getLocation(), player, thatItem, buyprice, sellprice, false,
                                         isDBuy == 1, isDSell == 1, "none", true, true, Config.settings_defaults_rotation);
@@ -581,7 +556,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                 Chest leftchest = (Chest) doubleChest.getLeftSide();
                 Chest rightchest = (Chest) doubleChest.getRightSide();
 
-                if (leftchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING) || rightchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+                if (leftchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING) || rightchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
                     Chest rightone = null;
 
@@ -601,13 +576,6 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
     private BlockState getLookedAtBlockState(Player player, boolean sendErrors, boolean isCreateOrRemove, Block target) {
         if (target != null && target.getType() != Material.AIR) {
             BlockState blockState = target.getState();
-            if (EzChestShop.slimefun) {
-                boolean sfresult = BlockStorage.hasBlockInfo(blockState.getBlock().getLocation());
-                if (sfresult) {
-                    player.sendMessage(lm.slimeFunBlockNotSupported());
-                    return null;
-                }
-            }
             if (blockState instanceof TileState) {
 
                 if (Utils.isApplicableContainer(target)) {
@@ -632,7 +600,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                         PersistentDataContainer container = ((TileState) blockState).getPersistentDataContainer();
                         Chest chkIfDCS = ifItsADoubleChestShop(target);
 
-                        if (container.has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING) || chkIfDCS != null) {
+                        if (container.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING) || chkIfDCS != null) {
 
                             return blockState;
 
@@ -668,8 +636,8 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
             Chest leftchest = (Chest) doubleChest.getLeftSide();
             Chest rightchest = (Chest) doubleChest.getRightSide();
 
-            if (leftchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)
-                    || rightchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+            if (leftchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)
+                    || rightchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
 
                 if (!leftchest.getPersistentDataContainer().isEmpty()) {
@@ -699,8 +667,6 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
         boolean offlineMode = Bukkit.getServer().getOnlineMode();
         //whether if it got vault or not
         boolean vault = Bukkit.getServer().getPluginManager().getPlugin("Vault") != null;
-        //whether if it got slimefun or not
-        boolean slimefun = EzChestShop.slimefun;
         //whether if it got worldguard or not
         boolean worldguard = EzChestShop.worldguard;
         //if it got an economy plugin or not
@@ -731,7 +697,6 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
         jsonObject.addProperty("serverSoftware", serverSoftware);
         jsonObject.addProperty("offlineMode", offlineMode);
         jsonObject.addProperty("vault", vault);
-        jsonObject.addProperty("slimefun", slimefun);
         jsonObject.addProperty("worldguard", worldguard);
         jsonObject.addProperty("economy", economy);
         jsonObject.addProperty("plugins", plugins.toString());
@@ -921,7 +886,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                     }
 
                     // Check if it's a related log or error piece, then add it to the correct list.
-                    boolean ecsRelatedCheck = line.contains("EzChestShop") || line.contains("ECS") ||
+                    boolean ecsRelatedCheck = line.contains("kokonut_chestshop") || line.contains("ECS") ||
                             line.contains("DeadLight") || line.contains("ezchestshop");
                     if (lookingForError) {
                         // the line is part of an error, so we add it to the current error list
@@ -1013,10 +978,10 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                 if (response.toString().contains("\"status\":\"ok\"")) {
                     // We get the "uuid" field from the response, and send it to the player
                     String uuid = response.toString().split("\"uuid\":\"")[1].split("\"")[0];
-                    player.sendMessage(ChatColor.GREEN + "Logs uploaded successfully!");
-                    player.sendMessage(ChatColor.GREEN + "This is the link to the logs: " + ChatColor.AQUA + "https://debug.exl.ink/log/" + uuid);
+                    player.sendMessage(ChatColor.GREEN + "진단 기록을 업로드했습니다!");
+                    player.sendMessage(ChatColor.GREEN + "진단 기록 주소: " + ChatColor.AQUA + "https://debug.exl.ink/log/" + uuid);
                 } else {
-                    player.sendMessage(ChatColor.RED + "Something went wrong while uploading the logs!");
+                    player.sendMessage(ChatColor.RED + "진단 기록 업로드에 실패했습니다!");
                 }
             }
 

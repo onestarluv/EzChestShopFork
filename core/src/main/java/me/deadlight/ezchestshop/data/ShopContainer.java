@@ -128,27 +128,27 @@ public class ShopContainer {
     public static void loadShop(Location loc, PersistentDataContainer dataContainer) {
         DatabaseManager db = EzChestShop.getPlugin().getDatabase();
         String sloc = Utils.LocationtoString(loc);
-        boolean msgtoggle = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"),
+        boolean msgtoggle = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"),
                 PersistentDataType.INTEGER) == 1;
-        boolean dbuy = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"),
+        boolean dbuy = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"),
                 PersistentDataType.INTEGER) == 1;
-        boolean dsell = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "dsell"),
+        boolean dsell = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"),
                 PersistentDataType.INTEGER) == 1;
-        String admins = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "admins"),
+        String admins = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"),
                 PersistentDataType.STRING);
-        boolean shareincome = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"),
+        boolean shareincome = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"),
                 PersistentDataType.INTEGER) == 1;
-        boolean adminshop = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"),
+        boolean adminshop = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"),
                 PersistentDataType.INTEGER) == 1;
-        String owner = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"),
+        String owner = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"),
                 PersistentDataType.STRING);
-        String encodedItem = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "item"),
+        String encodedItem = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("item"),
                 PersistentDataType.STRING);
-        double buyprice = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "buy"),
+        double buyprice = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"),
                 PersistentDataType.DOUBLE);
-        double sellprice = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "sell"),
+        double sellprice = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"),
                 PersistentDataType.DOUBLE);
-        String rotation = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "rotation"),
+        String rotation = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"),
                 PersistentDataType.STRING);
         rotation = rotation == null ? "top" : rotation;
         db.insertShop(sloc, owner, encodedItem == null ? "Error" : encodedItem, buyprice, sellprice, msgtoggle, dbuy,
@@ -163,32 +163,32 @@ public class ShopContainer {
 
     public static PersistentDataContainer copyContainerData(PersistentDataContainer oldContainer,
             PersistentDataContainer newContainer) {
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING));
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "buy"), PersistentDataType.DOUBLE,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "buy"), PersistentDataType.DOUBLE));
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "sell"), PersistentDataType.DOUBLE,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "sell"), PersistentDataType.DOUBLE));
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING));
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"), PersistentDataType.DOUBLE,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"), PersistentDataType.DOUBLE));
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"), PersistentDataType.DOUBLE,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"), PersistentDataType.DOUBLE));
         // add new settings data later
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER));
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"), PersistentDataType.INTEGER,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"), PersistentDataType.INTEGER));
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "dsell"), PersistentDataType.INTEGER,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "dsell"), PersistentDataType.INTEGER));
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING));
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"), PersistentDataType.INTEGER,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"),
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER));
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER));
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER));
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING));
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"),
                         PersistentDataType.INTEGER));
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"), PersistentDataType.INTEGER,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"), PersistentDataType.INTEGER));
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "item"), PersistentDataType.STRING,
-                oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "item"), PersistentDataType.STRING));
-        String rotation = oldContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "rotation"),
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"), PersistentDataType.INTEGER,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"), PersistentDataType.INTEGER));
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("item"), PersistentDataType.STRING,
+                oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("item"), PersistentDataType.STRING));
+        String rotation = oldContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"),
                 PersistentDataType.STRING);
         rotation = rotation == null ? Config.settings_defaults_rotation : rotation;
-        newContainer.set(new NamespacedKey(EzChestShop.getPlugin(), "rotation"), PersistentDataType.STRING, rotation);
+        newContainer.set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING, rotation);
         return newContainer;
     }
 
@@ -264,28 +264,28 @@ public class ShopContainer {
             // them in database is enough
             PersistentDataContainer dataContainer = Utils.getDataContainer(loc.getBlock());
             String sloc = Utils.LocationtoString(loc);
-            boolean msgtoggle = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"),
+            boolean msgtoggle = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"),
                     PersistentDataType.INTEGER) == 1;
-            boolean dbuy = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"),
+            boolean dbuy = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"),
                     PersistentDataType.INTEGER) == 1;
-            boolean dsell = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "dsell"),
+            boolean dsell = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"),
                     PersistentDataType.INTEGER) == 1;
-            String admins = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "admins"),
+            String admins = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"),
                     PersistentDataType.STRING);
-            boolean shareincome = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"),
+            boolean shareincome = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"),
                     PersistentDataType.INTEGER) == 1;
-            boolean adminshop = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"),
+            boolean adminshop = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"),
                     PersistentDataType.INTEGER) == 1;
 
-            String owner = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"),
+            String owner = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"),
                     PersistentDataType.STRING);
-            String encodedItem = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "item"),
+            String encodedItem = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("item"),
                     PersistentDataType.STRING);
-            double buyprice = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "buy"),
+            double buyprice = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"),
                     PersistentDataType.DOUBLE);
-            double sellprice = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "sell"),
+            double sellprice = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"),
                     PersistentDataType.DOUBLE);
-            String rotation = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "rotation"),
+            String rotation = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"),
                     PersistentDataType.STRING);
             rotation = rotation == null ? Config.settings_defaults_rotation : rotation;
             ShopSettings settings = new ShopSettings(sloc, msgtoggle, dbuy, dsell, admins, shareincome, adminshop,
@@ -424,7 +424,7 @@ public class ShopContainer {
                 thatItem.setAmount(count);
                 withdraw(price, Bukkit.getOfflinePlayer(player.getUniqueId()));
                 transactionMessage(data, Bukkit.getOfflinePlayer(UUID.fromString(
-                        data.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING))),
+                        data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING))),
                         Bukkit.getOfflinePlayer(player.getUniqueId()), price, true, tthatItem, count, containerBlock);
                 player.sendMessage(lm.messageSuccBuy(price));
                 player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 0.5f, 0.5f);
@@ -457,7 +457,7 @@ public class ShopContainer {
             thatItem.setAmount(count);
             deposit(price, Bukkit.getOfflinePlayer(player.getUniqueId()));
             transactionMessage(data, Bukkit.getOfflinePlayer(UUID.fromString(
-                    data.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING))),
+                    data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING))),
                     Bukkit.getOfflinePlayer(player.getUniqueId()), price, false, tthatItem, count, containerBlock);
             Utils.removeItem(player.getInventory(), thatItem);
             player.sendMessage(lm.messageSuccSell(price));
@@ -519,11 +519,11 @@ public class ShopContainer {
     }
 
     private static void sharedIncomeCheck(PersistentDataContainer data, double price) {
-        boolean isSharedIncome = data.get(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"),
+        boolean isSharedIncome = data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"),
                 PersistentDataType.INTEGER) == 1;
         if (isSharedIncome) {
             UUID ownerUUID = UUID.fromString(
-                    data.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING));
+                    data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING));
             List<UUID> adminsList = Utils.getAdminsList(data);
             double profit = price / (adminsList.size() + 1);
             if (adminsList.size() > 0) {
@@ -545,7 +545,7 @@ public class ShopContainer {
         Location loc = state.getLocation();
         if (isShop(loc)) {
             PersistentDataContainer container = ((TileState) state).getPersistentDataContainer();
-            container.set(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING,
+            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING,
                     newOwner.getUniqueId().toString());
             EzShop shop = getShop(loc);
             shop.getSqlQueue().setChange(Changes.SHOP_OWNER, newOwner.getUniqueId().toString());
@@ -558,7 +558,7 @@ public class ShopContainer {
         Location loc = state.getLocation();
         if (isShop(loc)) {
             PersistentDataContainer container = ((TileState) state).getPersistentDataContainer();
-            container.set(new NamespacedKey(EzChestShop.getPlugin(), isBuyPrice ? "buy" : "sell"),
+            container.set(me.deadlight.ezchestshop.utils.ShopKeys.key(isBuyPrice ? "buy" : "sell"),
                     PersistentDataType.DOUBLE, newPrice);
             EzShop shop = getShop(loc);
             shop.getSqlQueue().setChange(isBuyPrice ? Changes.BUY_PRICE : Changes.SELL_PRICE, newPrice);

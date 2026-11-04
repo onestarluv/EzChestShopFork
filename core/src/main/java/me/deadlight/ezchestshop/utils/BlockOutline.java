@@ -35,7 +35,7 @@ public class BlockOutline {
         Utils.activeOutlines.put(outlineID, this);
         //check if destroyAfter is not null
         if (destroyAfter != 0) {
-            EzChestShop.getPlugin().getServer().getScheduler().runTaskLaterAsynchronously(EzChestShop.getPlugin(), () -> {
+            EzChestShop.getPlugin().getServer().getScheduler().runTaskLater(EzChestShop.getPlugin(), () -> {
                 hideOutline();
             }, destroyAfter * 20L);
         }

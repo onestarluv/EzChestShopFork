@@ -24,7 +24,7 @@ import java.util.UUID;
 
 public class ChatListener implements Listener {
 
-    public static HashMap<UUID, ChatWaitObject> chatmap = new HashMap<>();
+    public static java.util.concurrent.ConcurrentHashMap<UUID, ChatWaitObject> chatmap = new java.util.concurrent.ConcurrentHashMap<>();
     public static LanguageManager lm = new LanguageManager();
     public static void updateLM(LanguageManager languageManager) {
         ChatListener.lm = languageManager;
@@ -32,87 +32,41 @@ public class ChatListener implements Listener {
 
     @EventHandler
     public void onAsyncChat(AsyncPlayerChatEvent event) {
-
         Player player = event.getPlayer();
-        if (chatmap.containsKey(player.getUniqueId())) {
-            //waiting for the answer
-            event.setCancelled(true);
-            ChatWaitObject waitObject = chatmap.get(player.getUniqueId());
-            Block waitChest = waitObject.containerBlock;
-            if (waitChest == null) return;
-            String owneruuid = waitObject.dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING);
-            if (event.getMessage().equalsIgnoreCase(player.getName())) {
-                OfflinePlayer ofplayer = Bukkit.getOfflinePlayer(UUID.fromString(owneruuid));
-                if (ofplayer.getName().equalsIgnoreCase(player.getName())) {
-                    chatmap.remove(player.getUniqueId());
-                    player.sendMessage(lm.selfAdmin());
-                    return;
-                }
-
-            }
-
-            String type = chatmap.get(player.getUniqueId()).type;
-            Block chest = chatmap.get(player.getUniqueId()).containerBlock;
-            chatmap.put(player.getUniqueId(), new ChatWaitObject(event.getMessage(), type, chest, waitObject.dataContainer));
-            SettingsGUI guiInstance = new SettingsGUI();
-
-            if (checkIfPlayerExists(event.getMessage())) {
-
-                if (type.equalsIgnoreCase("add")) {
-                    chatmap.remove(player.getUniqueId());
-                    EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> {
-                        addThePlayer(event.getMessage(), chest, player);
-                        guiInstance.showGUI(player, chest, false);
-                    }, 0);
-                } else {
-                    chatmap.remove(player.getUniqueId());
-                    EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> {
-                        removeThePlayer(event.getMessage(), chest, player);
-                        guiInstance.showGUI(player, chest, false);
-                    }, 0);
-                }
-
-
-            } else {
-                player.sendMessage(lm.noPlayer());
-                chatmap.remove(player.getUniqueId());
-            }
-
+        ChatWaitObject wait = chatmap.remove(player.getUniqueId());
+        if (wait == null) return;
+        event.setCancelled(true);
+        // Chat is asynchronous: resolve the nickname here, then mutate the chest on the server thread.
+        final OfflinePlayer target;
+        try {
+            target = me.deadlight.ezchestshop.integrations.KokonutNames.resolve(event.getMessage()).orElse(null);
+        } catch (RuntimeException e) {
+            EzChestShop.getPlugin().getLogger().log(java.util.logging.Level.SEVERE, "별명 조회에 실패했습니다.", e);
+            EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> player.sendMessage("§c별명을 조회하지 못했습니다. 잠시 후 다시 시도하세요."), 0);
+            return;
         }
-
+        EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> {
+            if (!player.isOnline() || wait.containerBlock == null) return;
+            if (target == null) {
+                player.sendMessage(lm.noPlayer()); return;
+            }
+            if (!(wait.containerBlock.getState() instanceof TileState state)) return;
+            String owner = state.getPersistentDataContainer().get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING);
+            if (!player.getUniqueId().toString().equals(owner) && !player.hasPermission("ecs.admin")) {
+                player.sendMessage(lm.notOwner()); return;
+            }
+            if (target.getUniqueId().toString().equals(owner)) {
+                player.sendMessage(lm.selfAdmin()); return;
+            }
+            if (wait.type.equalsIgnoreCase("add")) addThePlayer(target, wait.containerBlock, player);
+            else removeThePlayer(target, wait.containerBlock, player);
+            new SettingsGUI().showGUI(player, wait.containerBlock, false);
+        }, 0);
     }
 
+    public void addThePlayer(OfflinePlayer answer, Block chest, Player player) {
 
-    public boolean checkIfPlayerExists(String name) {
-        Player player = Bukkit.getPlayer(name);
-
-        if (player != null) {
-
-            if (player.isOnline()) {
-                return true;
-            } else {
-                OfflinePlayer thaPlayer = Bukkit.getOfflinePlayer(name);
-                if (thaPlayer.hasPlayedBefore()) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-
-        } else {
-            OfflinePlayer thaPlayer = Bukkit.getOfflinePlayer(name);
-            return thaPlayer.hasPlayedBefore();
-        }
-
-
-
-    }
-
-
-
-    public void addThePlayer(String answer, Block chest, Player player) {
-
-        UUID answerUUID = Bukkit.getOfflinePlayer(answer).getUniqueId();
+        UUID answerUUID = answer.getUniqueId();
         List<UUID> admins = Utils.getAdminsList(((TileState)chest.getState()).getPersistentDataContainer());
         if (!admins.contains(answerUUID)) {
 
@@ -120,10 +74,10 @@ public class ChatListener implements Listener {
             String adminsString = convertListUUIDtoString(admins);
             TileState state = ((TileState)chest.getState());
             PersistentDataContainer data = state.getPersistentDataContainer();
-            data.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING, adminsString);
+            data.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING, adminsString);
             state.update();
             ShopContainer.getShopSettings(chest.getLocation()).setAdmins(adminsString);
-            player.sendMessage(lm.sucAdminAdded(answer));
+            player.sendMessage(lm.sucAdminAdded(answer.getName()));
 
 
         } else {
@@ -132,8 +86,8 @@ public class ChatListener implements Listener {
     }
 
 
-    public void removeThePlayer(String answer, Block chest, Player player) {
-        UUID answerUUID = Bukkit.getOfflinePlayer(answer).getUniqueId();
+    public void removeThePlayer(OfflinePlayer answer, Block chest, Player player) {
+        UUID answerUUID = answer.getUniqueId();
         List<UUID> admins = Utils.getAdminsList(((TileState)chest.getState()).getPersistentDataContainer());
         if (admins.contains(answerUUID)) {
 
@@ -141,17 +95,18 @@ public class ChatListener implements Listener {
             admins.remove(answerUUID);
             if (admins.size() == 0) {
                 PersistentDataContainer data = state.getPersistentDataContainer();
-                data.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING, "none");
+                data.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING, "none");
                 state.update();
-                player.sendMessage(lm.sucAdminRemoved(answer));
+                ShopContainer.getShopSettings(chest.getLocation()).setAdmins("none");
+                player.sendMessage(lm.sucAdminRemoved(answer.getName()));
                 return;
             }
             String adminsString = convertListUUIDtoString(admins);
             PersistentDataContainer data = state.getPersistentDataContainer();
-            data.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING, adminsString);
+            data.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING, adminsString);
             state.update();
             ShopContainer.getShopSettings(chest.getLocation()).setAdmins(adminsString);
-            player.sendMessage(lm.sucAdminRemoved(answer));
+            player.sendMessage(lm.sucAdminRemoved(answer.getName()));
 
         } else {
             player.sendMessage(lm.notInAdminList());

@@ -36,7 +36,7 @@ public class OwnerShopGUI {
 
         LanguageManager lm = new LanguageManager();
         OfflinePlayer offlinePlayerOwner = Bukkit.getOfflinePlayer(UUID
-                .fromString(data.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)));
+                .fromString(data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)));
         String shopOwner = offlinePlayerOwner.getName();
         if (shopOwner == null) {
             boolean result = Utils.reInstallNamespacedKeyValues(data, containerBlock.getLocation());
@@ -50,15 +50,15 @@ public class OwnerShopGUI {
             if (shopOwner == null) {
                 player.sendMessage(lm.chestShopProblem());
                 System.out.println(
-                        "EzChestShop ERROR: Shop owner is STILL null. Please report this to the EzChestShop developer for furthur investigation.");
+                        "kokonut_chestshop ERROR: Shop owner is STILL null. Please report this to the kokonut_chestshop developer for furthur investigation.");
                 return;
             }
         }
-        double sellPrice = data.get(new NamespacedKey(EzChestShop.getPlugin(), "sell"), PersistentDataType.DOUBLE);
-        double buyPrice = data.get(new NamespacedKey(EzChestShop.getPlugin(), "buy"), PersistentDataType.DOUBLE);
-        boolean disabledBuy = data.get(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"),
+        double sellPrice = data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"), PersistentDataType.DOUBLE);
+        double buyPrice = data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"), PersistentDataType.DOUBLE);
+        boolean disabledBuy = data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"),
                 PersistentDataType.INTEGER) == 1;
-        boolean disabledSell = data.get(new NamespacedKey(EzChestShop.getPlugin(), "dsell"),
+        boolean disabledSell = data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"),
                 PersistentDataType.INTEGER) == 1;
 
         ContainerGui container = GuiData.getShop();
@@ -67,7 +67,7 @@ public class OwnerShopGUI {
         gui.getFiller().fill(container.getBackground());
 
         ItemStack mainitem = Utils
-                .decodeItem(data.get(new NamespacedKey(EzChestShop.getPlugin(), "item"), PersistentDataType.STRING));
+                .decodeItem(data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("item"), PersistentDataType.STRING));
         if (container.hasItem("shop-item")) {
             ItemStack guiMainItem = mainitem.clone();
             ItemMeta mainmeta = guiMainItem.getItemMeta();

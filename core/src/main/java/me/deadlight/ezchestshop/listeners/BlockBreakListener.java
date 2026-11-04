@@ -94,7 +94,7 @@ public class BlockBreakListener implements Listener {
                         PersistentDataContainer container = meta.getPersistentDataContainer();
                         PersistentDataContainer bcontainer = ((TileState) event.getBlock().getState())
                                 .getPersistentDataContainer();
-                        if (bcontainer.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"),
+                        if (bcontainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"),
                                 PersistentDataType.STRING) != null) {
                             container = ShopContainer.copyContainerData(bcontainer, container);
                             meta = addLore(meta, container);
@@ -125,11 +125,11 @@ public class BlockBreakListener implements Listener {
     }
 
     private String getContainerString(PersistentDataContainer container, String key) {
-        return container.get(new NamespacedKey(EzChestShop.getPlugin(), key), PersistentDataType.STRING);
+        return container.get(me.deadlight.ezchestshop.utils.ShopKeys.key(key), PersistentDataType.STRING);
     }
 
     private Double getContainerDouble(PersistentDataContainer container, String key) {
-        return container.get(new NamespacedKey(EzChestShop.getPlugin(), key), PersistentDataType.DOUBLE);
+        return container.get(me.deadlight.ezchestshop.utils.ShopKeys.key(key), PersistentDataType.DOUBLE);
     }
 
     private void preventShopBreak(BlockBreakEvent event) {

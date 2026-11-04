@@ -1,31 +1,26 @@
-name: EzChestShop
+name: kokonut_chestshop
 version: ${project.version}
 main: me.deadlight.ezchestshop.EzChestShop
-api-version: 1.16
-folia-supported: true
+api-version: '26.3'
+folia-supported: false
 softdepend:
+  - Kokonut-Core
+  - kokonut_core
   - Vault
-  - WildChests
   - WorldGuard
-  - Slimefun #in case just to load after the Slimefun
   - Multiverse-Core #preventing null worlds
-  - CMI
   - PlaceholderAPI
-  - Towny
-  - AdvancedRegionMarket
-authors: [ItzAmirreza, ElitoGame]
-description: ${project.description}
+author: pingpong
+description: 에고버스 플러그인
 commands:
-  ecs:
-    description: create or delete a shop
-    aliases:
-      - cs
-      - cshop
-      - chestshop
-      - ezchestshop
-  ecsadmin:
-    description: commands designed for admins to moderate
-  checkprofits:
-    description: Check all your shop profits that you made offline!
-    aliases:
-      - cp
+  상점:
+    description: 상자 상점 생성, 삭제 및 설정
+    aliases: [상자상점, ecs, cs, cshop, chestshop, ezchestshop]
+  상점관리:
+    description: 관리자 상점과 플러그인 설정 관리
+    aliases: [ecsadmin]
+  상점수익:
+    description: 상점 거래 수익과 기록 확인
+    aliases: [수익, checkprofits, cp]
+
+website: https://wiki.egoverse.kr

@@ -1,46 +1,102 @@
-![first img](https://user-images.githubusercontent.com/20891968/222954783-8d4dcfa0-6afd-4e1b-816b-10e0de407c58.png)
+# kokonut_chestshop
 
-<a href="https://discord.gg/rSfsqgCqBZ">![Discord](https://img.shields.io/discord/902975048514678854?label=discord&logo=discord)</a>
-<a href="https://www.spigotmc.org/resources/90411/">![Download Size](https://img.shields.io/spiget/download-size/90411)</a>
-<a href="https://www.spigotmc.org/resources/90411/">![Total Spigot Downloads](https://img.shields.io/spiget/downloads/90411)</a>
-<a href="https://www.spigotmc.org/resources/90411/">![Spigot Rating](https://img.shields.io/spiget/rating/90411)</a>
-<a href="https://www.spigotmc.org/resources/90411/">![Current Version](https://img.shields.io/spiget/version/90411?label=version)</a>
-<a href="https://bstats.org/plugin/bukkit/Ez%20Chest%20Shop/10756">![Servers](https://img.shields.io/bstats/servers/10756)</a>
+Paper 26.3용 한국어 상자 상점 플러그인입니다. 아이템을 넣은 상자를 상점으로 만들고, 다른 플레이어가 구매하거나 판매할 수 있습니다.
 
-Welcome to EzChestShop! A Chest Shop plugin that's simple to use, filled with features and increadibly customizeable! Head over to [spigotmc.org](https://www.spigotmc.org/resources/90411/) to try the compiled version of EzChestShop for yourself!
+## 실행 환경
 
-### Configuration
-If you want to customize EzChestShop, check out our Wiki, we have a section about the [config.yml](https://github.com/ItzAmirreza/EzChestShop/wiki/Configuration)!
+- Paper 26.3, Java 25
+- 다른 마인크래프트 버전과 Folia는 지원하지 않습니다.
+- 화폐 거래: Vault와 Vault를 지원하는 경제 플러그인
+- 경험치 거래: `economy.use-xp: true` 사용. 경제 플러그인이 없으면 경험치 방식으로 전환합니다.
 
-### Found a bug, miss a feature?
-Create an [Issue](https://github.com/ItzAmirreza/EzChestShop/issues) or let us know on [Discord](https://discord.gg/rSfsqgCqBZ)! We're always happy to help you out if you experience any troubles, though maybe you'll already find your answer in our #faq on Discord!
+## 설치와 기존 데이터 이전
 
-### Contributing:
-Want a feature implemented quickly? The fastest way is by creating the feature yourself via a [Pull Request](https://github.com/ItzAmirreza/EzChestShop/pulls)! See the Wiki for more Infos on how to [contribute](https://github.com/ItzAmirreza/EzChestShop/wiki/Contributing)!
+1. 서버를 종료하고 아래 명령으로 빌드한 `target/kokonut_chestshop-1.6.6.jar`를 `plugins`에 넣습니다.
+2. 기존 EzChestShop JAR는 제거합니다. 기존 데이터를 사용한다면 서버가 종료된 상태에서 데이터 폴더를 백업하고 `plugins/EzChestShop`을 `plugins/kokonut_chestshop`으로 옮깁니다. SQLite 파일과 설정 파일을 함께 옮기세요.
+3. 서버를 시작하면 `plugins/kokonut_chestshop`에 필요한 설정이 생성됩니다.
+
+상자에 저장하는 데이터 키는 기존 `ezchestshop` 네임스페이스를 유지합니다. 플러그인 이름이 바뀌어도 기존 상점의 주인·가격·관리자 정보를 읽을 수 있습니다.
+
+## 상점 사용
+
+판매할 아이템을 주 손에 들고 지원하는 상자를 바라본 뒤 `/상점 생성 100 50`을 입력합니다. 이 예시는 손님이 아이템을 100에 구매하고 50에 판매하도록 설정합니다. 상점을 우클릭하면 거래 화면이 열립니다.
+
+지원하는 보관함은 일반 상자, 함정 상자, 통, 셜커 상자입니다. 종류별 사용 여부는 `shops.container`에서 설정합니다. 가격 0의 거래 허용 여부와 구매·판매 가격 제약은 `shops.settings` 설정을 따릅니다.
+
+| 명령어 | 기능 |
+| --- | --- |
+| `/상점` | 도움말 |
+| `/상점 생성 <구매가격> <판매가격>` | 바라보는 상자에 상점 생성 |
+| `/상점 삭제` | 바라보는 내 상점 삭제 |
+| `/상점 설정` | 상점 설정 안내 |
+| `/상점 설정 구매가격 <가격>` | 손님의 구매 가격 변경 |
+| `/상점 설정 판매가격 <가격>` | 손님의 판매 가격 변경 |
+| `/상점 설정 관리자 추가 <계정명/별명>` | 상점 관리자 추가 |
+| `/상점 설정 관리자 삭제 <계정명/별명>` | 상점 관리자 제거 |
+| `/상점 설정 관리자 목록` | 관리자 목록 |
+| `/상점 설정 관리자 초기화` | 관리자 전원 제거 |
+| `/상점 설정 복사` | 상점 설정 복사 |
+| `/상점 설정 붙여넣기` | 복사한 설정 적용 |
+| `/상점 빈상점` | 주변의 재고 없는 내 상점 강조 전환 |
+| `/상점 버전` | 플러그인 버전 확인 |
+| `/상점수익` | 수익 요약 |
+| `/상점수익 페이지 <번호>` | 상세 거래 수익 |
+| `/상점수익 초기화` | 기록 초기화 확인 |
+
+`/상점 설정`은 `거래알림`, `구매차단`, `판매차단`, `수익공유`, `방향`도 지원합니다. 방향은 `위`, `아래`, `북쪽`, `동쪽`, `남쪽`, `서쪽`을 사용합니다. 한국어 자동완성과 채팅의 클릭 명령을 지원하며, 기존 영어 명령 별칭과 하위 명령도 호환을 위해 유지합니다.
+
+## 관리자 명령과 권한
+
+| 명령어 | 기능 |
+| --- | --- |
+| `/상점관리 생성 <구매가격> <판매가격>` | 관리자 상점 생성 |
+| `/상점관리 삭제` | 바라보는 상점 삭제 |
+| `/상점관리 새로고침` | 설정·메시지·화면 다시 읽기 |
+| `/상점관리 소유권이전 <계정명/별명>` | 상점 소유권 이전 확인 |
+| `/상점관리 화면설정` | 화면 배치 편집기 |
+| `/상점관리 명령설정` | 거래 시 실행할 명령어 편집 |
+
+관리자 전체 권한은 `ecs.admin`, 수익 조회 권한은 `ecs.checkprofits`입니다. 세부 관리 권한은 `ecs.admin.create`, `ecs.admin.remove`, `ecs.admin.reload`, `ecs.admin.transfer`입니다. 기존 권한 노드 이름을 유지하므로 권한 플러그인의 설정을 변경할 필요가 없습니다.
+
+`permissions.create-shops`를 켜면 `ecs.shops.limit.<개수>` 또는 `ecs.shops.limit.<월드>.<개수>`로 생성 가능한 상점 수를 제한할 수 있습니다.
+
+## 한국어와 화면 설정
+
+한국어 파일 `translations/Locale_KO.yml`만 배포하고 읽습니다. 이전 설정에 다른 언어가 지정되어 있어도 한국어로 전환하며, 이전 언어 파일은 로드하지 않습니다. 메시지의 색상 코드와 `%변수%`, 클릭 명령 문법은 유지하세요.
+
+- `config.yml`: 경제, 데이터베이스, 거래 옵션, 상자 위 표시 구조
+- `guis.yml`: 화면의 줄 수·항목 위치·아이템 종류
+- `translations/Locale_KO.yml`: 거래·설정·도움말·입력 안내 메시지
+- `shopCommands.yml`: 상점별 거래 명령어
+
+상자 위 문자는 TextDisplay, 아이템은 ItemDisplay로 표시합니다. 표시물은 해당 플레이어에게만 보이고, 접속 종료 또는 플러그인 종료 시 제거됩니다. 문자 변경은 TextDisplay 내용을 갱신하며 아이템은 줍거나 합칠 수 없습니다.
+
+`shops.hologram.holo-structure`와 `holo-structure-adminshop`에서 표시 순서를 변경합니다. `[item]`은 아이템 표시, `%item%`은 아이템 이름, `%buy%`·`%sell%`은 가격입니다. 기존 영어 기본 가격 문구는 한국어로 전환하고, 직접 작성한 표시 문구는 유지합니다.
+
+## 선택 연동
+
+- Kokonut-Core: 계정명과 서버 별명으로 플레이어를 조회합니다. 코어의 `ServerNicknameUtil.findUuidByIdentifier` API를 사용하며 상점 관리자 추가·제거, 소유권 이전, 관리자 입력용 채팅에서 지원합니다. 온라인 플레이어의 계정명과 별명을 자동완성합니다. 코어가 없으면 서버에 알려진 계정명만 사용할 수 있습니다. 입력은 UUID로 변환하여 저장합니다. 코어 API는 플러그인에 포함하지 않습니다.
+- WorldGuard 7.0.20 / WorldEdit 7.4.4: 설치된 경우 상점 생성·삭제·이용 플래그를 적용합니다. 두 API는 `provided`로 빌드하며 서버에 설치해야 합니다.
+- PlaceholderAPI: 설정된 거래 명령어 등의 플레이스홀더 처리
+- Multiverse-Core: 월드가 로드된 뒤 상점을 읽기 위한 로드 순서 연동
+
+Towny, AdvancedRegionMarket, WildChests, CMI, Slimefun 연동은 제거했습니다.
+
+## 빌드와 검증
+
+JDK 25와 Maven 3.9 이상에서 프로젝트 루트에서 실행합니다.
+
+```sh
+mvn clean verify
+```
+
+`.mvn/maven.config`에 따라 `.maven-cache`를 의존성 저장소로 사용합니다. 결과물은 `target/kokonut_chestshop-1.6.6.jar`입니다. 테스트는 한국어 메시지 키, 명령어 변환, 닉네임·실행 명령 본문 보존, 기존 상점 데이터 키와 기본 문구 이전을 검사합니다.
+
+실제 서버에서는 상점 생성·구매·판매, 코어 별명으로 관리자 추가·제거와 소유권 이전, TextDisplay·ItemDisplay 표시 및 제거를 확인하세요. 자동 테스트는 실제 서버 실행 검증을 대신하지 않습니다.
+
+## 원작과 라이선스
+
+[EzChestShop](https://github.com/ItzAmirreza/EzChestShop)을 기반으로 수정했습니다. 원작자 표기와 AGPL-3.0 라이선스는 [LICENSE](LICENSE)를 참고하세요.
 
 
-Ignore this part:
-
-![2023-03-04_20 35 02](https://user-images.githubusercontent.com/20891968/222955476-71ee5ecc-f3da-4cdc-b45c-e00d1f75075f.png)
-![2021-09-03_01 23 00](https://user-images.githubusercontent.com/20891968/222955507-ff555513-6ac9-4467-bb81-1208f606e3e9.png)
-![2021-09-03_12 35 36](https://user-images.githubusercontent.com/20891968/222955533-8ee09b99-408b-46ce-84be-4560960578af.png)
-![intro](https://user-images.githubusercontent.com/20891968/222955564-8033589b-55bf-4691-a807-5545d64a13b1.png)
-![INFINITE FEATURES](https://user-images.githubusercontent.com/20891968/222955639-416168a6-4068-41ef-8681-7ad514515701.png)
-![2021-09-03_00 25 24](https://user-images.githubusercontent.com/20891968/222955746-57e32bef-4db1-46a1-b516-fd348c6e5771.png)
-![2021-09-03_00 25 27](https://user-images.githubusercontent.com/20891968/222955777-86e24de4-826e-481e-af3e-c2c06188409e.png)
-![2021-09-03_00 25 32](https://user-images.githubusercontent.com/20891968/222955806-d42d6d05-39bd-4566-bbf7-a62e2d26906c.png)
-![2023-03-04_20 35 10](https://user-images.githubusercontent.com/20891968/222955828-07add018-aa62-433d-9880-4208655a8dcf.png)
-
-![Content_creators](https://user-images.githubusercontent.com/20891968/222956041-217ea30b-5f9a-4bb8-a304-ed5962bc44d6.png)
-![installations](https://user-images.githubusercontent.com/20891968/222956199-6f278a98-13d0-40ec-8389-4199df2a1705.png)
-
-
-![commands](https://user-images.githubusercontent.com/20891968/222956230-d71ce7ea-4295-4440-bc44-e13da3d543d8.png)
-![support](https://user-images.githubusercontent.com/20891968/222956443-00dc0c63-51dc-4e5d-86a3-b5e5dc70587f.png)
-![image](https://user-images.githubusercontent.com/20891968/235449301-7a12b967-a837-4e64-8e0b-c871a53e854e.png)
-![image](https://user-images.githubusercontent.com/20891968/235449309-ead31b66-7a06-4c1a-b79d-1c5cf2c41ed8.png)
-
-
-
-
-
+원본 Spigot 업데이트 조회와 OP 접속 알림은 제거했습니다. 기존 UpdateChecker에 있던 GUI 범위·겹침 검증은 GuiLayoutChecker로 분리해 유지합니다. bStats 통계는 이번 제거 대상에 포함하지 않았습니다.

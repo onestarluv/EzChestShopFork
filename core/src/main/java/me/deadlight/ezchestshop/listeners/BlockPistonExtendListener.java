@@ -60,7 +60,7 @@ public class BlockPistonExtendListener implements Listener {
                     Location shulkerLoc = block.getLocation();
                     if (ShopContainer.isShop(shulkerLoc)) {
 
-                        boolean adminshop = container.get(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"), PersistentDataType.INTEGER) == 1;
+                        boolean adminshop = container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"), PersistentDataType.INTEGER) == 1;
                         if (EzChestShop.worldguard) {
                             if (adminshop) {
                                 if (!WorldGuardUtils.queryStateFlag(FlagRegistry.REMOVE_ADMIN_SHOP, shulkerLoc)) {
@@ -194,11 +194,11 @@ public class BlockPistonExtendListener implements Listener {
     }
 
     private String getContainerString(PersistentDataContainer container, String key) {
-        return container.get(new NamespacedKey(EzChestShop.getPlugin(), key), PersistentDataType.STRING);
+        return container.get(me.deadlight.ezchestshop.utils.ShopKeys.key(key), PersistentDataType.STRING);
     }
 
     private Double getContainerDouble(PersistentDataContainer container, String key) {
-        return container.get(new NamespacedKey(EzChestShop.getPlugin(), key), PersistentDataType.DOUBLE);
+        return container.get(me.deadlight.ezchestshop.utils.ShopKeys.key(key), PersistentDataType.DOUBLE);
     }
 
 

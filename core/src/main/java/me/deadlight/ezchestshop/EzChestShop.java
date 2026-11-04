@@ -9,7 +9,6 @@ import me.deadlight.ezchestshop.data.DatabaseManager;
 import me.deadlight.ezchestshop.data.gui.GuiData;
 import me.deadlight.ezchestshop.data.LanguageManager;
 import me.deadlight.ezchestshop.data.ShopContainer;
-import me.deadlight.ezchestshop.integrations.AdvancedRegionMarket;
 import me.deadlight.ezchestshop.listeners.*;
 import me.deadlight.ezchestshop.tasks.LoadedChunksTask;
 import me.deadlight.ezchestshop.utils.*;
@@ -33,10 +32,7 @@ public final class EzChestShop extends JavaPlugin {
     private static Economy econ = null;
     public static boolean economyPluginFound = true;
 
-    public static boolean slimefun = false;
-    public static boolean towny = false;
     public static boolean worldguard = false;
-    public static boolean advancedregionmarket = false;
 
     private static TaskScheduler scheduler;
 
@@ -60,8 +56,13 @@ public final class EzChestShop extends JavaPlugin {
     public void onEnable() {
 
         plugin = this;
+        if (!Bukkit.getMinecraftVersion().equals("26.3")) {
+            getLogger().severe("이 플러그인은 Paper 26.3에서만 실행할 수 있습니다.");
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
+        }
         scheduler = UniversalScheduler.getScheduler(this);
-        logConsole("&c[&eEzChestShop&c] &aEnabling EzChestShop - version " + this.getDescription().getVersion());
+        logConsole("&c[&ekokonut_chestshop&c] &a상점 플러그인 시작 - 버전 " + this.getDescription().getVersion());
         saveDefaultConfig();
 
         try {
@@ -76,28 +77,17 @@ public final class EzChestShop extends JavaPlugin {
             Utils.recognizeDatabase();
         } else {
             logConsole(
-                    "&c[&eEzChestShop&c] &cDatabase type not specified/or is wrong in config.yml! Disabling plugin...");
+                    "&c[&ekokonut_chestshop&c] &cconfig.yml의 데이터베이스 종류가 올바르지 않아 플러그인을 종료합니다.");
             getServer().getPluginManager().disablePlugin(this);
             return;
-        }
-
-        // Plugin startup logic
-        if (!(getServer().getVersion().contains("1.19") || getServer().getVersion().contains("1.18")
-                || getServer().getVersion().contains("1.17") || getServer().getVersion().contains("1.16")
-                || getServer().getVersion().contains("1.20"))){
-            logConsole("&c[&eEzChestShop&c] &4This plugin only supports 1.16.5, 1.17.1, 1.18.2, 1.19.4 and 1.20.4!, &cself disabling...");
-            Bukkit.getPluginManager().disablePlugin(this);
-            return;
-        } else {
-            logConsole("&c[&eEzChestShop&c] &eCurrent Protocol version initialized.");
         }
 
         economyPluginFound = setupEconomy();
         if (!economyPluginFound) {
             Config.useXP = true;
             logConsole(
-            "&c[&eEzChestShop&c] &4Cannot find vault or economy plugin. Switching to XP based economy... " +
-                "&ePlease note that you need vault and at least one economy plugin installed to use a money based system.");
+            "&c[&ekokonut_chestshop&c] &4Vault 또는 경제 플러그인이 없어 경험치 경제로 전환합니다. " +
+                "&e화폐 거래를 사용하려면 Vault와 경제 플러그인을 설치하세요.");
 //            Bukkit.getPluginManager().disablePlugin(this);
 //            return;
         }
@@ -117,12 +107,7 @@ public final class EzChestShop extends JavaPlugin {
             e.printStackTrace();
         }
 
-        //check if plugin "AdvancedRegionMarket" is installed
-        if (getServer().getPluginManager().getPlugin("AdvancedRegionMarket") != null) {
-            advancedregionmarket = true;
-            logConsole("&c[&eEzChestShop&c] &eAdvancedRegionMarket integration initialized.");
-        }
-
+        me.deadlight.ezchestshop.integrations.KokonutNames.initialize();
         registerListeners();
         registerCommands();
         registerTabCompleters();
@@ -130,9 +115,6 @@ public final class EzChestShop extends JavaPlugin {
         Metrics metrics = new Metrics(this, 10756);
         metrics.addCustomChart(new Metrics.SimplePie("database_type", () -> {
             return Config.database_type.toString();
-        }));
-        metrics.addCustomChart(new Metrics.SimplePie("update_notification", () -> {
-            return String.valueOf(Config.notify_updates);
         }));
         metrics.addCustomChart(new Metrics.SimplePie("language", () -> {
             return Config.language;
@@ -268,23 +250,13 @@ public final class EzChestShop extends JavaPlugin {
 
         }));
 
-        if (getServer().getPluginManager().getPlugin("Slimefun") != null) {
-            slimefun = true;
-            logConsole("&c[&eEzChestShop&c] &eSlimefun integration initialized.");
-        }
-
-        if (getServer().getPluginManager().getPlugin("Towny") != null) {
-            towny = true;
-            logConsole("&c[&eEzChestShop&c] &eTowny integration initialized.");
-        }
-
         ShopContainer.queryShopsToMemory();
         ShopContainer.startSqlQueueTask();
         if (Config.check_for_removed_shops) {
             LoadedChunksTask.startTask();
         }
 
-        UpdateChecker checker = new UpdateChecker();
+        GuiLayoutChecker checker = new GuiLayoutChecker();
         checker.check();
     }
 
@@ -296,7 +268,7 @@ public final class EzChestShop extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ChatListener(), this);
         getServer().getPluginManager().registerEvents(new BlockPistonExtendListener(), this);
         getServer().getPluginManager().registerEvents(new CommandCheckProfits(), this);
-        getServer().getPluginManager().registerEvents(new UpdateChecker(), this);
+        getServer().getPluginManager().registerEvents(new GuiLayoutChecker(), this);
         getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
         getServer().getPluginManager().registerEvents(new ChestShopBreakPrevention(), this);
         // Add Config check over here, to change the Shop display varient.
@@ -307,49 +279,38 @@ public final class EzChestShop extends JavaPlugin {
             getServer().getPluginManager().registerEvents(new PlayerLookingAtChestShop(), this);
             getServer().getPluginManager().registerEvents(new PlayerLeavingListener(), this);
         }
-        //This is for integration with AdvancedRegionMarket
-        if (advancedregionmarket) {
-            getServer().getPluginManager().registerEvents(new AdvancedRegionMarket(), this);
-        }
 
     }
 
     private void registerCommands() {
-        PluginCommand ecs = getCommand("ecs");
-        PluginCommand ecsadmin = getCommand("ecsadmin");
-        CommandRegister register = new CommandRegister();
-        try {
-            if (Config.command_shop_alias) {
-                register.registerCommandAlias(ecs, "shop");
-            }
-            if (Config.command_adminshop_alias) {
-                register.registerCommandAlias(ecsadmin, "adminshop");
-            }
-        } catch (CommandFetchException e) {
-            e.printStackTrace();
-        }
-        ecs.setExecutor(new MainCommands());
-        ecsadmin.setExecutor(new EcsAdmin());
-        getCommand("checkprofits").setExecutor(new CommandCheckProfits());
+        MainCommands shop = new MainCommands();
+        EcsAdmin admin = new EcsAdmin();
+        CommandCheckProfits profits = new CommandCheckProfits();
+        registerKoreanCommand("상점", shop, shop, me.deadlight.ezchestshop.commands.KoreanCommand.Kind.SHOP);
+        registerKoreanCommand("상점관리", admin, admin, me.deadlight.ezchestshop.commands.KoreanCommand.Kind.ADMIN);
+        registerKoreanCommand("상점수익", profits, profits, me.deadlight.ezchestshop.commands.KoreanCommand.Kind.PROFITS);
     }
-
-    private void registerTabCompleters() {
-        getCommand("ecs").setTabCompleter(new MainCommands());
-        getCommand("ecsadmin").setTabCompleter(new EcsAdmin());
-        getCommand("checkprofits").setTabCompleter(new CommandCheckProfits());
+    private void registerKoreanCommand(String name, org.bukkit.command.CommandExecutor executor,
+                                       org.bukkit.command.TabCompleter completer,
+                                       me.deadlight.ezchestshop.commands.KoreanCommand.Kind kind) {
+        var handler = new me.deadlight.ezchestshop.commands.KoreanCommand(executor, completer, kind);
+        var command = java.util.Objects.requireNonNull(getCommand(name), name);
+        command.setExecutor(handler);
+        command.setTabCompleter(handler);
     }
+    private void registerTabCompleters() { /* 함께 등록됩니다. */ }
 
     @Override
     public void onDisable() {
-        // Plugin shutdown logic
+        Paper26_3.INSTANCE.close();
         if(scheduler != null)
             scheduler.cancelTasks();
-        logConsole("&c[&eEzChestShop&c] &bSaving remained sql cache...");
+        logConsole("&c[&ekokonut_chestshop&c] &b남은 상점 변경 사항을 저장합니다...");
         ShopContainer.saveSqlQueueCache();
 
         getDatabase().disconnect();
 
-        logConsole("&c[&eEzChestShop&c] &aCompleted. ");
+        logConsole("&c[&ekokonut_chestshop&c] &a완료했습니다.");
 
         try {
             for (Object object : Utils.onlinePackets) {
@@ -381,7 +342,7 @@ public final class EzChestShop extends JavaPlugin {
 
         }
 
-        logConsole("&c[&eEzChestShop&c] &4Plugin is now disabled. ");
+        logConsole("&c[&ekokonut_chestshop&c] &4플러그인을 종료했습니다.");
 
     }
 

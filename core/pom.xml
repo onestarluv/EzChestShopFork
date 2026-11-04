@@ -6,19 +6,20 @@
 
     <groupId>me.deadlight</groupId>
     <artifactId>EzChestShop-core</artifactId>
-    <version>${project.parent.version}</version>
     <packaging>jar</packaging>
     <parent>
         <groupId>me.deadlight</groupId>
         <artifactId>EzChestShop-parent</artifactId>
-        <version>1.6.6</version>
+        <version>cbt-1.0</version>
     </parent>
 
     <name>EzChestShop-core</name>
 
-    <description>Easy Chest Shop that any server owner wants that for his/her players</description>
+    <description>한국어 상자 상점, 디스플레이 엔티티 및 Kokonut-Core 별명 연동</description>
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>25</java.version>
+        <worldguard.version>7.0.20</worldguard.version>
+        <worldedit.version>7.4.4</worldedit.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -27,7 +28,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>3.14.1</version>
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
@@ -36,8 +37,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.2.4</version>
+                <version>3.6.1</version>
                 <configuration>
+                    <artifactSet>
+                        <excludes><exclude>net.kyori:*</exclude></excludes>
+                    </artifactSet>
                     <relocations>
                         <relocation>
                             <pattern>dev.triumphteam.gui</pattern>
@@ -46,10 +50,6 @@
                         <relocation>
                             <pattern>de.themoep.minedown</pattern>
                             <shadedPattern>me.deadlight.ezchestshop.minedown</shadedPattern>
-                        </relocation>
-                        <relocation>
-                            <pattern>net.kyori</pattern>
-                            <shadedPattern>me.deadlight.ezchestshop.kyori</shadedPattern>
                         </relocation>
                     </relocations>
                 </configuration>
@@ -72,72 +72,60 @@
     </build>
 
     <repositories>
+        <repository><id>central-first</id><url>https://repo.maven.apache.org/maven2/</url></repository>
         <repository>
-            <id>spigotmc-repo</id>
-            <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
+            <id>enginehub</id>
+            <url>https://maven.enginehub.org/repo/</url>
         </repository>
         <repository>
-            <id>sonatype</id>
-            <url>https://oss.sonatype.org/content/groups/public/</url>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
         </repository>
         <repository>
-            <id>bg-repo</id>
-            <url>https://repo.bg-software.com/repository/api/</url>
-        </repository>
-        <repository>
-            <id>repo</id>
-            <url>https://repo.mattstudios.me/artifactory/public/</url>
-        </repository>
-        <repository>
             <id>minebench-repo</id>
             <url>https://repo.minebench.de/</url>
         </repository>
         <repository>
-            <id>sk89q-repo</id>
-            <url>https://maven.enginehub.org/repo/</url>
-        </repository>
-        <repository>
             <id>placeholderapi</id>
-            <url>https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
-        </repository>
-        <repository>
-            <id>glaremasters repo</id>
-            <url>https://repo.glaremasters.me/repository/towny/</url>
-        </repository>
-        <repository>
-            <id>alex9849</id>
-            <url>https://nexus.alex9849.net/repository/maven-releases/</url>
+            <url>https://repo.helpch.at/releases/</url>
         </repository>
     </repositories>
 
     <dependencies>
         <dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot</artifactId>
-            <version>1.20.4-R0.1-SNAPSHOT</version>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>26.3.build.230-stable</version>
             <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>org.bukkit</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.spigotmc</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>com.github.MilkBowl</groupId>
             <artifactId>VaultAPI</artifactId>
             <version>1.7</version>
             <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>org.bukkit</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.spigotmc</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>dev.triumphteam</groupId>
             <artifactId>triumph-gui</artifactId>
             <version>3.1.2</version>
-        </dependency>
-
-        <dependency>
-            <groupId>com.github.Slimefun</groupId>
-            <artifactId>Slimefun4</artifactId>
-            <version>RC-27</version>
-            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>de.themoep</groupId>
@@ -148,8 +136,22 @@
         <dependency>
             <groupId>com.sk89q.worldguard</groupId>
             <artifactId>worldguard-bukkit</artifactId>
-            <version>7.0.5</version>
+            <version>${worldguard.version}</version>
             <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>org.bukkit</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.spigotmc</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.sk89q.worldedit</groupId>
+            <artifactId>worldedit-bukkit</artifactId>
+            <version>${worldedit.version}</version>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>org.bukkit</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.spigotmc</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>com.zaxxer</groupId>
@@ -165,20 +167,12 @@
         <dependency>
             <groupId>me.clip</groupId>
             <artifactId>placeholderapi</artifactId>
-            <version>2.11.3</version>
+            <version>2.11.6</version>
             <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.palmergames.bukkit.towny</groupId>
-            <artifactId>towny</artifactId>
-            <version>0.99.5.0</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>net.alex9849.advancedregionmarket</groupId>
-            <artifactId>advancedregionmarket</artifactId>
-            <version>3.5.3</version>
-            <scope>provided</scope>
+            <exclusions>
+                <exclusion><groupId>org.bukkit</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.spigotmc</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>com.github.Anon8281</groupId>

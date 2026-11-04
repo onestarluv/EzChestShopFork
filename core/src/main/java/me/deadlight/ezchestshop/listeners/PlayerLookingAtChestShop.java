@@ -50,8 +50,8 @@ public class PlayerLookingAtChestShop implements Listener {
                     Chest leftchest = (Chest) doubleChest.getLeftSide();
                     Chest rightchest = (Chest) doubleChest.getRightSide();
 
-                    if (leftchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)
-                            || rightchest.getPersistentDataContainer().has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+                    if (leftchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)
+                            || rightchest.getPersistentDataContainer().has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
                         PersistentDataContainer rightone = null;
 
@@ -69,16 +69,16 @@ public class PlayerLookingAtChestShop implements Listener {
 //                                    "[ECS] Something unexpected happened with this container's data, so this shop has been removed.");
 //                            return;
 //                        }
-                        ItemStack thatItem = Utils.decodeItem(rightone.get(new NamespacedKey(EzChestShop.getPlugin(), "item"), PersistentDataType.STRING));
-                        double buy = rightone.get(new NamespacedKey(EzChestShop.getPlugin(), "buy"), PersistentDataType.DOUBLE);
-                        double sell = rightone.get(new NamespacedKey(EzChestShop.getPlugin(), "sell"), PersistentDataType.DOUBLE);
-                        boolean is_adminshop = rightone.get(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"),
+                        ItemStack thatItem = Utils.decodeItem(rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("item"), PersistentDataType.STRING));
+                        double buy = rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"), PersistentDataType.DOUBLE);
+                        double sell = rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"), PersistentDataType.DOUBLE);
+                        boolean is_adminshop = rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"),
                                 PersistentDataType.INTEGER) == 1;
-                        boolean is_dbuy = rightone.get(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"),
+                        boolean is_dbuy = rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"),
                                 PersistentDataType.INTEGER) == 1;
-                        boolean is_dsell = rightone.get(new NamespacedKey(EzChestShop.getPlugin(), "dsell"),
+                        boolean is_dsell = rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"),
                                 PersistentDataType.INTEGER) == 1;
-                        OfflinePlayer offlinePlayerOwner = Bukkit.getOfflinePlayer(UUID.fromString(rightone.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)));
+                        OfflinePlayer offlinePlayerOwner = Bukkit.getOfflinePlayer(UUID.fromString(rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)));
                         String shopOwner = offlinePlayerOwner.getName();
                         if (shopOwner == null) {
                             shopOwner = ChatColor.RED + "Error";
@@ -96,7 +96,7 @@ public class PlayerLookingAtChestShop implements Listener {
                     //not a double chest
 
                     PersistentDataContainer container = ((TileState)target.getState()).getPersistentDataContainer();
-                    if (container.has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+                    if (container.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
 //                        if (Utils.validateContainerValues(container, ShopContainer.getShop(target.getLocation()))) {
 //                            EzChestShop.logConsole(
@@ -104,16 +104,16 @@ public class PlayerLookingAtChestShop implements Listener {
 //                            return;
 //                        }
                         //show the hologram
-                        ItemStack thatItem = Utils.decodeItem(container.get(new NamespacedKey(EzChestShop.getPlugin(), "item"), PersistentDataType.STRING));
-                        double buy = container.get(new NamespacedKey(EzChestShop.getPlugin(), "buy"), PersistentDataType.DOUBLE);
-                        double sell = container.get(new NamespacedKey(EzChestShop.getPlugin(), "sell"), PersistentDataType.DOUBLE);
-                        boolean is_adminshop = container.get(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"),
+                        ItemStack thatItem = Utils.decodeItem(container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("item"), PersistentDataType.STRING));
+                        double buy = container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"), PersistentDataType.DOUBLE);
+                        double sell = container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"), PersistentDataType.DOUBLE);
+                        boolean is_adminshop = container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"),
                                 PersistentDataType.INTEGER) == 1;
-                        boolean is_dbuy = container.get(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"),
+                        boolean is_dbuy = container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"),
                                 PersistentDataType.INTEGER) == 1;
-                        boolean is_dsell = container.get(new NamespacedKey(EzChestShop.getPlugin(), "dsell"),
+                        boolean is_dsell = container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"),
                                 PersistentDataType.INTEGER) == 1;
-                        OfflinePlayer offlinePlayerOwner = Bukkit.getOfflinePlayer(UUID.fromString(container.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)));
+                        OfflinePlayer offlinePlayerOwner = Bukkit.getOfflinePlayer(UUID.fromString(container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)));
                         String shopOwner = offlinePlayerOwner.getName();
                         if (shopOwner == null) {
                             shopOwner = ChatColor.RED + "Error";
@@ -147,7 +147,7 @@ public class PlayerLookingAtChestShop implements Listener {
         itemname = Utils.getFinalItemName(thatItem);
         List<String> possibleCounts = Utils.calculatePossibleAmount(Bukkit.getOfflinePlayer(player.getUniqueId()),
                 Bukkit.getOfflinePlayer(UUID.fromString(((TileState) shopLocation.getBlock().getState()).getPersistentDataContainer()
-                        .get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING))), player.getInventory().getStorageContents(),
+                        .get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING))), player.getInventory().getStorageContents(),
                 Utils.getBlockInventory(shopLocation.getBlock()).getStorageContents(),
                 buy, sell, thatItem);
 
@@ -283,7 +283,7 @@ public class PlayerLookingAtChestShop implements Listener {
         Location holoLoc;
         Inventory inventory = Utils.getBlockInventory(containerBlock);
         PersistentDataContainer container = ((TileState) containerBlock.getState()).getPersistentDataContainer();
-        String rotation = container.get(new NamespacedKey(EzChestShop.getPlugin(), "rotation"), PersistentDataType.STRING);
+        String rotation = container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING);
         rotation = rotation == null ? Config.settings_defaults_rotation : rotation;
         rotation = Config.holo_rotation ? rotation : Config.settings_defaults_rotation;
         //Add rotation checks

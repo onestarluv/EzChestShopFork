@@ -47,7 +47,7 @@ public class BlockPlaceListener implements Listener {
             if (shulker.hasItemMeta()) {
                 ItemMeta meta = shulker.getItemMeta();
                 PersistentDataContainer container = meta.getPersistentDataContainer();
-                if (container.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING) != null) {
+                if (container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING) != null) {
                     TileState state = ((TileState) block.getState());
                     PersistentDataContainer bcontainer = state.getPersistentDataContainer();
                     bcontainer = ShopContainer.copyContainerData(container, bcontainer);

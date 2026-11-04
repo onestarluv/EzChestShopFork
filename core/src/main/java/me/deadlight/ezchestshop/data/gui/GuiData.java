@@ -1,7 +1,7 @@
 package me.deadlight.ezchestshop.data.gui;
 
 import me.deadlight.ezchestshop.EzChestShop;
-import me.deadlight.ezchestshop.listeners.UpdateChecker;
+import me.deadlight.ezchestshop.listeners.GuiLayoutChecker;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -29,7 +29,7 @@ public class GuiData {
     public static void loadGuiData() {
         File customConfigFile = new File(EzChestShop.getPlugin().getDataFolder(), "guis.yml");
         if (!customConfigFile.exists()) {
-            EzChestShop.logConsole("&c[&eEzChestShop&c] &eGenerating guis.yml file...");
+            EzChestShop.logConsole("&c[&ekokonut_chestshop&c] &eGenerating guis.yml file...");
             customConfigFile.getParentFile().mkdirs();
             EzChestShop.getPlugin().saveResource("guis.yml", false);
             customConfigFile = new File(EzChestShop.getPlugin().getDataFolder(), "guis.yml");
@@ -40,7 +40,7 @@ public class GuiData {
         logs = new ContainerGui(guisConfig, "transaction-logs");
         messageManager = new ContainerGui(guisConfig, "hologram-messages-manager");
         config = guisConfig;
-        new UpdateChecker().resetGuiCheck();
+        new GuiLayoutChecker().resetGuiCheck();
     }
 
     public static ContainerGui getLogs() {
@@ -88,7 +88,7 @@ public class GuiData {
 //        }
 
         if (changed) {
-            EzChestShop.logConsole("&c[&eEzChestShop&c] &eUpdating guis.yml file...");
+            EzChestShop.logConsole("&c[&ekokonut_chestshop&c] &eUpdating guis.yml file...");
             fc.save(new File(EzChestShop.getPlugin().getDataFolder(), "guis.yml"));
             loadGuiData();
         }

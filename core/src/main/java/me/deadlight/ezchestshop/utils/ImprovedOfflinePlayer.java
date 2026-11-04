@@ -11,22 +11,8 @@ public abstract class ImprovedOfflinePlayer {
     protected boolean isOnline;
     protected boolean exists;
 
-    public static ImprovedOfflinePlayer improvedOfflinePlayer;
 
-    static {
-        try {
-
-            if (Utils.isFolia()) {
-                improvedOfflinePlayer = (ImprovedOfflinePlayer) Class.forName("me.deadlight.ezchestshop.utils.ImprovedOfflinePlayer_v1_20_R3").newInstance();
-            } else {
-                String packageName = Utils.class.getPackage().getName();
-                String internalsName = Bukkit.getServer().getClass().getPackage().getName().split("\\.")[3];
-                improvedOfflinePlayer = (ImprovedOfflinePlayer) Class.forName(packageName + ".ImprovedOfflinePlayer_" + internalsName).newInstance();
-            }
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | ClassCastException exception) {
-            Bukkit.getLogger().log(Level.SEVERE, "EzChestShop could not find a valid implementation for this server version.");
-        }
-    }
+    public static final ImprovedOfflinePlayer improvedOfflinePlayer = new OfflinePlayer26_3();
 
     public ImprovedOfflinePlayer() {
     }

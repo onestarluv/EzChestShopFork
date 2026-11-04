@@ -52,8 +52,6 @@ public class Config {
     public static int settings_hologram_message_line_count_default;
     public static boolean settings_hologram_message_show_empty_shop_always;
 
-    public static boolean command_shop_alias;
-    public static boolean command_adminshop_alias;
     public static int command_checkprofit_lines_pp;
 
     public static boolean permissions_create_shop_enabled;
@@ -65,12 +63,10 @@ public class Config {
     public static String language;
     public static boolean debug_logging;
 
-    public static boolean notify_updates;
     public static boolean notify_overlapping_gui_items;
     public static boolean notify_overflowing_gui_items;
 
     public static boolean worldguard_integration;
-    public static boolean towny_integration_shops_only_in_shop_plots;
     public static Database database_type;
     public static String databasemysql_ip;
     public static int databasemysql_port;
@@ -106,6 +102,7 @@ public class Config {
 
         EzChestShop.getPlugin().reloadConfig();
         FileConfiguration config = EzChestShop.getPlugin().getConfig();
+        if (localizeDefaults(config)) EzChestShop.getPlugin().saveConfig();
         currency = config.getString("economy.server-currency");
         useXP = EzChestShop.economyPluginFound ? config.getBoolean("economy.use-xp") : true;
 
@@ -146,8 +143,6 @@ public class Config {
         settings_hologram_message_line_count_default = config.getInt("shops.settings.hologram-messages.line-count-default");
         settings_hologram_message_show_empty_shop_always = config.getBoolean("shops.settings.hologram-messages.show-empty-shop-always");
 
-        command_shop_alias = config.getBoolean("commands.alias.ecs-shop");
-        command_adminshop_alias = config.getBoolean("commands.alias.ecsadmin-adminshop");
         command_checkprofit_lines_pp = config.getInt("commands.checkprofit-lines-per-page");
 
         permissions_create_shop_enabled = config.getBoolean("permissions.create-shops");
@@ -156,22 +151,13 @@ public class Config {
 
         check_for_removed_shops = config.getBoolean("tasks.check-for-removed-shops");
 
-        language = config.getString("language");
-        if (!LanguageManager.getSupportedLanguages().contains(language)) {
-            if (LanguageManager.getFoundlanguages().contains(language + ".yml")) {
-                EzChestShop.logConsole("&c[&eEzChestShop&c]&e Using externally created language: " + language + ".");
-            } else {
-                EzChestShop.logConsole("&c[&eEzChestShop&c] Error. Non supported language: " + language + ". Switching to Locale_EN.");
-                language = "Locale_EN";
-            }
-        }
+        language = "Locale_KO";
+        config.set("language", language);
         debug_logging = config.getBoolean("debug.logging");
 
-        notify_updates = config.getBoolean("other.notify-op-of-updates");
         notify_overlapping_gui_items = config.getBoolean("other.notify-op-of-overlapping-gui-items");
         notify_overflowing_gui_items = config.getBoolean("other.notify-op-of-overflowing-gui-items");
         worldguard_integration = config.getBoolean("integration.worldguard");
-        towny_integration_shops_only_in_shop_plots = config.getBoolean("integration.towny.shops-only-in-shop-plots");
         database_type = Database.valueOf(
                 Normalizer.normalize(config.getString("database.type"), Normalizer.Form.NFD)
                         .replaceAll("\\p{M}", "").toUpperCase());
@@ -197,6 +183,23 @@ public class Config {
 
         shopCommandsEnabled = config.getBoolean("shops.commands.enabled");
         shopCommandManager = new ShopCommandManager();
+    }
+
+    /** Migrates only the former bundled defaults; custom shop text is preserved. */
+    public static boolean localizeDefaults(FileConfiguration config) {
+        boolean changed = !"Locale_KO".equals(config.getString("language"));
+        config.set("language", "Locale_KO");
+        String english = "<buy>&fBuy: &a%buy% %currency%</buy><separator> &f| </separator><sell>&fSell: &c%sell% %currency%</sell>";
+        String korean = "<buy>&f구매: &a%buy% %currency%</buy><separator> &f| </separator><sell>&f판매: &c%sell% %currency%</sell>";
+        for (String key : List.of("shops.hologram.holo-structure", "shops.hologram.holo-structure-adminshop")) {
+            List<String> lines = new ArrayList<>(config.getStringList(key));
+            lines.replaceAll(line -> line.equals(english) ? korean : line);
+            if (!lines.equals(config.getStringList(key))) {
+                config.set(key, lines);
+                changed = true;
+            }
+        }
+        return changed;
     }
 
 
@@ -292,7 +295,7 @@ public class Config {
 
 // Author for buy-sell embed
             Map<String, Object> buySellAuthor = new HashMap<>();
-            buySellAuthor.put("name", "EzChestShop");
+            buySellAuthor.put("name", "kokonut_chestshop");
             buySellAuthor.put("url", "https://www.spigotmc.org/resources/ez-chest-shop-ecs-1-14-x-1-19-x-mega-update.90411/");
             buySellAuthor.put("icon_url", "https://cdn.discordapp.com/icons/902975048514678854/3f77b7a41dd80f018988d4a5d676273e.webp?size=128");
             buySellEmbed.put("author", buySellAuthor);
@@ -335,7 +338,7 @@ public class Config {
 
 // Author for new-shop embed
             Map<String, Object> newShopAuthor = new HashMap<>();
-            newShopAuthor.put("name", "EzChestShop");
+            newShopAuthor.put("name", "kokonut_chestshop");
             newShopAuthor.put("url", "https://www.spigotmc.org/resources/ez-chest-shop-ecs-1-14-x-1-19-x-mega-update.90411/");
             newShopAuthor.put("icon_url", "https://cdn.discordapp.com/icons/902975048514678854/3f77b7a41dd80f018988d4a5d676273e.webp?size=128");
             newShopEmbed.put("author", newShopAuthor);
@@ -357,18 +360,12 @@ public class Config {
         if (!updated1_5_7) {
             fc.set("economy.use-xp", false);
             fc.set("shops.commands.enabled", false);
-            fc.set("shops.commands.shop.buy.*", Arrays.asList("/tell %player_name% You bought an Item!", "/tell %player_name% Thanks for shopping!"));
-            fc.set("shops.commands.shop.sell.*", Arrays.asList("/tell %player_name% You sold an Item!"));
-            fc.set("shops.commands.shop.open", Arrays.asList("/tell %player_name% Opening shop!"));
-            fc.set("shops.commands.adminshop.buy.*", Arrays.asList("/tell %player_name% You bought an admin Item!"));
-            fc.set("shops.commands.adminshop.sell.*", Arrays.asList("/tell %player_name% You sold an admin Item!"));
-            fc.set("shops.commands.adminshop.open", Arrays.asList("/tell %player_name% Opening adminshop!"));
-            fc.save(new File(EzChestShop.getPlugin().getDataFolder(), "config.yml"));
-            Config.loadConfig();
-        }
-
-        if (!fc.isBoolean("integration.towny.shops-only-in-shop-plots")) {
-            fc.set("integration.towny.shops-only-in-shop-plots", true);
+            fc.set("shops.commands.shop.buy.*", Arrays.asList("/tell %player_name% 아이템을 구매했습니다!", "/tell %player_name% 이용해 주셔서 감사합니다!"));
+            fc.set("shops.commands.shop.sell.*", Arrays.asList("/tell %player_name% 아이템을 판매했습니다!"));
+            fc.set("shops.commands.shop.open", Arrays.asList("/tell %player_name% 상점을 엽니다!"));
+            fc.set("shops.commands.adminshop.buy.*", Arrays.asList("/tell %player_name% 관리자 상점에서 아이템을 구매했습니다!"));
+            fc.set("shops.commands.adminshop.sell.*", Arrays.asList("/tell %player_name% 관리자 상점에 아이템을 판매했습니다!"));
+            fc.set("shops.commands.adminshop.open", Arrays.asList("/tell %player_name% 관리자 상점을 엽니다!"));
             fc.save(new File(EzChestShop.getPlugin().getDataFolder(), "config.yml"));
             Config.loadConfig();
         }

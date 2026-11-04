@@ -1,8 +1,10 @@
+# kokonut_chestshop 화면 배치
+# row와 column은 1부터 시작합니다. 표시 문구는 translations/Locale_KO.yml에서 변경합니다.
+# 항목 식별자와 material 이름은 내부 설정 키입니다.
 shop-gui:
   rows: 3
   background: default
   items:
-    # You can use sell-1/2/3/4/.../1728/all to sell different quantities of items.
     sell-64:
       row: 2
       column: 3
@@ -13,12 +15,10 @@ shop-gui:
       column: 4
       material: red_dye
       count: 1
-    # The material of the shop item cannot be changes as it depends on the item being sold/bought.
     shop-item:
       row: 2
       column: 5
       count: 1
-    # You can use buy-1/2/3/4/.../1728/all to buy different quantities of items.
     buy-1:
       row: 2
       column: 6
@@ -94,7 +94,6 @@ shop-settings:
       column: 5
       material: oak_sign
       count: 1
-    # To change the item for different rotations, use hologram-rotation-up/north/east/south/west/down
     hologram-rotation-all:
       row: 2
       column: 6
@@ -133,7 +132,6 @@ transaction-logs:
       column: 1
       material: dark_oak_door
       count: 1
-    # The transaction item may only have a count and a material. This item will be repeated all over the menu, except for the slot of the back item.
     transaction-item:
       material: paper
       count: 1
@@ -146,7 +144,6 @@ hologram-messages-manager:
       column: 1
       material: dark_oak_door
       count: 1
-    # The hologram message item may only have a count and a material. This item will be repeated all over the menu, except for the slot of the back item.
     hologram-message-item:
       material: chest
       count: 1

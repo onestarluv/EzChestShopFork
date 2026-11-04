@@ -154,7 +154,7 @@ public class ShopCommandManager {
         File customConfigFile = new File(EzChestShop.getPlugin().getDataFolder(),
                 "shopCommands.yml");
         if (!customConfigFile.exists()) {
-            EzChestShop.logConsole("&c[&eEzChestShop&c] &eGenerating shopCommands file...");
+            EzChestShop.logConsole("&c[&ekokonut_chestshop&c] &e거래 명령어 설정 파일을 생성합니다...");
             customConfigFile.getParentFile().mkdirs();
             EzChestShop.getPlugin().saveResource("shopCommands.yml", false);
         }
@@ -325,24 +325,24 @@ public class ShopCommandManager {
         EzShop shop = ShopContainer.getShop(location);
         if (shop == null) return;
         compb.append("\n----------------------------------------------------\n").color(ChatColor.YELLOW);
-        compb.append("Editing " + (shop.getSettings().isAdminshop() ? "admin " : "") + "shop trading " +
+        compb.append("편집: " + (shop.getSettings().isAdminshop() ? "관리자 " : "") + "상점 아이템: " +
                         Utils.getFinalItemName(shop.getShopItem()) + "\n").color(ChatColor.YELLOW);
 
         compb.append(
-                "Choose a action from below! Whenever this action is performed, the configured commands will be executed!\n",
+                "명령어를 실행할 거래 유형을 선택하세요.\n",
                 ComponentBuilder.FormatRetention.NONE).color(ChatColor.GRAY);
         for (int i = 0; i < ShopAction.values().length; i++) {
             ShopAction action = ShopAction.values()[i];
             String option = "";
             if (!hasActionOptions(action)){
-                option = " none";
+                option = " 없음";
             }
             compb.append(" - ", ComponentBuilder.FormatRetention.NONE).color(ChatColor.GOLD)
-                    .append(Utils.capitalizeFirstSplit(action.name())).color(ChatColor.YELLOW)
+                    .append(Utils.capitalizeFirstSplit(me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()))).color(ChatColor.YELLOW)
                     .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                            "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + " " + action.name() + option))
-                    .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text("Click to edit the " +
-                            action.name() + " action!")));
+                            "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + option))
+                    .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text("클릭하여 편집: " +
+                            me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + " 유형")));
             if (i != ShopAction.values().length - 1) {
                 compb.append("\n", ComponentBuilder.FormatRetention.NONE);
             }
@@ -362,10 +362,10 @@ public class ShopCommandManager {
         if (shop == null) return;
         compb.append("\n----------------------------------------------------\n").color(ChatColor.YELLOW);
         compb.append(
-                "Choose a option from below! * is the wildcard option that will be executed every time. " +
-                        "The buy and sell options are for specific buy/sell amounts, so use numbers!\n",
+                "옵션을 선택하세요. *는 항상 실행됩니다. " +
+                        "구매·판매 옵션에는 거래 수량을 숫자로 입력하세요.\n",
                 ComponentBuilder.FormatRetention.NONE).color(ChatColor.GRAY);
-        compb.append("Editing options of " + (shop.getSettings().isAdminshop() ? "admin " : "") + "shop trading " +
+        compb.append("옵션 편집: " + (shop.getSettings().isAdminshop() ? "관리자 " : "") + "상점 아이템: " +
                 Utils.getFinalItemName(shop.getShopItem()) + "\n").color(ChatColor.YELLOW);
 
         ShopCommandsAtLocation commandsAtLocation;
@@ -383,21 +383,21 @@ public class ShopCommandManager {
             compb.append(" - ", ComponentBuilder.FormatRetention.NONE).color(ChatColor.GOLD)
                     .append(Utils.capitalizeFirstSplit(option)).color(ChatColor.YELLOW)
                     .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                            "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + " " + action.name() + " " + option))
-                    .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text("Click to edit the " +
-                            option + " option!")))
+                            "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + " " + option))
+                    .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text("클릭하여 편집: " +
+                            option + " 옵션")))
                     .append("\n");
         }
 
         //TODO add a button to add a new option
         compb.append("[+]", ComponentBuilder.FormatRetention.NONE).color(ChatColor.GREEN)
                 .event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,
-                        "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + " " + action.name() + " "))
-                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text("Click to add a new option!")));
-        compb.append("\n ← Back").color(ChatColor.GRAY)
-                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "Go back to the action selection")))
+                        "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + " "))
+                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text("클릭하여 옵션 추가!")));
+        compb.append("\n ← 돌아가기").color(ChatColor.GRAY)
+                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "거래 유형 선택으로 돌아가기")))
                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                        "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0)));
+                        "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0)));
 
         player.spigot().sendMessage(compb.create());
     }
@@ -409,7 +409,7 @@ public class ShopCommandManager {
             option = null;
         }
         // none is passed as the option if option is null.
-        String optionCmd = (option == null ? "none" : option);
+        String optionCmd = (option == null ? "없음" : option);
         EzShop shop = ShopContainer.getShop(location);
         if (shop == null) return;
         ShopCommandManager.ShopCommandsAtLocation cmdsAtLoc = getCommandsOfShop(location);
@@ -417,10 +417,10 @@ public class ShopCommandManager {
             cmdsAtLoc = new ShopCommandManager.ShopCommandsAtLocation();
         }
         compb.append("----------------------------------------------------\n").color(ChatColor.YELLOW);
-        compb.append("Editing " + action.name() + (option != null ? " " + option : "") + " commands of " + (shop.getSettings().isAdminshop() ? "admin " : "") + "shop trading " +
+        compb.append("편집: " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + (option != null ? " " + option : "") + " 명령어 / " + (shop.getSettings().isAdminshop() ? "관리자 " : "") + "상점 아이템: " +
                 Utils.getFinalItemName(shop.getShopItem()) + "\n").color(ChatColor.YELLOW);
         compb.append(
-                "Add/Edit/Delete commands here. If you need longer commands, use the shopCommands.yml file!\n",
+                "거래 명령어를 추가·수정·삭제합니다. 긴 명령어는 shopCommands.yml에서 편집하세요.\n",
                 ComponentBuilder.FormatRetention.NONE).color(ChatColor.GRAY);
         final String finalOption = option; // required for the lambda expression below.
         List<ShopCommandManager.ShopCommandEntry> entries = cmdsAtLoc.entries.stream().filter(entry -> action == entry.action &&
@@ -435,38 +435,38 @@ public class ShopCommandManager {
                 if (size > 1) {
                     if (i != 0) {
                         compb.append(" ⇧", ComponentBuilder.FormatRetention.NONE).color(ChatColor.GRAY)
-                                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "Move command up")))
+                                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "명령어를 위로 이동")))
                                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                                        "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + " " + action.name() + " " + optionCmd + " move " + i + " up"));
+                                        "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + " " + optionCmd + " 이동 " + i + " 위"));
                     }
                     if (i != size - 1) {
                         compb.append(" ⇩", ComponentBuilder.FormatRetention.NONE).color(ChatColor.GRAY)
-                                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "Move command down")))
+                                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "명령어를 아래로 이동")))
                                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                                        "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + " " + action.name() + " " + optionCmd + " move " + i + " down"));
+                                        "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + " " + optionCmd + " 이동 " + i + " 아래"));
                     }
                 }
 
                 compb
                     .append(" " + command, ComponentBuilder.FormatRetention.NONE).color(ChatColor.YELLOW)
-                    .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "Edit command")))
+                    .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "명령어 수정")))
                     .event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,
-                            "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + " " + action.name() + " " + optionCmd + " edit " + i + " " + command))
+                            "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + " " + optionCmd + " 수정 " + i + " " + command))
                     .append(" [-]", ComponentBuilder.FormatRetention.NONE).color(ChatColor.RED)
-                    .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.RED + "Remove command")))
+                    .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.RED + "명령어 삭제")))
                     .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                            "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + " " + action.name() + " " + optionCmd + " remove " + i))
+                            "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + " " + optionCmd + " 삭제 " + i))
                     .append("\n");
             }
         }
         compb.append("[+]").color(ChatColor.GREEN)
-                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.GREEN + "Add new command")))
+                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.GREEN + "새 명령어 추가")))
                 .event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,
-                        "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + " " + action.name() + " " + optionCmd + " add "));
-        compb.append("\n ← Back").color(ChatColor.GRAY)
-                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "Go back to the action selection")))
+                        "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + " " + optionCmd + " 추가 "));
+        compb.append("\n ← 돌아가기").color(ChatColor.GRAY)
+                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(ChatColor.YELLOW + "거래 유형 선택으로 돌아가기")))
                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                        "/ecsadmin shop-commands " + Utils.LocationRoundedtoString(location, 0) + (option == null ? "" : " " + action.name())));
+                        "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + (option == null ? "" : " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()))));
 
         player.spigot().sendMessage(compb.create());
 
@@ -516,7 +516,7 @@ public class ShopCommandManager {
             cmds.entries.add(entry);
         }
         if (index >= entry.commands.size()) {
-            player.sendMessage(ChatColor.RED + "Invalid command index! Adding the command instead.");
+            player.sendMessage(ChatColor.RED + "잘못된 명령어 번호입니다. 새 명령어로 추가합니다.");
             entry.commands.add(command);
         } else {
             entry.commands.set(index, command);

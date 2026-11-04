@@ -8,7 +8,6 @@ import me.deadlight.ezchestshop.utils.holograms.BlockBoundHologram;
 import me.deadlight.ezchestshop.utils.holograms.ShopHologram;
 import me.deadlight.ezchestshop.utils.objects.EzShop;
 import me.deadlight.ezchestshop.utils.Utils;
-import me.mrCookieSlime.Slimefun.api.BlockStorage;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -107,12 +106,6 @@ public class PlayerCloseToChestListener implements Listener {
                         && loc.distance(ezShop.getLocation()) < Config.holodistancing_distance + 5)
                 .collect(Collectors.toList());
         for (EzShop ezShop : shops) {
-            if (EzChestShop.slimefun) {
-                if (BlockStorage.hasBlockInfo(ezShop.getLocation())) {
-                    ShopContainer.deleteShop(ezShop.getLocation());
-                    continue;
-                }
-            }
             double dist = loc.distance(ezShop.getLocation());
             // Show the Hologram if Player close enough
             if (dist < Config.holodistancing_distance) {

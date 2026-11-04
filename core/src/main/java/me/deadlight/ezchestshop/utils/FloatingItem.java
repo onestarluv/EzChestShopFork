@@ -13,23 +13,8 @@ public class FloatingItem {
     private Player player;
     private Location location;
 
-    static VersionUtils versionUtils;
 
-    static {
-        try {
-
-            if (Utils.isFolia()) {
-                versionUtils = (VersionUtils) Class.forName("me.deadlight.ezchestshop.utils.v1_20_R3").newInstance();
-
-            } else {
-                String packageName = Utils.class.getPackage().getName();
-                String internalsName = Bukkit.getServer().getClass().getPackage().getName().split("\\.")[3];
-                versionUtils = (VersionUtils) Class.forName(packageName + "." + internalsName).newInstance();
-            }
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | ClassCastException exception) {
-            Bukkit.getLogger().log(Level.SEVERE, "EzChestShop could not find a valid implementation for this server version.");
-        }
-    }
+    static final VersionUtils versionUtils = Paper26_3.INSTANCE;
 
     public FloatingItem(Player player, ItemStack itemStack, Location location) {
 

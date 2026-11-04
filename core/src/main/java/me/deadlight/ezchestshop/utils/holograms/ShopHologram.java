@@ -236,7 +236,7 @@ public class ShopHologram {
 
 
     /**
-     * Reload all holograms. Called when the plugin is reloaded via /ecsadmin reload.
+     * Reload all holograms. Called when the plugin is reloaded via /상점관리 reload.
      */
     public static void reloadAll() {
         List<ShopHologram> shopHolos = playerLocationShopHoloMap.values().stream().map(holo -> holo.values())

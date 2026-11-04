@@ -30,7 +30,7 @@ public class PlayerTransactionListener implements Listener {
     public void onTransaction(PlayerTransactEvent event) {
         logProfits(event);
         sendDiscordWebhook(event);
-        if (((TileState)event.getContainerBlock().getState()).getPersistentDataContainer().get(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER) == 1) {
+        if (((TileState)event.getContainerBlock().getState()).getPersistentDataContainer().get(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER) == 1) {
 
             OfflinePlayer owner = event.getOwner();
             List<UUID> getters = event.getAdminsUUID();

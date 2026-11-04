@@ -7,12 +7,6 @@ import org.bukkit.inventory.ItemStack;
 
 public abstract class VersionUtils {
 
-    abstract String ItemToTextCompoundString(ItemStack itemStack);
-
-    abstract int getItemIndex();
-
-    abstract int getArmorStandIndex();
-
     abstract void destroyEntity(Player player, int entityID);
 
     abstract void spawnHologram(Player player, Location location, String line, int ID);

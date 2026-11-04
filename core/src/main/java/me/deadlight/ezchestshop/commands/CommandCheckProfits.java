@@ -45,7 +45,7 @@ public class CommandCheckProfits implements CommandExecutor, Listener, TabComple
             String currency = Config.currency;
             // Branch of the different menus here!
             /*
-             * ./checkprofits ./checkprofits p 1 ./checkprofits clear ./checkprofits clear
+             * ./상점수익 ./상점수익 p 1 ./상점수익 clear ./상점수익 clear
              * -confirm
              */
             if (args.length == 0) {

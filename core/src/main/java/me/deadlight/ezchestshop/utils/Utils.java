@@ -61,24 +61,9 @@ public class Utils {
 
     private static String discordLink;
 
-    public static VersionUtils versionUtils;
     public static DatabaseManager databaseManager;
 
-    static {
-        try {
-            if (isFolia()) {
-                versionUtils = (VersionUtils) Class.forName("me.deadlight.ezchestshop.utils.v1_20_R3").newInstance();
-            } else {
-                String packageName = Utils.class.getPackage().getName();
-                String internalsName = Bukkit.getServer().getClass().getPackage().getName().split("\\.")[3];
-                versionUtils = (VersionUtils) Class.forName(packageName + "." + internalsName).newInstance();
-            }
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException
-                | ClassCastException exception) {
-            Bukkit.getLogger().log(Level.SEVERE,
-                    "EzChestShop could not find a valid implementation for this server version.");
-        }
-    }
+    public static final VersionUtils versionUtils = Paper26_3.INSTANCE;
 
     static boolean isFolia() {
         try {
@@ -100,7 +85,7 @@ public class Utils {
 
         String encodedItem = encodeItem(item);
         if (encodedItem != null) {
-            data.set(new NamespacedKey(EzChestShop.getPlugin(), "item"), PersistentDataType.STRING, encodedItem);
+            data.set(me.deadlight.ezchestshop.utils.ShopKeys.key("item"), PersistentDataType.STRING, encodedItem);
         }
 
     }
@@ -158,18 +143,6 @@ public class Utils {
             return null;
         }
 
-    }
-
-    /**
-     * Convert a Item to a Text Compount. Used in Text Component Builders to show
-     * items in chat.
-     *
-     * @param itemStack
-     * @return
-     * @category ItemUtils
-     */
-    public static String ItemToTextCompoundString(ItemStack itemStack) {
-        return versionUtils.ItemToTextCompoundString(itemStack);
     }
 
     /**
@@ -246,7 +219,7 @@ public class Utils {
 
     public static List<UUID> getAdminsList(PersistentDataContainer data) {
 
-        String adminsString = data.get(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING);
+        String adminsString = data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING);
         // UUID@UUID@UUID
         assert adminsString != null;
         if (adminsString.equalsIgnoreCase("none")) {
@@ -900,20 +873,20 @@ public class Utils {
 
     public static void sendVersionMessage(Player player) {
         player.spigot().sendMessage(
-                new ComponentBuilder("Ez Chest Shop plugin, " + EzChestShop.getPlugin().getDescription().getVersion())
+                new ComponentBuilder("상자 상점 플러그인, " + EzChestShop.getPlugin().getDescription().getVersion())
                         .color(net.md_5.bungee.api.ChatColor.GREEN)
                         .append("\nSpigot: ").color(net.md_5.bungee.api.ChatColor.GOLD).append("LINK")
-                        .color(net.md_5.bungee.api.ChatColor.GRAY).bold(true)
+                        .color(net.md_5.bungee.api.ChatColor.GRAY).bold(false)
                         .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                                TextComponent.fromLegacyText(colorify("&fClick to open the plugins Spigot page!"))))
+                                TextComponent.fromLegacyText(colorify("&f클릭하여 원본 플러그인 페이지 열기"))))
                         .event(new ClickEvent(ClickEvent.Action.OPEN_URL,
                                 "https://www.spigotmc.org/resources/ez-chest-shop-ecs-1-14-x-1-17-x.90411/"))
                         .append("\nGitHub: ", ComponentBuilder.FormatRetention.NONE)
                         .color(net.md_5.bungee.api.ChatColor.RED).append("LINK")
-                        .color(net.md_5.bungee.api.ChatColor.GRAY).bold(true)
+                        .color(net.md_5.bungee.api.ChatColor.GRAY).bold(false)
                         .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
                                 TextComponent.fromLegacyText(
-                                        colorify("&fClick to check out the plugins\n Open Source GitHub repository!"))))
+                                        colorify("&f클릭하여 원본 GitHub 저장소 열기"))))
                         .event(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://github.com/ItzAmirreza/EzChestShop"))
                         .create());
     }
@@ -971,18 +944,18 @@ public class Utils {
 
     public static void recognizeDatabase() {
         if (Config.database_type == Database.SQLITE) {
-            EzChestShop.logConsole("&c[&eEzChestShop&c] &eInitializing SQLite database...");
+            EzChestShop.logConsole("&c[&ekokonut_chestshop&c] &eSQLite 데이터베이스를 준비합니다...");
             // initialize SQLite
             databaseManager = new SQLite(EzChestShop.getPlugin());
             databaseManager.load();
-            EzChestShop.logConsole("&c[&eEzChestShop&c] &aSQLite &7database initialized!");
+            EzChestShop.logConsole("&c[&ekokonut_chestshop&c] &aSQLite &7데이터베이스를 준비했습니다!");
 
         } else if (Config.database_type == Database.MYSQL) {
-            EzChestShop.logConsole("&c[&eEzChestShop&c] &eInitializing MySQL database...");
+            EzChestShop.logConsole("&c[&ekokonut_chestshop&c] &eMySQL 데이터베이스를 준비합니다...");
             // initialize MySQL
             databaseManager = new MySQL(EzChestShop.getPlugin());
             databaseManager.load();
-            EzChestShop.logConsole("&c[&eEzChestShop&c] &aMySQL &7database initialized!");
+            EzChestShop.logConsole("&c[&ekokonut_chestshop&c] &aMySQL &7데이터베이스를 준비했습니다!");
         } else {
             // shouldn't happen technically
         }
@@ -1133,29 +1106,29 @@ public class Utils {
                           // do anything and send the message
         }
 
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING,
                 shop.getOwnerID().toString());
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "buy"), PersistentDataType.DOUBLE, shop.getBuyPrice());
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "sell"), PersistentDataType.DOUBLE,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("buy"), PersistentDataType.DOUBLE, shop.getBuyPrice());
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("sell"), PersistentDataType.DOUBLE,
                 shop.getSellPrice());
         // add new settings data later
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "msgtoggle"), PersistentDataType.INTEGER,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER,
                 shop.getSettings().isMsgtoggle() ? 1 : 0);
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "dbuy"), PersistentDataType.INTEGER,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER,
                 shop.getSettings().isDbuy() ? (shop.getBuyPrice() == 0 ? 1 : (Config.settings_defaults_dbuy ? 1 : 0))
                         : (Config.settings_defaults_dbuy ? 1 : 0));
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "dsell"), PersistentDataType.INTEGER,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER,
                 shop.getSettings().isDsell() ? (shop.getSellPrice() == 0 ? 1 : (Config.settings_defaults_dsell ? 1 : 0))
                         : (Config.settings_defaults_dsell ? 1 : 0));
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "admins"), PersistentDataType.STRING,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING,
                 shop.getSettings().getAdmins());
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "shareincome"), PersistentDataType.INTEGER,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER,
                 shop.getSettings().isShareincome() ? 1 : 0);
-        // container.set(new NamespacedKey(EzChestShop.getPlugin(), "trans"),
+        // container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("trans"),
         // PersistentDataType.STRING, "none");
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"), PersistentDataType.INTEGER,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"), PersistentDataType.INTEGER,
                 shop.getSettings().isAdminshop() ? 1 : 0);
-        container.set(new NamespacedKey(EzChestShop.getPlugin(), "rotation"), PersistentDataType.STRING,
+        container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING,
                 shop.getSettings().getRotation());
 
         return true;

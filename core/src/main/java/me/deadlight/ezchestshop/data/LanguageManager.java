@@ -31,192 +31,36 @@ import java.util.stream.Collectors;
 public class LanguageManager {
 
     private static FileConfiguration languageConfig;
-    private static List<String> supported_locales = Arrays.asList("Locale_EN", "Locale_DE", "Locale_ES", "Locale_CN", "Locale_FA", "Locale_PL", "Locale_TR", "Locale_UA", "Locale_VI", "Locale_SK", "Locale_RU");
-
-    public static List<String> getSupportedLanguages() {
-        return supported_locales;
-    }
-
-    public static List<String> getFoundlanguages() {
-        File dir = new File(EzChestShop.getPlugin().getDataFolder() + File.separator + "translations");
-        return Arrays.asList(dir.listFiles()).stream().map(f -> f.getName()).collect(Collectors.toList());
-    }
+    private static FileConfiguration defaults;
+    public static List<String> getSupportedLanguages() { return List.of("Locale_KO"); }
+    public static List<String> getFoundlanguages() { return List.of("Locale_KO.yml"); }
 
     public static void loadLanguages() {
-        for (String locale : LanguageManager.getSupportedLanguages()) {
-            File customConfigFile = new File(EzChestShop.getPlugin().getDataFolder() + File.separator + "translations",
-                    locale + ".yml");
-            if (!customConfigFile.exists()) {
-                EzChestShop.logConsole("&c[&eEzChestShop&c] &eGenerating " + locale + " file...");
-                customConfigFile.getParentFile().mkdirs();
-                EzChestShop.getPlugin().saveResource("translations/" + locale + ".yml", false);
-            }
-        }
-        File customConfigFile = new File(EzChestShop.getPlugin().getDataFolder() + File.separator + "translations",
-                Config.language + ".yml");
-        languageConfig = YamlConfiguration.loadConfiguration(customConfigFile);
-        EzChestShop.logConsole("&c[&eEzChestShop&c] &e" + Config.language + " successfully loaded");
+        File file = new File(EzChestShop.getPlugin().getDataFolder(), "translations/Locale_KO.yml");
+        if (!file.exists()) EzChestShop.getPlugin().saveResource("translations/Locale_KO.yml", false);
+        try (var reader = new InputStreamReader(java.util.Objects.requireNonNull(
+                EzChestShop.getPlugin().getResource("translations/Locale_KO.yml")), java.nio.charset.StandardCharsets.UTF_8)) {
+            defaults = YamlConfiguration.loadConfiguration(reader);
+        } catch (IOException e) { throw new IllegalStateException("한국어 메시지를 읽지 못했습니다.", e); }
+        languageConfig = YamlConfiguration.loadConfiguration(file);
+        languageConfig.setDefaults(defaults);
+        EzChestShop.logConsole("&a한국어 메시지를 불러왔습니다.");
     }
-
     public static void reloadLanguages() {
-        FileConfiguration fc = YamlConfiguration.loadConfiguration(new File(EzChestShop.getPlugin().getDataFolder(),
-                "translations/" + Config.language + ".yml"));
-        languageConfig = fc;
-        LanguageManager newLanguage = new LanguageManager();
-        MainCommands.updateLM(newLanguage);
-        ChatListener.updateLM(newLanguage);
-        EcsAdmin.updateLM(newLanguage);
+        loadLanguages();
+        LanguageManager language = new LanguageManager();
+        MainCommands.updateLM(language);
+        ChatListener.updateLM(language);
+        EcsAdmin.updateLM(language);
     }
-
     public static void checkForLanguagesYMLupdate() throws IOException {
-        boolean changes = false;
-        for (String local : getSupportedLanguages()) {
-            FileConfiguration fc = YamlConfiguration.loadConfiguration(new File(EzChestShop.getPlugin().getDataFolder(),
-                    "translations/" + local + ".yml"));
-            applySpecialChanges(fc, local);
-            FileConfiguration fc_internal = YamlConfiguration.loadConfiguration(
-                    new InputStreamReader(EzChestShop.getPlugin().getResource("translations/" + local + ".yml")));
-            for (String key : fc_internal.getKeys(true)) {
-                if (!fc.contains(key)) {
-                    fc.set(key, fc_internal.get(key));
-                    changes = true;
-                }
-            }
-            if (changes) {
-                fc.options().copyHeader(true);
-                fc.save(new File(EzChestShop.getPlugin().getDataFolder(), "translations/" + local + ".yml"));
-            }
-        }
-        if (changes) {
-            reloadLanguages();
-            EzChestShop.logConsole("&c[&eEzChestShop&c]&r &bUpdated Local files.");
-        }
+        languageConfig.options().copyDefaults(true);
+        languageConfig.save(new File(EzChestShop.getPlugin().getDataFolder(), "translations/Locale_KO.yml"));
     }
-
-    /**
-     * If custom changes like a restructure of the Language Files are required,
-     * add them in this method using a similar approach as used in Config.checkForConfigYMLupdate();
-     * <br><br>
-     * Don't forget to set the changes variable to true inside your if statement,
-     * else your changes won't be updated.
-     * @param fc
-     * @param local
-     */
-    public static void applySpecialChanges(FileConfiguration fc, String local) {
-        boolean changes = false;
-
-        // Internal File configuration
-        FileConfiguration ifc = YamlConfiguration.loadConfiguration(
-                new InputStreamReader(EzChestShop.getPlugin().getResource("translations/" + local + ".yml")));
-
-        if (!fc.contains("shop-gui.buttons.sellX-title")) {
-
-            fc.set("shop-gui.buttons.sellone-title", null);
-            fc.set("shop-gui.buttons.sellone-lore", null);
-            fc.set("shop-gui.buttons.buyone-title", null);
-            fc.set("shop-gui.buttons.buyone-lore", null);
-            fc.set("shop-gui.buttons.sell64-title", null);
-            fc.set("shop-gui.buttons.sell64-lore", null);
-            fc.set("shop-gui.buttons.buy64-title", null);
-            fc.set("shop-gui.buttons.buy64-lore", null);
-
-            fc.set("command-messages.adminhelp", ifc.get("command-messages.adminhelp"));
-            changes = true;
-        }
-
-        if (!fc.contains("other.no-breaking-while-viewing")) {
-            fc.set("other.no-breaking-while-viewing", "&cYou cannot break a shop while someone is using it!");
-            changes = true;
-        }
-
-
-        if (changes) {
-            fc.options().copyHeader(true);
-            try {
-                fc.save(new File(EzChestShop.getPlugin().getDataFolder(), "translations/" + local + ".yml"));
-            } catch (Exception e) {}
-        }
+    private String getString(String key) {
+        return java.util.Objects.requireNonNull(languageConfig.getString(key), "한국어 메시지 누락: " + key);
     }
-
-    /**
-     * Custom getString method to avoid missing language errors. The plugin checks...
-     * <ol>
-     *     <li>if the external defined Locale contains the requested string</li>
-     *     <li>else if the internal defined Locale contains the requested string</li>
-     *     <li>else if the external Locale_EN contains the requested string</li>
-     *     <li>else if the internal Locale_EN contains the requested string</li>
-     * </ol>
-     * if all of these fail, null shall be returned, else the first match will.
-     * @param string the path to request.
-     * @return a String or one of it's fallbacks.
-     */
-    private String getString(String string) {
-        String result = languageConfig.getString(string);
-        // if the result of the defined config in the external file is null, try the internal file.
-        if (result == null) {
-            // Custom translations won't be able to get loaded from the internal file.
-            if (EzChestShop.getPlugin().getResource("translations/" + Config.language + ".yml") != null) {
-                result = YamlConfiguration.loadConfiguration(
-                                new InputStreamReader(EzChestShop.getPlugin().
-                                        getResource("translations/" + Config.language + ".yml")))
-                        .getString(string);
-            }
-            // if the result of the internal file is null, try the external file of Locale_EN.
-            if (result == null) {
-                result = YamlConfiguration.loadConfiguration(
-                        new File(EzChestShop.getPlugin().getDataFolder(),
-                                "translations/Locale_EN.yml"))
-                        .getString(string);
-                // If it's still null, try the internal file of Locale_EN.
-                if (result == null) {
-                    result = YamlConfiguration.loadConfiguration(
-                            new InputStreamReader(EzChestShop.getPlugin().
-                                    getResource("translations/Locale_EN.yml")))
-                            .getString(string);
-                }
-            }
-        }
-        return result;
-    }
-
-    /**
-     * Custom getString method to avoid missing language errors. The plugin checks...
-     * <ol>
-     *     <li>if the external defined Locale contains the requested string</li>
-     *     <li>else if the internal defined Locale contains the requested string</li>
-     *     <li>else if the external Locale_EN contains the requested string</li>
-     *     <li>else if the internal Locale_EN contains the requested string</li>
-     * </ol>
-     * if all of these fail, null shall be returned, else the first match will.
-     * @param string the path to request.
-     * @return a String or one of it's fallbacks.
-     */
-    private List<String> getList(String string) {
-        List<String> result = languageConfig.getStringList(string);
-        if (result == null || result.isEmpty()) {
-            if (EzChestShop.getPlugin().getResource("translations/" + Config.language + ".yml") != null) {
-                result = YamlConfiguration.loadConfiguration(
-                                new InputStreamReader(EzChestShop.getPlugin().
-                                        getResource("translations/" + Config.language + ".yml")))
-                        .getStringList(string);
-            }
-            if (result == null || result.isEmpty()) {
-                result = YamlConfiguration.loadConfiguration(
-                        new File(EzChestShop.getPlugin().getDataFolder(),
-                                "translations/Locale_EN.yml"))
-                        .getStringList(string);
-                if (result == null || result.isEmpty()) {
-                    result = new ArrayList<>(YamlConfiguration.loadConfiguration(
-                            new InputStreamReader(EzChestShop.getPlugin().
-                                    getResource("translations/Locale_EN.yml")))
-                            .getStringList(string));
-                }
-            }
-        }
-        return result;
-    }
-
-
+    private List<String> getList(String key) { return languageConfig.getStringList(key); }
 
     //shop-gui.
     /**
@@ -757,22 +601,9 @@ public class LanguageManager {
     public BaseComponent[] notAllowedToCreateOrRemove(Player player) {
         ComponentBuilder compb = new ComponentBuilder(Utils.colorify(getString("command-messages.notallowdtocreate")));
         if (player.isOp() || player.hasPermission("ecs.admin")) {
-            compb.append(" [Hover for Server operator only infos]").color(net.md_5.bungee.api.ChatColor.RED).italic(true)
-                    .event(new ClickEvent(ClickEvent.Action.OPEN_URL, Utils.getDiscordLink()))
+            compb.append(" [관리자 안내]").color(net.md_5.bungee.api.ChatColor.RED)
                     .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                                    new ComponentBuilder("If you're unsure where this error originates from, check the following:")
-                                            .color(net.md_5.bungee.api.ChatColor.YELLOW).append(Utils.colorify(
-                                            "\n &b> &7Make sure the player can break blocks at this location. WorldGuard, " +
-                                            "Spawn Protection or Region protection plugins like Grief Prevention, etc. my prevent this." +
-                                            "\n &b> &7Make sure ECS's World Guard shop create/remove flags are set to allow (default)." +
-                                            "\n &b> &7If you are using an Anti Cheat plugin it might interfere with our break" +
-                                            " permission check and detects it as \"fast break\" hack. Disable this check if possible." +
-                                            "\n &b> &7If you are using Towny by default shops can only be created in shop plots." +
-                                            "If you want to allow shops to be created in the wilderness, " +
-                                            "you can disable this in the config under the integrations section."))
-                                            .color(net.md_5.bungee.api.ChatColor.GRAY).create()
-                            )
-                    );
+                            new ComponentBuilder("이 위치의 블록 파괴 권한과 WorldGuard 상점 플래그를 확인하세요.\n스폰 보호나 다른 보호 플러그인이 상점 생성을 막을 수 있습니다.").create()));
         }
         return compb.create();
     }
@@ -794,9 +625,6 @@ public class LanguageManager {
     public String maxShopLimitReached(int max) {
         return Utils.colorify(getString("command-messages.maxShopLimitReached")).replace("%shoplimit%", "" + max);
     }
-    public String slimeFunBlockNotSupported() {
-        return Utils.colorify(getString("command-messages.slimeFunBlockNotSupported"));
-    }
     public String buyGreaterThanSellRequired() {
         return Utils.colorify(getString("command-messages.buypriceGreaterThanSellRequired"));
     }
@@ -808,7 +636,7 @@ public class LanguageManager {
     }
     public BaseComponent[] shopTransferConfirm(String targetPlayer, boolean isAdmin) {
         String msg = getString("command-messages.shopTransferConfirm");
-        if (isAdmin) msg = msg.replace("/ecs settings", "/ecsadmin");
+        if (isAdmin) msg = msg.replace("/상점 설정", "/상점관리");
         return MineDown.parse(Utils.colorify(msg.replace("%player%", targetPlayer)));
     }
     public String shopBuyPriceUpdated() {
@@ -825,7 +653,7 @@ public class LanguageManager {
     }
 
 
-    //checkprofits.
+    //상점수익.
     public BaseComponent[] checkProfitsLandingpage(Player player, double buyCost, int buyAmount, double sellCost, int sellAmount) {
 
         double balance = Config.useXP ?
@@ -867,8 +695,11 @@ public class LanguageManager {
                         .replace("%unit_cost%", "" + checkProfitEntry.getSellUnitPrice())
                 ), ComponentBuilder.FormatRetention.NONE);
                 if (details.length - 1 != j) {
-                    compb.append(TextComponent.fromLegacyText(Utils.getFinalItemName(checkProfitEntry.getItem()))).event(new HoverEvent(HoverEvent.Action.SHOW_ITEM, new BaseComponent[] {
-                            new TextComponent(Utils.ItemToTextCompoundString(checkProfitEntry.getItem())) }));
+                    compb.append(net.md_5.bungee.chat.ComponentSerializer.parse(
+                            net.kyori.adventure.text.serializer.gson.GsonComponentSerializer.gson().serialize(
+                                    net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection()
+                                            .deserialize(Utils.getFinalItemName(checkProfitEntry.getItem()))
+                                            .hoverEvent(checkProfitEntry.getItem().asHoverEvent()))));
                 } else {
                     compb.append("\n");
                 }
@@ -880,12 +711,12 @@ public class LanguageManager {
             s = s.replace("%page%","" + page).replace("%pages%", "" + pages);
             if (page > 1) {
                 s = s.replace("%button_previous%", "[← ](" + getButtonPrevious() +
-                        " run_command=/cp p " + (page - 1) + ")");
+                        " run_command=/상점수익 페이지 " + (page - 1) + ")");
             } else {
                 s = s.replace("%button_previous%", "");
             }
             if (page < pages) {
-                s = s.replace("%button_next%", "[ →](" + getButtonNext() + " run_command=/cp p " + (page + 1) + ")");
+                s = s.replace("%button_next%", "[ →](" + getButtonNext() + " run_command=/상점수익 페이지 " + (page + 1) + ")");
             }else {
                 s = s.replace("%button_next%", "");
             }
@@ -992,13 +823,6 @@ public class LanguageManager {
 
 
     //other.
-    public BaseComponent[] updateNotification(String curV, String newV) {
-        return new ComponentBuilder("").append(TextComponent.fromLegacyText(
-                Utils.colorify(getString("other.update-notifications").replace("%current_version%", curV).replace("%new_version%", newV))))
-                .event(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://www.spigotmc.org/resources/ez-chest-shop-ecs-1-14-x-1-17-x.90411/"))
-                .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT, TextComponent.fromLegacyText(Utils.colorify("&cClick to check out the Spigot Page!")))).create();
-    }
-
     public BaseComponent[] overflowingGuiItemsNotification(HashMap<GuiData.GuiType, Integer> requiredOverflowRows) {
         String[] messages = getString("other.overflowing-gui-items-notification").split("%overflow%");
 

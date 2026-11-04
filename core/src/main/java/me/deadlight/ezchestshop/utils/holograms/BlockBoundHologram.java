@@ -332,10 +332,10 @@ public class BlockBoundHologram {
             Chest rightchest = (Chest) doubleChest.getRightSide();
 
             if (leftchest.getPersistentDataContainer().has(
-                    new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+                    me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
                 loc = leftchest.getLocation();
             } else if (rightchest.getPersistentDataContainer().has(
-                    new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+                    me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
                 loc = rightchest.getLocation();
             }
         }

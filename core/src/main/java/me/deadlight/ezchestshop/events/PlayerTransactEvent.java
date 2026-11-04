@@ -108,13 +108,13 @@ public class PlayerTransactEvent extends Event {
     private boolean getBoolean(Block containerBlock, String key) {
         TileState state = (TileState) containerBlock.getState();
         PersistentDataContainer container = state.getPersistentDataContainer();
-        return container.get(new NamespacedKey(EzChestShop.getPlugin(), key), PersistentDataType.INTEGER) == 1;
+        return container.get(me.deadlight.ezchestshop.utils.ShopKeys.key(key), PersistentDataType.INTEGER) == 1;
     }
 
     private double getDouble(Block containerBlock, String key) {
         TileState state = (TileState) containerBlock.getState();
         PersistentDataContainer container = state.getPersistentDataContainer();
-        return container.get(new NamespacedKey(EzChestShop.getPlugin(), key), PersistentDataType.DOUBLE);
+        return container.get(me.deadlight.ezchestshop.utils.ShopKeys.key(key), PersistentDataType.DOUBLE);
     }
 
 

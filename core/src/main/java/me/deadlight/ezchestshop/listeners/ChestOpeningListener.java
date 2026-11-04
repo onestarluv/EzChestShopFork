@@ -12,7 +12,6 @@ import me.deadlight.ezchestshop.utils.BlockOutline;
 import me.deadlight.ezchestshop.utils.Utils;
 import me.deadlight.ezchestshop.utils.worldguard.FlagRegistry;
 import me.deadlight.ezchestshop.utils.worldguard.WorldGuardUtils;
-import me.mrCookieSlime.Slimefun.api.BlockStorage;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
@@ -49,12 +48,6 @@ public class ChestOpeningListener implements Listener {
         if (Utils.isApplicableContainer(clickedType)) {
 
             Block chestblock = event.getClickedBlock();
-            if (EzChestShop.slimefun) {
-                if (BlockStorage.hasBlockInfo(chestblock.getLocation())) {
-                    ShopContainer.deleteShop(chestblock.getLocation());
-                    return;
-                }
-            }
             PersistentDataContainer dataContainer = null;
             Location loc = chestblock.getLocation();
             TileState state = (TileState) chestblock.getState();
@@ -66,7 +59,7 @@ public class ChestOpeningListener implements Listener {
                     Chest chestleft = (Chest) doubleChest.getLeftSide();
                     Chest chestright = (Chest) doubleChest.getRightSide();
 
-                    NamespacedKey ownerKey = new NamespacedKey(EzChestShop.getPlugin(), "owner");
+                    NamespacedKey ownerKey = me.deadlight.ezchestshop.utils.ShopKeys.key("owner");
                     PersistentDataContainer leftData = chestleft.getPersistentDataContainer();
                     PersistentDataContainer rightData = chestright.getPersistentDataContainer();
 
@@ -90,7 +83,7 @@ public class ChestOpeningListener implements Listener {
                 dataContainer = state.getPersistentDataContainer();
             }
 
-            if (dataContainer.has(new NamespacedKey(EzChestShop.getPlugin(), "owner"), PersistentDataType.STRING)) {
+            if (dataContainer.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
                 event.setCancelled(true);
                 // Load old shops into the Database when clicked
                 if (!ShopContainer.isShop(loc)) {
@@ -111,9 +104,9 @@ public class ChestOpeningListener implements Listener {
                 // String owner = Bukkit.getOfflinePlayer(UUID.fromString(rightone.get(new
                 // NamespacedKey(EzChestShop.getPlugin(), "owner"),
                 // PersistentDataType.STRING))).getName();
-                String owneruuid = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "owner"),
+                String owneruuid = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"),
                         PersistentDataType.STRING);
-                boolean isAdminShop = dataContainer.get(new NamespacedKey(EzChestShop.getPlugin(), "adminshop"),
+                boolean isAdminShop = dataContainer.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"),
                         PersistentDataType.INTEGER) == 1;
 
                 Player player = event.getPlayer();
