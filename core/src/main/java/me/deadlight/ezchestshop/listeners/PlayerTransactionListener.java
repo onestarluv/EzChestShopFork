@@ -41,7 +41,7 @@ public class PlayerTransactionListener implements Listener {
                     Player admin = Bukkit.getPlayer(adminUUID);
                     if (admin != null) {
                         if (admin.isOnline()) {
-                            admin.getPlayer().sendMessage(lm.transactionBuyInform(event.getCustomer().getName(), event.getCount(),
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(admin.getPlayer(), lm.transactionBuyInform(event.getCustomer().getName(), event.getCount(),
                                     event.getItemName(), event.getPrice()));
                         }
                     }
@@ -52,7 +52,7 @@ public class PlayerTransactionListener implements Listener {
                     if (admin != null) {
                         if (admin.isOnline()) {
                             if (admin.isOnline()) {
-                                admin.getPlayer().sendMessage(lm.transactionSellInform(event.getCustomer().getName(), event.getCount(),
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(admin.getPlayer(), lm.transactionSellInform(event.getCustomer().getName(), event.getCount(),
                                         event.getItemName(), event.getPrice()));
                             }
                         }

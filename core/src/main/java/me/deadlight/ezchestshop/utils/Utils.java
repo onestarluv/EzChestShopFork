@@ -560,12 +560,20 @@ public class Utils {
         return results;
     }
 
+    // Only maximum-count labels use this snapshot. Purchases still use authoritative Vault operations.
+    private static double displayBalance(OfflinePlayer player) {
+        var economy = EzChestShop.getEconomy();
+        if (economy instanceof kr.gomsv.kokonutCore.api.currency.vault.KokonutVaultEconomy core)
+            return core.getDisplayBalance(player.getUniqueId());
+        return economy.getBalance(player);
+    }
     public static String calculateBuyPossibleAmount(OfflinePlayer offlinePlayer, ItemStack[] playerInventory,
             ItemStack[] storageInventory, double eachBuyPrice, ItemStack itemStack) {
         // I was going to run this in async but maybe later...
         int possibleCount = 0;
         double buyerBalance = Config.useXP ? XPEconomy.getXP(offlinePlayer)
-                : EzChestShop.getEconomy().getBalance(offlinePlayer);
+                : displayBalance(offlinePlayer);
+        if (Double.isNaN(buyerBalance)) return "…";
         int emptyCount = playerEmptyCount(playerInventory, itemStack);
         int howManyExists = howManyOfItemExists(storageInventory, itemStack);
 
@@ -612,11 +620,12 @@ public class Utils {
         } else {
             if (hasPlayedBefore(offlinePlayer)) {
                 buyerBalance = Config.useXP ? XPEconomy.getXP(offlinePlayer)
-                        : EzChestShop.getEconomy().getBalance(offlinePlayer);
+                        : displayBalance(offlinePlayer);
             } else {
                 buyerBalance = 0;
             }
         }
+        if (Double.isNaN(buyerBalance)) return "…";
         int emptyCount = containerEmptyCount(storageInventory, itemStack);
         int howManyExists = howManyOfItemExists(playerInventory, itemStack);
 
@@ -657,15 +666,15 @@ public class Utils {
 
     /*
      * Removes the given ItemStacks from the inventory.
-     * 
+     *
      * It will try to remove 'as much as possible' from the types and amounts you
      * give as arguments.
-     * 
+     *
      * The returned HashMap contains what it couldn't remove, where the key is the
      * index of the parameter, and the value is the ItemStack at that index of the
      * varargs parameter. If all the given ItemStacks are removed, it will return an
      * empty HashMap.
-     * 
+     *
      * It is known that in some implementations this method will also set the
      * inputted argument amount to the number of that item not removed from slots.
      */
@@ -872,8 +881,7 @@ public class Utils {
     }
 
     public static void sendVersionMessage(Player player) {
-        player.spigot().sendMessage(
-                new ComponentBuilder("상자 상점 플러그인, " + EzChestShop.getPlugin().getDescription().getVersion())
+        me.deadlight.ezchestshop.utils.CoreChat.send(player, new ComponentBuilder("상자 상점 플러그인, " + EzChestShop.getPlugin().getDescription().getVersion())
                         .color(net.md_5.bungee.api.ChatColor.GREEN)
                         .append("\nSpigot: ").color(net.md_5.bungee.api.ChatColor.GOLD).append("LINK")
                         .color(net.md_5.bungee.api.ChatColor.GRAY).bold(false)

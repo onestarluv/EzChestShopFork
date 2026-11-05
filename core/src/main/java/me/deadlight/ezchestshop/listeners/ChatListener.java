@@ -42,21 +42,21 @@ public class ChatListener implements Listener {
             target = me.deadlight.ezchestshop.integrations.KokonutNames.resolve(event.getMessage()).orElse(null);
         } catch (RuntimeException e) {
             EzChestShop.getPlugin().getLogger().log(java.util.logging.Level.SEVERE, "별명 조회에 실패했습니다.", e);
-            EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> player.sendMessage("§c별명을 조회하지 못했습니다. 잠시 후 다시 시도하세요."), 0);
+            EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, "§c별명을 조회하지 못했습니다. 잠시 후 다시 시도하세요."), 0);
             return;
         }
         EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> {
             if (!player.isOnline() || wait.containerBlock == null) return;
             if (target == null) {
-                player.sendMessage(lm.noPlayer()); return;
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noPlayer()); return;
             }
             if (!(wait.containerBlock.getState() instanceof TileState state)) return;
             String owner = state.getPersistentDataContainer().get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING);
             if (!player.getUniqueId().toString().equals(owner) && !player.hasPermission("ecs.admin")) {
-                player.sendMessage(lm.notOwner()); return;
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notOwner()); return;
             }
             if (target.getUniqueId().toString().equals(owner)) {
-                player.sendMessage(lm.selfAdmin()); return;
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfAdmin()); return;
             }
             if (wait.type.equalsIgnoreCase("add")) addThePlayer(target, wait.containerBlock, player);
             else removeThePlayer(target, wait.containerBlock, player);
@@ -77,11 +77,11 @@ public class ChatListener implements Listener {
             data.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING, adminsString);
             state.update();
             ShopContainer.getShopSettings(chest.getLocation()).setAdmins(adminsString);
-            player.sendMessage(lm.sucAdminAdded(answer.getName()));
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sucAdminAdded(answer.getName()));
 
 
         } else {
-            player.sendMessage(lm.alreadyAdmin());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.alreadyAdmin());
         }
     }
 
@@ -98,7 +98,7 @@ public class ChatListener implements Listener {
                 data.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING, "none");
                 state.update();
                 ShopContainer.getShopSettings(chest.getLocation()).setAdmins("none");
-                player.sendMessage(lm.sucAdminRemoved(answer.getName()));
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sucAdminRemoved(answer.getName()));
                 return;
             }
             String adminsString = convertListUUIDtoString(admins);
@@ -106,10 +106,10 @@ public class ChatListener implements Listener {
             data.set(me.deadlight.ezchestshop.utils.ShopKeys.key("admins"), PersistentDataType.STRING, adminsString);
             state.update();
             ShopContainer.getShopSettings(chest.getLocation()).setAdmins(adminsString);
-            player.sendMessage(lm.sucAdminRemoved(answer.getName()));
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sucAdminRemoved(answer.getName()));
 
         } else {
-            player.sendMessage(lm.notInAdminList());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notInAdminList());
         }
     }
 

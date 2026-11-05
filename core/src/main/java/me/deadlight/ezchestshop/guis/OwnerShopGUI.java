@@ -41,14 +41,14 @@ public class OwnerShopGUI {
         if (shopOwner == null) {
             boolean result = Utils.reInstallNamespacedKeyValues(data, containerBlock.getLocation());
             if (!result) {
-                player.sendMessage(lm.chestShopProblem());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                 return;
             }
             containerBlock.getState().update();
             EzShop shop = ShopContainer.getShop(containerBlock.getLocation());
             shopOwner = Bukkit.getOfflinePlayer(shop.getOwnerID()).getName();
             if (shopOwner == null) {
-                player.sendMessage(lm.chestShopProblem());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                 System.out.println(
                         "kokonut_chestshop ERROR: Shop owner is STILL null. Please report this to the kokonut_chestshop developer for furthur investigation.");
                 return;
@@ -119,7 +119,7 @@ public class OwnerShopGUI {
                         return;
                     }
                     if (offlinePlayerOwner.getUniqueId().equals(player.getUniqueId())) {
-                        player.sendMessage(lm.selfTransaction());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfTransaction());
                         return;
                     }
                     ShopContainer.sellItem(containerBlock, sellPrice * finalAmount, finalAmount, mainitem, player,
@@ -156,7 +156,7 @@ public class OwnerShopGUI {
                         return;
                     }
                     if (offlinePlayerOwner.getUniqueId().equals(player.getUniqueId())) {
-                        player.sendMessage(lm.selfTransaction());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfTransaction());
                         return;
                     }
                     ShopContainer.buyItem(containerBlock, buyPrice * finalAmount, finalAmount, mainitem, player,
@@ -185,7 +185,7 @@ public class OwnerShopGUI {
 
                 // Check if the shop still exists at this location
                 if (!ShopContainer.isShop(containerBlock.getLocation())) {
-                    player.sendMessage(lm.chestShopProblem());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                     player.closeInventory();
                     return;
                 }
@@ -230,11 +230,11 @@ public class OwnerShopGUI {
                 event.setCancelled(true);
                 if (event.isRightClick()) {
                     // buy
-                    player.sendMessage(lm.selfTransaction());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfTransaction());
 
                 } else if (event.isLeftClick()) {
                     // sell
-                    player.sendMessage(lm.selfTransaction());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfTransaction());
 
                 }
             });

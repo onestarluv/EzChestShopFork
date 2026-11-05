@@ -76,7 +76,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                                         maxShops = maxShops == -1 ? 10000 : maxShops;
                                         int shops = ShopContainer.getShopCount(player);
                                         if (shops >= maxShops) {
-                                            player.sendMessage(lm.maxShopLimitReached(maxShops));
+                                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.maxShopLimitReached(maxShops));
                                             return false;
                                         }
                                     } else {
@@ -84,7 +84,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                                         maxShopsWorld = maxShopsWorld == -1 ? 10000 : maxShopsWorld;
                                         int shops = ShopContainer.getShopCount(player, player.getWorld());
                                         if (shops >= maxShopsWorld) {
-                                            player.sendMessage(lm.maxShopLimitReached(maxShopsWorld));
+                                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.maxShopLimitReached(maxShopsWorld));
                                             return false;
                                         }
                                     }
@@ -96,7 +96,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                                 }
 
                             } else {
-                                player.sendMessage(lm.negativePrice());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.negativePrice());
                             }
 
                         } else {
@@ -104,7 +104,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                         }
 
                     } else {
-                        player.sendMessage(lm.notenoughARGS());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notenoughARGS());
                     }
 
                 } else if (mainarg.equalsIgnoreCase("remove") && target != null) {
@@ -277,7 +277,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
 
 
     private void sendHelp(Player player) {
-        player.spigot().sendMessage(lm.cmdHelp(player.hasPermission("admin")));
+        me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.cmdHelp(player.hasPermission("admin")));
     }
 
 
@@ -288,7 +288,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
 
             if (EzChestShop.worldguard) {
                 if (!WorldGuardUtils.queryStateFlag(FlagRegistry.CREATE_SHOP, player)) {
-                    player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                    me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                     return;
                 }
             }
@@ -310,7 +310,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     //already a shop
                     if (container.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING) || ifItsADoubleChestShop(target) != null) {
 
-                        player.sendMessage(lm.alreadyAShop());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.alreadyAShop());
 
                     } else {
                         //not a shop
@@ -320,7 +320,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             ItemStack thatItem = thatIteminplayer.clone();
                             thatItem.setAmount(1);
                             if (Utils.isShulkerBox(thatItem.getType()) && Utils.isShulkerBox(target)) {
-                                player.sendMessage(lm.invalidShopItem());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.invalidShopItem());
                                 return;
                             }
 
@@ -328,7 +328,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             double sellprice = Double.parseDouble(args[2]);
 
                             if (Config.settings_buy_greater_than_sell && (sellprice > buyprice && buyprice != 0)) {
-                                player.sendMessage(lm.buyGreaterThanSellRequired());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.buyGreaterThanSellRequired());
                                 return;
                             }
                             //owner, buy, sell, msgtoggle, dbuy, dsell, admins, shareincome, trans, adminshop, rotation
@@ -369,12 +369,12 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             ShopContainer.createShop(target.getLocation(), player, thatItem, buyprice, sellprice, false,
                                     isDbuy == 1, isDSell == 1, "none", true, false, Config.settings_defaults_rotation);
 
-                            player.sendMessage(lm.shopCreated());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.shopCreated());
 
 
                         } else {
 
-                            player.sendMessage(lm.holdSomething());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.holdSomething());
 
                         }
 
@@ -383,21 +383,21 @@ public class MainCommands implements CommandExecutor, TabCompleter {
 
                 }
                     else {
-                        player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                        me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                     }
                 } else {
 
-                    player.sendMessage(lm.noChest());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noChest());
 
                 }
 
             } else {
-                player.sendMessage(lm.lookAtChest());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.lookAtChest());
             }
 
 
         } else {
-            player.sendMessage(lm.lookAtChest());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.lookAtChest());
         }
 
     }
@@ -406,7 +406,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
         if (blockState != null) {
             if (EzChestShop.worldguard) {
                 if (!WorldGuardUtils.queryStateFlag(FlagRegistry.REMOVE_SHOP, player)) {
-                    player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                    me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                     return;
                 }
             }
@@ -443,7 +443,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
 
 
             blockState.update();
-            player.sendMessage(lm.chestShopRemoved());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopRemoved());
         }
     }
 
@@ -495,14 +495,14 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             if (adminString != null && !adminString.equalsIgnoreCase("none")) {
                                 List<String> adminList = Arrays.asList(adminString.split("@"));
                                 if (adminList != null && !adminList.isEmpty()) {
-                                    player.sendMessage(ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + adminList.stream().map(s -> Bukkit.getOfflinePlayer(
+                                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + adminList.stream().map(s -> Bukkit.getOfflinePlayer(
                                             UUID.fromString(s)).getName()).collect(
                                             Collectors.joining("\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW)));
                                 } else {
-                                    player.sendMessage(ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + lm.nobodyStatusAdmins());
+                                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + lm.nobodyStatusAdmins());
                                 }
                             }else {
-                                player.sendMessage(ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + lm.nobodyStatusAdmins());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.GREEN + "관리자:\n" + ChatColor.GRAY + " - " + ChatColor.YELLOW + lm.nobodyStatusAdmins());
                             }
                         }
                     }
@@ -521,7 +521,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                         if (blockState != null) {
                             double price = Double.parseDouble(args[2]);
                             if (price < 0) {
-                                player.sendMessage(lm.negativePrice());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.negativePrice());
                                 return;
                             }
                             EzShop shop = ShopContainer.getShop(blockState.getLocation());
@@ -531,7 +531,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                                         (isBuy && shop.getSellPrice() > price && price != 0) ||
                                         (!isBuy && price > shop.getBuyPrice() && shop.getBuyPrice() != 0)
                                 ) {
-                                    player.sendMessage(lm.buyGreaterThanSellRequired());
+                                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.buyGreaterThanSellRequired());
                                     return;
                                 }
                             }
@@ -562,10 +562,10 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             } else {
                                 hologram.updateSellPrice();
                             }
-                            player.sendMessage(isBuy ? lm.shopBuyPriceUpdated() : lm.shopSellPriceUpdated());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, isBuy ? lm.shopBuyPriceUpdated() : lm.shopSellPriceUpdated());
                         }
                     } catch (NumberFormatException e) {
-                        player.sendMessage(lm.wrongInput());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.wrongInput());
                     }
                 } else {
                     sendHelp(player);
@@ -586,10 +586,10 @@ public class MainCommands implements CommandExecutor, TabCompleter {
 //                    if (op != null && op.hasPlayedBefore()) {
 //                        BlockState blockState = getLookedAtBlockStateIfOwner(player, true, false, target);
 //                        if (blockState != null) {
-//                            player.spigot().sendMessage(lm.shopTransferConfirm(args[2], false)); // Confirmation message similar to the clearprofit message.
+//                            me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.shopTransferConfirm(args[2], false)); // Confirmation message similar to the clearprofit message.
 //                        }
 //                    } else {
-//                        player.sendMessage(lm.noPlayer());
+//                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noPlayer());
 //                    }
 //
 //                } else if (args.length == 4 && args[3].equals("-confirm")) {
@@ -600,11 +600,11 @@ public class MainCommands implements CommandExecutor, TabCompleter {
 //                        BlockState blockState = getLookedAtBlockStateIfOwner(player, true, false, target);
 //                        if (blockState != null) {
 //                            ShopContainer.transferOwner(blockState, op);
-//                            player.sendMessage(lm.shopTransferred(args[2]));
+//                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.shopTransferred(args[2]));
 //                        }
 //
 //                    } else {
-//                        player.sendMessage(lm.noPlayer());
+//                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noPlayer());
 //                    }
 //                } else {
 //                    sendHelp(player);
@@ -626,7 +626,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
             }
             settings.setRotation(settings.getRotation() == null ? Config.settings_defaults_rotation : settings.getRotation());
             settingsHashMap.put(player.getUniqueId(), settings.clone());
-            player.spigot().sendMessage(lm.copiedShopSettings(lm.toggleTransactionMessageButton() + ": "  + (settings.isMsgtoggle() ? lm.statusOn() : lm.statusOff()) + "\n" +
+            me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.copiedShopSettings(lm.toggleTransactionMessageButton() + ": "  + (settings.isMsgtoggle() ? lm.statusOn() : lm.statusOff()) + "\n" +
                     lm.disableBuyingButtonTitle() + ": "  + (settings.isDbuy() ? lm.statusOn() : lm.statusOff()) + "\n" +
                     lm.disableSellingButtonTitle() + ": "  + (settings.isDsell() ? lm.statusOn() : lm.statusOff()) + "\n" +
                     lm.shopAdminsButtonTitle() + ": " + net.md_5.bungee.api.ChatColor.GREEN + adminString + "\n" +
@@ -680,7 +680,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
             newSettings.setShareincome(settings.isShareincome());
             newSettings.setRotation(settings.getRotation());
             blockState.update();
-            player.sendMessage(lm.pastedShopSettings());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.pastedShopSettings());
 
         }
     }
@@ -752,7 +752,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                 }
             }
             blockState.update();
-            player.sendMessage(lm.pastedShopSettings());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.pastedShopSettings());
         }
 
     }
@@ -773,9 +773,9 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER,
                             settings.isDbuy() ? 1: 0);
                     if (settings.isDbuy()) {
-                        player.sendMessage(lm.disableBuyingOnInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableBuyingOnInChat());
                     } else {
-                        player.sendMessage(lm.disableBuyingOffInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableBuyingOffInChat());
                     }
                     shopHologram.updateDbuy();
                     break;
@@ -786,16 +786,16 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER,
                             settings.isDsell() ? 1 : 0);
                     if (settings.isDsell()) {
-                        player.sendMessage(lm.disableSellingOnInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableSellingOnInChat());
                     } else {
-                        player.sendMessage(lm.disableSellingOffInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableSellingOffInChat());
                     }
                     shopHologram.updateDsell();
                     break;
                 case ADMINS:
                     if (data.equalsIgnoreCase("clear")) {
                         data = null;
-                        player.sendMessage(lm.clearedAdmins());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.clearedAdmins());
                     } else if (data.startsWith("+")) {
                         data = data.replace("+", "");
                         List<UUID> oldData = (settings.getAdmins() == null || settings.getAdmins().equals("none")) ? new ArrayList<>() :
@@ -811,16 +811,16 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                                 } else {
                                     data = settings.getAdmins() + "@" + newData;
                                 }
-                                player.sendMessage(lm.sucAdminAdded(newPlayers.stream()
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sucAdminAdded(newPlayers.stream()
                                         .map(s -> Bukkit.getOfflinePlayer(s).getName())
                                         .collect(Collectors.joining(", "))));
                             } else {
                                 data = settings.getAdmins();
-                                player.sendMessage(lm.selfAdmin());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfAdmin());
                             }
                         } else {
                             data = settings.getAdmins();
-                            player.sendMessage(lm.noPlayer());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noPlayer());
                         }
 
                     } else if (data.startsWith("-")) {
@@ -833,7 +833,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             List<String> newData = newPlayers.stream().map(p -> p.toString()).collect(Collectors.toList());
                             oldData.removeAll(newData);
                             data = oldData.stream().collect(Collectors.joining("@"));
-                            player.sendMessage(lm.sucAdminRemoved(newPlayers.stream()
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sucAdminRemoved(newPlayers.stream()
                                     .map(s -> Bukkit.getOfflinePlayer(s).getName())
                                     .collect(Collectors.joining(", "))));
                             if (data.trim().equalsIgnoreCase("")) {
@@ -841,7 +841,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             }
                         } else {
                             data = settings.getAdmins();
-                            player.sendMessage(lm.noPlayer());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noPlayer());
                         }
                     }
                     if (data == null || data.equalsIgnoreCase("none")) {
@@ -863,9 +863,9 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER,
                             settings.isMsgtoggle() ? 1 : 0);
                     if (settings.isMsgtoggle()) {
-                        player.sendMessage(lm.toggleTransactionMessageOnInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.toggleTransactionMessageOnInChat());
                     } else {
-                        player.sendMessage(lm.toggleTransactionMessageOffInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.toggleTransactionMessageOffInChat());
                     }
                     break;
                 case SHAREINCOME:
@@ -875,9 +875,9 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                     container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER,
                             settings.isShareincome() ? 1 : 0);
                     if (settings.isShareincome()) {
-                        player.sendMessage(lm.sharedIncomeOnInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sharedIncomeOnInChat());
                     } else {
-                        player.sendMessage(lm.sharedIncomeOffInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sharedIncomeOffInChat());
                     }
                     break;
                 case ROTATION:
@@ -886,7 +886,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             "rotation", "shopdata", settings.getRotation());
                     container.set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING,
                             settings.getRotation());
-                    player.sendMessage(lm.rotateHologramInChat(settings.getRotation()));
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.rotateHologramInChat(settings.getRotation()));
                     ShopHologram.getHologram(blockState.getLocation(), player).updatePosition();
                     break;
             }
@@ -994,26 +994,26 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                             if (player.getName().equalsIgnoreCase(owner)) {
                                 return blockState;
                             } else if (sendErrors) {
-                                player.sendMessage(lm.notOwner());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notOwner());
                             }
                         } else if (sendErrors) {
-                            player.sendMessage(lm.notAChestOrChestShop());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
                         }
                     } else if (sendErrors) {
                         if (isCreateOrRemove) {
-                            player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                            me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                         } else {
-                            player.sendMessage(lm.notAChestOrChestShop());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
                         }
                     }
                 } else if (sendErrors) {
-                    player.sendMessage(lm.notAChestOrChestShop());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
                 }
             } else if (sendErrors) {
-                player.sendMessage(lm.notAChestOrChestShop());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
             }
         } else if (sendErrors) {
-            player.sendMessage(lm.notAChestOrChestShop());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
         }
         return null;
     }
@@ -1054,7 +1054,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                 }
             }
             Utils.enabledOutlines.remove(player.getUniqueId());
-            player.sendMessage(lm.emptyShopHighlightedDisabled());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.emptyShopHighlightedDisabled());
 
         } else {
             Utils.enabledOutlines.add(player.getUniqueId());
@@ -1070,7 +1070,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
             tones.add(Note.Tone.G);
 
             List<Block> blocks = Utils.getNearbyEmptyShopForAdmins(player);
-            player.sendMessage(lm.emptyShopHighlightedEnabled(blocks.size()));
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.emptyShopHighlightedEnabled(blocks.size()));
             AtomicInteger actionBarCounter = new AtomicInteger();
             EzChestShop.getScheduler().runTaskLaterAsynchronously(EzChestShop.getPlugin(), () -> {
 

@@ -325,25 +325,25 @@ public class ShopContainer {
                     sharedIncomeCheck(data, price);
                     transactionMessage(data, owner, player, price, true, tthatItem, count,
                             containerBlock.getLocation().getBlock());
-                    player.sendMessage(lm.messageSuccBuy(price));
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.messageSuccBuy(price));
                     player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 0.5f, 0.5f);
                     Config.shopCommandManager.executeCommands(player, containerBlock.getLocation(),
                             ShopCommandManager.ShopType.SHOP, ShopCommandManager.ShopAction.BUY, count + "");
 
                 } else {
-                    player.sendMessage(lm.fullinv());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.fullinv());
                     player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
                 }
 
             } else {
 
-                player.sendMessage(lm.cannotAfford());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.cannotAfford());
                 player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
 
             }
 
         } else {
-            player.sendMessage(lm.outofStock());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.outofStock());
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
         }
     }
@@ -376,24 +376,24 @@ public class ShopContainer {
                     getandgive(owner, price, Bukkit.getOfflinePlayer(player.getUniqueId()));
                     transactionMessage(data, owner, Bukkit.getOfflinePlayer(player.getUniqueId()), price, false,
                             tthatItem, count, containerBlock.getLocation().getBlock());
-                    player.sendMessage(lm.messageSuccSell(price));
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.messageSuccSell(price));
                     player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 0.5f, 0.5f);
                     Config.shopCommandManager.executeCommands(player, containerBlock.getLocation(),
                             ShopCommandManager.ShopType.SHOP, ShopCommandManager.ShopAction.SELL, count + "");
 
                 } else {
-                    player.sendMessage(lm.chestIsFull());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestIsFull());
                     player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
                 }
 
             } else {
 
-                player.sendMessage(lm.shopCannotAfford());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.shopCannotAfford());
                 player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
 
             }
         } else {
-            player.sendMessage(lm.notEnoughItemToSell());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notEnoughItemToSell());
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
         }
 
@@ -426,19 +426,19 @@ public class ShopContainer {
                 transactionMessage(data, Bukkit.getOfflinePlayer(UUID.fromString(
                         data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING))),
                         Bukkit.getOfflinePlayer(player.getUniqueId()), price, true, tthatItem, count, containerBlock);
-                player.sendMessage(lm.messageSuccBuy(price));
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.messageSuccBuy(price));
                 player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 0.5f, 0.5f);
                 Config.shopCommandManager.executeCommands(player, containerBlock.getLocation(),
                         ShopCommandManager.ShopType.ADMINSHOP, ShopCommandManager.ShopAction.BUY, count + "");
 
             } else {
-                player.sendMessage(lm.fullinv());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.fullinv());
                 player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
             }
 
         } else {
 
-            player.sendMessage(lm.cannotAfford());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.cannotAfford());
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
 
         }
@@ -460,13 +460,13 @@ public class ShopContainer {
                     data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING))),
                     Bukkit.getOfflinePlayer(player.getUniqueId()), price, false, tthatItem, count, containerBlock);
             Utils.removeItem(player.getInventory(), thatItem);
-            player.sendMessage(lm.messageSuccSell(price));
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.messageSuccSell(price));
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 0.5f, 0.5f);
             Config.shopCommandManager.executeCommands(player, containerBlock.getLocation(),
                     ShopCommandManager.ShopType.ADMINSHOP, ShopCommandManager.ShopAction.SELL, count + "");
 
         } else {
-            player.sendMessage(lm.notEnoughItemToSell());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notEnoughItemToSell());
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 0.5f, 0.5f);
         }
 
@@ -634,7 +634,7 @@ public class ShopContainer {
     }
 
     /*
-     * 
+     *
      * db.getDouble("location", sloc,
      * "buyPrice", "shopdata");
      * db.getDouble("location", sloc,

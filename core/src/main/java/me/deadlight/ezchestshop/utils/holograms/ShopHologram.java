@@ -157,7 +157,7 @@ public class ShopHologram {
 
             /*
              * Always visible text replacements:
-             * (<emptyShopInfo/> for example - These tags are always visible, 
+             * (<emptyShopInfo/> for example - These tags are always visible,
              * even if show Item first is enabled - these Hologram texts render regardless)
              */
             List<String> alwaysVisibleTextReplacements = new ArrayList<>();
@@ -265,7 +265,7 @@ public class ShopHologram {
     }
 
     /**
-     * Hide a hologram at a specific location for all players. 
+     * Hide a hologram at a specific location for all players.
      * <br>
      * (each shop block has a hologram for each player that is viewing it, so all of those need to be hidden)
      * @param location The location of the shop
@@ -472,10 +472,7 @@ public class ShopHologram {
         PlayerBlockBoundHologram playerHolo = blockHolo.getPlayerHologram(player);
         if (playerHolo != null) {
             shop = ShopContainer.getShop(location);
-            List<String> possibleCounts = Utils.calculatePossibleAmount(Bukkit.getOfflinePlayer(player.getUniqueId()),
-                    Bukkit.getOfflinePlayer(shop.getOwnerID()), player.getInventory().getStorageContents(),
-                    Utils.getBlockInventory(shop.getLocation().getBlock()).getStorageContents(),
-                    shop.getBuyPrice(), shop.getSellPrice(), shop.getShopItem());
+
 
             //check if the hologram text actually contains the %maxbuy% and %maxsell% placeholders
             boolean containsMaxBuy = false;
@@ -489,6 +486,12 @@ public class ShopHologram {
                     containsMaxSell = true;
                 }
             }
+
+            if (!containsMaxBuy && !containsMaxSell) return;
+            List<String> possibleCounts = Utils.calculatePossibleAmount(Bukkit.getOfflinePlayer(player.getUniqueId()),
+                    Bukkit.getOfflinePlayer(shop.getOwnerID()), player.getInventory().getStorageContents(),
+                    Utils.getBlockInventory(shop.getLocation().getBlock()).getStorageContents(),
+                    shop.getBuyPrice(), shop.getSellPrice(), shop.getShopItem());
 
             if (containsMaxBuy) {
                 playerHolo.updateTextReplacement("%maxbuy%", possibleCounts.get(0) + "", true, false);

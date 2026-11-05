@@ -81,7 +81,7 @@ public class BlockBreakListener implements Listener {
                             .getBlock().getState();
                     if (containerState.getInventory().getViewers().size() > 0) {
                         event.setCancelled(true);
-                        event.getPlayer().sendMessage(lm.noBreakingWhileShopOpen());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(event.getPlayer(), lm.noBreakingWhileShopOpen());
                         return;
                     }
                 }
@@ -145,12 +145,12 @@ public class BlockBreakListener implements Listener {
             if (EzChestShop.worldguard) {
                 if (adminshop) {
                     if (!WorldGuardUtils.queryStateFlag(FlagRegistry.REMOVE_ADMIN_SHOP, player)) {
-                        player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                        me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                         event.setCancelled(true);
                     }
                 } else {
                     if (!WorldGuardUtils.queryStateFlag(FlagRegistry.REMOVE_SHOP, player)) {
-                        player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                        me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                         event.setCancelled(true);
                     }
                 }
@@ -164,7 +164,7 @@ public class BlockBreakListener implements Listener {
                     EzShop shop = ShopContainer.getShop(loc);
                     if (!shop.getOwnerID().equals(event.getPlayer().getUniqueId())) {
                         event.setCancelled(true);
-                        event.getPlayer().sendMessage(lm.cannotDestroyShop());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(event.getPlayer(), lm.cannotDestroyShop());
                     }
                 }
             }

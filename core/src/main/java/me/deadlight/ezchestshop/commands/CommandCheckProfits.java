@@ -79,17 +79,17 @@ public class CommandCheckProfits implements CommandExecutor, Listener, TabComple
                             return x.getSellPrice();
                     }));
                 }
-                p.spigot().sendMessage(lm.checkProfitsLandingpage(p, buyCost, buyAmount, sellCost, sellAmount));
+                me.deadlight.ezchestshop.utils.CoreChat.send(p, lm.checkProfitsLandingpage(p, buyCost, buyAmount, sellCost, sellAmount));
             } else if (args.length == 1) {
                 if (args[0].equals("clear")) {
                     // Send message that asks to confirm
-                    p.spigot().sendMessage(lm.confirmProfitClear());
+                    me.deadlight.ezchestshop.utils.CoreChat.send(p, lm.confirmProfitClear());
                 }
             } else if (args.length == 2) {
                 if (args[0].equals("clear") && args[1].equals("-confirm")) {
                     // Clear data & send cleared message
                     pc.clearProfits();
-                    p.sendMessage(lm.confirmProfitClearSuccess());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(p, lm.confirmProfitClearSuccess());
                 } else if (args[0].equals("p")) {
                     // ShopChest sc = ShopChest.getInstance();
                     Integer page;
@@ -109,10 +109,10 @@ public class CommandCheckProfits implements CommandExecutor, Listener, TabComple
                     Integer pages = (int) Math.floor(checkprofits.size() / 4)
                             + ((checkprofits.size() % Config.command_checkprofit_lines_pp == 0) ? 0 : 1);// add 1 if not divideable by 4
                     if (page > pages || page < 1) {
-                        p.sendMessage(lm.wrongInput());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(p, lm.wrongInput());
                         return false;
                     }
-                    p.spigot().sendMessage(lm.checkProfitsDetailpage(p, checkprofits, page, pages));
+                    me.deadlight.ezchestshop.utils.CoreChat.send(p, lm.checkProfitsDetailpage(p, checkprofits, page, pages));
 
                 }
             }
@@ -133,7 +133,7 @@ public class CommandCheckProfits implements CommandExecutor, Listener, TabComple
             return;
         else if (checkprofits.get(0).getItem() == null)
             return;
-        EzChestShop.getScheduler().runTaskLater(() -> p.spigot().sendMessage(lm.joinProfitNotification()), 4l);
+        EzChestShop.getScheduler().runTaskLater(() -> me.deadlight.ezchestshop.utils.CoreChat.send(p, lm.joinProfitNotification()), 4l);
     }
 
     @Override

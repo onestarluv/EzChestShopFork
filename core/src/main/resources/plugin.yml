@@ -4,8 +4,6 @@ main: me.deadlight.ezchestshop.EzChestShop
 api-version: '26.3'
 folia-supported: false
 softdepend:
-  - Kokonut-Core
-  - kokonut_core
   - Vault
   - WorldGuard
   - Multiverse-Core #preventing null worlds
@@ -24,3 +22,5 @@ commands:
     aliases: [수익, checkprofits, cp]
 
 website: https://wiki.egoverse.kr
+
+depend: [Kokonut-Core]

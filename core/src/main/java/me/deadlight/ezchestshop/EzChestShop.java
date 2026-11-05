@@ -351,12 +351,12 @@ public final class EzChestShop extends JavaPlugin {
     }
 
     public static void logConsole(String str) {
-        EzChestShop.getPlugin().getServer().getConsoleSender().sendMessage(Utils.colorify(str));
+        kr.gomsv.kokonutCore.api.util.MessageUtil.send(EzChestShop.getPlugin().getServer().getConsoleSender(), Utils.colorify(str));
     }
 
     public static void logDebug(String str) {
         if (Config.debug_logging)
-            EzChestShop.getPlugin().getServer().getConsoleSender().sendMessage("[Ecs-Debug] " + Utils.colorify(str));
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(EzChestShop.getPlugin().getServer().getConsoleSender(), "[Ecs-Debug] " + Utils.colorify(str));
     }
 
     private boolean setupEconomy() {

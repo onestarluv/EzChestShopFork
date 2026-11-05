@@ -96,6 +96,7 @@
     </repositories>
 
     <dependencies>
+        <dependency><groupId>kr.gomsv</groupId><artifactId>Kokonut-Core</artifactId><version>cbt-1.0</version><scope>system</scope><systemPath>${project.basedir}/../../core/Kokonut-Core/build/libs/Kokonut-Core-cbt-1.0.jar</systemPath></dependency>
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>

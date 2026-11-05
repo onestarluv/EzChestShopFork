@@ -108,7 +108,7 @@ public class GuiEditorGUI {
             if (GuiLayoutChecker.getGuiOverflow(type) == -1) {
                 showGuiInEditor(player, type);
             } else {
-                player.sendMessage(ChatColor.RED + "화면 범위를 벗어나는 항목이 있습니다! " +
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.RED + "화면 범위를 벗어나는 항목이 있습니다! " +
                         "필요한 최소 줄 수: " + GuiLayoutChecker.getGuiOverflow(type) + "줄");
             }
         }));

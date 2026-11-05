@@ -348,7 +348,7 @@ public class ShopCommandManager {
             }
         }
 
-        player.spigot().sendMessage(compb.create());
+        me.deadlight.ezchestshop.utils.CoreChat.send(player, compb.create());
     }
 
     public void showOptionEditor(Player player, Location location, ShopAction action) {
@@ -399,7 +399,7 @@ public class ShopCommandManager {
                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
                         "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0)));
 
-        player.spigot().sendMessage(compb.create());
+        me.deadlight.ezchestshop.utils.CoreChat.send(player, compb.create());
     }
 
     public void showCommandEditor(Player player, Location location, ShopAction action, String option) {
@@ -468,7 +468,7 @@ public class ShopCommandManager {
                 .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
                         "/상점관리 명령설정 " + Utils.LocationRoundedtoString(location, 0) + (option == null ? "" : " " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()))));
 
-        player.spigot().sendMessage(compb.create());
+        me.deadlight.ezchestshop.utils.CoreChat.send(player, compb.create());
 
     }
 
@@ -516,7 +516,7 @@ public class ShopCommandManager {
             cmds.entries.add(entry);
         }
         if (index >= entry.commands.size()) {
-            player.sendMessage(ChatColor.RED + "잘못된 명령어 번호입니다. 새 명령어로 추가합니다.");
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.RED + "잘못된 명령어 번호입니다. 새 명령어로 추가합니다.");
             entry.commands.add(command);
         } else {
             entry.commands.set(index, command);

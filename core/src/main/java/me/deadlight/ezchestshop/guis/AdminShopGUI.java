@@ -40,14 +40,14 @@ public class AdminShopGUI {
         if (shopOwner == null) {
             boolean result = Utils.reInstallNamespacedKeyValues(data, containerBlock.getLocation());
             if (!result) {
-                player.sendMessage(lm.chestShopProblem());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                 return;
             }
             containerBlock.getState().update();
             EzShop shop = ShopContainer.getShop(containerBlock.getLocation());
             shopOwner = Bukkit.getOfflinePlayer(shop.getOwnerID()).getName();
             if (shopOwner == null) {
-                player.sendMessage(lm.chestShopProblem());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                 System.out.println(
                         "kokonut_chestshop ERROR: Shop owner is STILL null. Please report this to the kokonut_chestshop developer for furthur investigation.");
                 return;
@@ -117,7 +117,7 @@ public class AdminShopGUI {
                         return;
                     }
                     if (offlinePlayerOwner.getUniqueId().equals(player.getUniqueId())) {
-                        player.sendMessage(lm.selfTransaction());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfTransaction());
                         return;
                     }
                     ShopContainer.sellItem(containerBlock, sellPrice * finalAmount, finalAmount, mainitem, player,
@@ -154,7 +154,7 @@ public class AdminShopGUI {
                         return;
                     }
                     if (offlinePlayerOwner.getUniqueId().equals(player.getUniqueId())) {
-                        player.sendMessage(lm.selfTransaction());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfTransaction());
                         return;
                     }
                     ShopContainer.buyItem(containerBlock, buyPrice * finalAmount, finalAmount, mainitem, player,
@@ -183,7 +183,7 @@ public class AdminShopGUI {
 
                 // Check if the shop still exists at this location
                 if (!ShopContainer.isShop(containerBlock.getLocation())) {
-                    player.sendMessage(lm.chestShopProblem());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                     player.closeInventory();
                     return;
                 }
@@ -230,14 +230,14 @@ public class AdminShopGUI {
             GuiItem guiSignItem = new GuiItem(customBuySellItemStack.getItem(), event -> {
                 event.setCancelled(true);
                 if (offlinePlayerOwner.getUniqueId().equals(player.getUniqueId())) {
-                    player.sendMessage(lm.selfTransaction());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.selfTransaction());
                     return;
                 }
 
                 if (event.isRightClick()) {
                     // buy
                     if (disabledBuy) {
-                        player.sendMessage(lm.disabledBuyingMessage());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disabledBuyingMessage());
                         return;
                     }
                     player.closeInventory();
@@ -252,14 +252,14 @@ public class AdminShopGUI {
                                     if (Utils.isInteger(strings[0])) {
                                         int amount = Integer.parseInt(strings[0]);
                                         if (!Utils.amountCheck(amount)) {
-                                            player.sendMessage(lm.unsupportedInteger());
+                                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.unsupportedInteger());
                                             return false;
                                         }
                                         EzChestShop.getScheduler().scheduleSyncDelayedTask(
                                                 () -> ShopContainer.buyItem(containerBlock, buyPrice * amount, amount,
                                                         mainitem, player, offlinePlayerOwner, data));
                                     } else {
-                                        thatplayer.sendMessage(lm.wrongInput());
+                                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(thatplayer, lm.wrongInput());
                                     }
 
                                 } catch (Exception e) {
@@ -269,12 +269,12 @@ public class AdminShopGUI {
                                 return true;
                             });
                     menu.open(player);
-                    player.sendMessage(lm.enterTheAmount());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.enterTheAmount());
 
                 } else if (event.isLeftClick()) {
                     // sell
                     if (disabledSell) {
-                        player.sendMessage(lm.disabledSellingMessage());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disabledSellingMessage());
                         return;
                     }
                     player.closeInventory();
@@ -289,14 +289,14 @@ public class AdminShopGUI {
                                     if (Utils.isInteger(strings[0])) {
                                         int amount = Integer.parseInt(strings[0]);
                                         if (!Utils.amountCheck(amount)) {
-                                            player.sendMessage(lm.unsupportedInteger());
+                                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.unsupportedInteger());
                                             return false;
                                         }
                                         EzChestShop.getScheduler().scheduleSyncDelayedTask(
                                                 () -> ShopContainer.sellItem(containerBlock, sellPrice * amount, amount,
                                                         mainitem, player, offlinePlayerOwner, data));
                                     } else {
-                                        thatplayer.sendMessage(lm.wrongInput());
+                                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(thatplayer, lm.wrongInput());
                                     }
 
                                 } catch (Exception e) {
@@ -305,7 +305,7 @@ public class AdminShopGUI {
                                 return true;
                             });
                     menu.open(player);
-                    player.sendMessage(lm.enterTheAmount());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.enterTheAmount());
 
                 }
             });

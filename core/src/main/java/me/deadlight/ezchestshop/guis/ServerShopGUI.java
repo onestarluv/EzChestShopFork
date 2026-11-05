@@ -37,14 +37,14 @@ public class ServerShopGUI {
         if (shopOwner == null) {
             boolean result = Utils.reInstallNamespacedKeyValues(data, containerBlock.getLocation());
             if (!result) {
-                player.sendMessage(lm.chestShopProblem());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                 return;
             }
             containerBlock.getState().update();
             EzShop shop = ShopContainer.getShop(containerBlock.getLocation());
             shopOwner = Bukkit.getOfflinePlayer(shop.getOwnerID()).getName();
             if (shopOwner == null) {
-                player.sendMessage(lm.chestShopProblem());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                 System.out.println("kokonut_chestshop ERROR: Shop owner is STILL null. Please report this to the kokonut_chestshop developer for furthur investigation.");
                 return;
             }
@@ -181,7 +181,7 @@ public class ServerShopGUI {
                 if (event.isRightClick()) {
                     //buy
                     if (disabledBuy) {
-                        player.sendMessage(lm.disabledBuyingMessage());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disabledBuyingMessage());
                         return;
                     }
                     player.closeInventory();
@@ -196,12 +196,12 @@ public class ServerShopGUI {
                                     if (Utils.isInteger(strings[0])) {
                                         int amount = Integer.parseInt(strings[0]);
                                         if (!Utils.amountCheck(amount)) {
-                                            player.sendMessage(lm.unsupportedInteger());
+                                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.unsupportedInteger());
                                             return false;
                                         }
                                         EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> ShopContainer.buyServerItem(containerBlock, buyPrice * amount, amount, thatplayer, mainitem, data));
                                     } else {
-                                        thatplayer.sendMessage(lm.wrongInput());
+                                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(thatplayer, lm.wrongInput());
                                     }
 
                                 } catch (Exception e) {
@@ -210,13 +210,13 @@ public class ServerShopGUI {
                                 return true;
                             });
                     menu.open(player);
-                    player.sendMessage(lm.enterTheAmount());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.enterTheAmount());
 
 
                 } else if (event.isLeftClick()) {
                     //sell
                     if (disabledSell) {
-                        player.sendMessage(lm.disabledSellingMessage());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disabledSellingMessage());
                         return;
                     }
                     player.closeInventory();
@@ -231,12 +231,12 @@ public class ServerShopGUI {
                                     if (Utils.isInteger(strings[0])) {
                                         int amount = Integer.parseInt(strings[0]);
                                         if (!Utils.amountCheck(amount)) {
-                                            player.sendMessage(lm.unsupportedInteger());
+                                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.unsupportedInteger());
                                             return false;
                                         }
                                         EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> ShopContainer.sellServerItem(containerBlock, sellPrice * amount, amount, mainitem, thatplayer, data));
                                     } else {
-                                        thatplayer.sendMessage(lm.wrongInput());
+                                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(thatplayer, lm.wrongInput());
                                     }
 
                                 } catch (Exception e) {
@@ -245,7 +245,7 @@ public class ServerShopGUI {
                                 return true;
                             });
                     menu.open(player);
-                    player.sendMessage(lm.enterTheAmount());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.enterTheAmount());
 
 
                 }

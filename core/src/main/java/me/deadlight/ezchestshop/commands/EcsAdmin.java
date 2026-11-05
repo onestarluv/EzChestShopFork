@@ -71,13 +71,13 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                         if (target != null) {
                             removeShop(player, args, target);
                         } else {
-                            player.sendMessage(lm.lookAtChest());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.lookAtChest());
                         }
 
                     } else if (firstarg.equalsIgnoreCase("reload") && (player.hasPermission("ecs.admin.reload") || player.hasPermission("ecs.admin"))) {
 
                         reload();
-                        player.sendMessage(Utils.colorify("&a상점 설정을 다시 불러왔습니다!"));
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, Utils.colorify("&a상점 설정을 다시 불러왔습니다!"));
 
                     } else if (firstarg.equalsIgnoreCase("create") && (player.hasPermission("ecs.admin.create") || player.hasPermission("ecs.admin"))) {
                         Block target = getCorrectBlock(player.getTargetBlockExact(6));
@@ -91,15 +91,15 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                                         e.printStackTrace();
                                     }
                                 } else {
-                                    player.sendMessage(lm.negativePrice());
+                                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.negativePrice());
                                 }
 
 
                             } else {
-                                player.sendMessage(lm.notenoughARGS());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notenoughARGS());
                             }
                         } else {
-                            player.sendMessage(lm.lookAtChest());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.lookAtChest());
                         }
 
                     } else if (firstarg.equalsIgnoreCase("transfer-ownership") && (player.hasPermission("ecs.admin.transfer") || player.hasPermission("ecs.admin"))) {
@@ -111,10 +111,10 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                             if (op != null) {
                                 BlockState blockState = getLookedAtBlockState(player, true, false, target);
                                 if (blockState != null) {
-                                    player.spigot().sendMessage(lm.shopTransferConfirm(args[1], true)); // Confirmation message similar to the clearprofit message.
+                                    me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.shopTransferConfirm(args[1], true)); // Confirmation message similar to the clearprofit message.
                                 }
                             } else {
-                                player.sendMessage(lm.noPlayer());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noPlayer());
                             }
 
                         } else if (size == 3 && args[2].equals("-confirm")) {
@@ -126,11 +126,11 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                                 if (blockState != null) {
                                     ShopContainer.transferOwner(blockState, op);
                                     ShopHologram.getHologram(blockState.getLocation(), player).updateOwner();
-                                    player.sendMessage(lm.shopTransferred(args[1]));
+                                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.shopTransferred(args[1]));
                                 }
 
                             } else {
-                                player.sendMessage(lm.noPlayer());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noPlayer());
                             }
                         } else {
                             sendHelp(player);
@@ -139,7 +139,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                         new GuiEditorGUI().showGuiEditorOverview(player);
                     } else if (firstarg.equalsIgnoreCase("shop-commands")) {
                         if (!Config.shopCommandsEnabled) {
-                            player.sendMessage(ChatColor.RED +  "설정 파일에서 이 기능을 활성화하세요!");
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.RED +  "설정 파일에서 이 기능을 활성화하세요!");
                             return false;
                         }
                         if (args.length == 1) {
@@ -149,10 +149,10 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                                 if (shop != null) {
                                     Config.shopCommandManager.showActionEditor(player, shop.getLocation());
                                 } else {
-                                    player.sendMessage(lm.notAChestOrChestShop());
+                                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
                                 }
                             } else {
-                                player.sendMessage(lm.lookAtChest());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.lookAtChest());
                             }
                         } else {
                             if (args[1].startsWith("W:")) {
@@ -235,9 +235,9 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
         } else {
             if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
                 reload();
-                sender.sendMessage(Utils.colorify("&a상점 설정을 다시 불러왔습니다!"));
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(sender, Utils.colorify("&a상점 설정을 다시 불러왔습니다!"));
             } else {
-                sender.sendMessage(Utils.colorify("&c콘솔에서는 새로고침만 사용할 수 있습니다!"));
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(sender, Utils.colorify("&c콘솔에서는 새로고침만 사용할 수 있습니다!"));
             }
         }
 
@@ -317,7 +317,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
 
 
     private void sendHelp(Player player) {
-        player.spigot().sendMessage(lm.cmdadminHelp());
+        me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.cmdadminHelp());
     }
 
     private void removeShop(Player player, String[] args, Block target) {
@@ -340,12 +340,12 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                             if (EzChestShop.worldguard) {
                                 if (container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("adminshop"), PersistentDataType.INTEGER) == 1) {
                                     if (!WorldGuardUtils.queryStateFlag(FlagRegistry.REMOVE_ADMIN_SHOP, player)) {
-                                        player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                                        me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                                         return;
                                     }
                                 } else {
                                     if (!WorldGuardUtils.queryStateFlag(FlagRegistry.REMOVE_SHOP, player)) {
-                                        player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                                        me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                                         return;
                                     }
                                 }
@@ -383,28 +383,28 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                             ShopHologram.hideForAll(blockState.getLocation());
                                 state.update();
 
-                                player.sendMessage(lm.chestShopRemoved());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopRemoved());
 
 
                         } else {
 
-                            player.sendMessage(lm.notAChestOrChestShop());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
 
                         }
 
                 } else {
-                    player.sendMessage(lm.notAChestOrChestShop());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
                 }
 
             } else {
 
-                player.sendMessage(lm.notAChestOrChestShop());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
             }
 
 
         } else {
 
-            player.sendMessage(lm.notAChestOrChestShop());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
 
         }
 
@@ -420,7 +420,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
 
             if (EzChestShop.worldguard) {
                 if (!WorldGuardUtils.queryStateFlag(FlagRegistry.CREATE_ADMIN_SHOP, player)) {
-                    player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                    me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                     return;
                 }
             }
@@ -441,7 +441,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                         //already a shop
                         if (container.has(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)) {
 
-                            player.sendMessage(lm.alreadyAShop());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.alreadyAShop());
 
                         } else {
                             //not a shop
@@ -451,7 +451,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                                 ItemStack thatItem = thatIteminplayer.clone();
                                 thatItem.setAmount(1);
                                 if (Utils.isShulkerBox(thatItem.getType()) && Utils.isShulkerBox(target)) {
-                                    player.sendMessage(lm.invalidShopItem());
+                                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.invalidShopItem());
                                     return;
                                 }
 
@@ -489,12 +489,12 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                                 //adminshop 0/1
                                 Utils.storeItem(thatItem, container);
                                 state.update();
-                                player.sendMessage(lm.shopCreated());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.shopCreated());
 
 
                             } else {
 
-                                player.sendMessage(lm.holdSomething());
+                                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.holdSomething());
 
                             }
 
@@ -504,15 +504,15 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
 
                 } else {
 
-                    player.sendMessage(lm.noChest());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.noChest());
 
                 }
 
             } else {
-                player.sendMessage(lm.lookAtChest());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.lookAtChest());
             }
         } else {
-            player.sendMessage(lm.lookAtChest());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.lookAtChest());
         }
     }
     public boolean isPositive(double price) {
@@ -605,23 +605,23 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                             return blockState;
 
                         } else if (sendErrors) {
-                            player.sendMessage(lm.notAChestOrChestShop());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
                         }
                     } else if (sendErrors) {
                         if (isCreateOrRemove) {
-                            player.spigot().sendMessage(lm.notAllowedToCreateOrRemove(player));
+                            me.deadlight.ezchestshop.utils.CoreChat.send(player, lm.notAllowedToCreateOrRemove(player));
                         } else {
-                            player.sendMessage(lm.notAChestOrChestShop());
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
                         }
                     }
                 } else if (sendErrors) {
-                    player.sendMessage(lm.notAChestOrChestShop());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
                 }
             } else if (sendErrors) {
-                player.sendMessage(lm.notAChestOrChestShop());
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
             }
         } else if (sendErrors) {
-            player.sendMessage(lm.notAChestOrChestShop());
+            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.notAChestOrChestShop());
         }
         return null;
     }
@@ -978,10 +978,10 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                 if (response.toString().contains("\"status\":\"ok\"")) {
                     // We get the "uuid" field from the response, and send it to the player
                     String uuid = response.toString().split("\"uuid\":\"")[1].split("\"")[0];
-                    player.sendMessage(ChatColor.GREEN + "진단 기록을 업로드했습니다!");
-                    player.sendMessage(ChatColor.GREEN + "진단 기록 주소: " + ChatColor.AQUA + "https://debug.exl.ink/log/" + uuid);
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.GREEN + "진단 기록을 업로드했습니다!");
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.GREEN + "진단 기록 주소: " + ChatColor.AQUA + "https://debug.exl.ink/log/" + uuid);
                 } else {
-                    player.sendMessage(ChatColor.RED + "진단 기록 업로드에 실패했습니다!");
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.RED + "진단 기록 업로드에 실패했습니다!");
                 }
             }
 

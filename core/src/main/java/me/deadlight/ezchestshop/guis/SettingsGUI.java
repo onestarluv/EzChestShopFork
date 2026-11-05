@@ -88,14 +88,14 @@ public class SettingsGUI {
                     TileState state = ((TileState)containerBlock.getState());
                     state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER, 0);
                     state.update();
-                    player.sendMessage(lm.toggleTransactionMessageOffInChat());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.toggleTransactionMessageOffInChat());
                     showGUI(player, containerBlock, isAdmin);
                     ShopContainer.getShopSettings(containerBlock.getLocation()).setMsgtoggle(false);
                 } else {
                     TileState state = ((TileState)containerBlock.getState());
                     state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("msgtoggle"), PersistentDataType.INTEGER, 1);
                     state.update();
-                    player.sendMessage(lm.toggleTransactionMessageOnInChat());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.toggleTransactionMessageOnInChat());
                     showGUI(player, containerBlock, isAdmin);
                     ShopContainer.getShopSettings(containerBlock.getLocation()).setMsgtoggle(true);
 
@@ -119,14 +119,14 @@ public class SettingsGUI {
                     TileState state = ((TileState)containerBlock.getState());
                     state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER, 0);
                     state.update();
-                    player.sendMessage(lm.disableBuyingOffInChat());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableBuyingOffInChat());
                     showGUI(player, containerBlock, isAdmin);
                     ShopContainer.getShopSettings(containerBlock.getLocation()).setDbuy(false);
                 } else {
                     TileState state = ((TileState)containerBlock.getState());
                     state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER, 1);
                     state.update();
-                    player.sendMessage(lm.disableBuyingOnInChat());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableBuyingOnInChat());
                     showGUI(player, containerBlock, isAdmin);
                     ShopContainer.getShopSettings(containerBlock.getLocation()).setDbuy(true);
                 }
@@ -147,14 +147,14 @@ public class SettingsGUI {
                     TileState state = ((TileState)containerBlock.getState());
                     state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER, 0);
                     state.update();
-                    player.sendMessage(lm.disableSellingOffInChat());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableSellingOffInChat());
                     showGUI(player, containerBlock, isAdmin);
                     ShopContainer.getShopSettings(containerBlock.getLocation()).setDsell(false);
                 } else {
                     TileState state = ((TileState)containerBlock.getState());
                     state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER, 1);
                     state.update();
-                    player.sendMessage(lm.disableSellingOnInChat());
+                    kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableSellingOnInChat());
                     showGUI(player, containerBlock, isAdmin);
                     ShopContainer.getShopSettings(containerBlock.getLocation()).setDsell(true);
                 }
@@ -178,14 +178,14 @@ public class SettingsGUI {
 
                         ChatListener.chatmap.put(player.getUniqueId(), new ChatWaitObject("none", "add", containerBlock));
                         player.closeInventory();
-                        player.sendMessage(lm.addingAdminWaiting());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.addingAdminWaiting());
 
 
                     } else if (event.getClick() == ClickType.RIGHT) {
                         //right click == remove admin
                         ChatListener.chatmap.put(player.getUniqueId(), new ChatWaitObject("none", "remove", containerBlock));
                         player.closeInventory();
-                        player.sendMessage(lm.removingAdminWaiting());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.removingAdminWaiting());
                     }
 
                 });
@@ -203,14 +203,14 @@ public class SettingsGUI {
                         TileState state = ((TileState)containerBlock.getState());
                         state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER, 0);
                         state.update();
-                        player.sendMessage(lm.sharedIncomeOffInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sharedIncomeOffInChat());
                         showGUI(player, containerBlock, isAdmin);
                         ShopContainer.getShopSettings(containerBlock.getLocation()).setShareincome(false);
                     } else {
                         TileState state = ((TileState)containerBlock.getState());
                         state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("shareincome"), PersistentDataType.INTEGER, 1);
                         state.update();
-                        player.sendMessage(lm.sharedIncomeOnInChat());
+                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.sharedIncomeOnInChat());
                         showGUI(player, containerBlock, isAdmin);
                         ShopContainer.getShopSettings(containerBlock.getLocation()).setShareincome(true);
                     }
@@ -288,7 +288,7 @@ public class SettingsGUI {
                 TileState state = ((TileState)containerBlock.getState());
                 state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("rotation"), PersistentDataType.STRING, next_rotation);
                 state.update();
-                player.sendMessage(lm.rotateHologramInChat(next_rotation));
+                kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.rotateHologramInChat(next_rotation));
                 showGUI(player, containerBlock, isAdmin);
                 ShopContainer.getShopSettings(containerBlock.getLocation()).setRotation(next_rotation);
                 if (Config.holodistancing) {
@@ -321,7 +321,7 @@ public class SettingsGUI {
                                     if (Utils.isNumeric(strings[0])) {
                                         double amount = Double.parseDouble(strings[0]);
                                         if (amount < 0) {
-                                            player.sendMessage(lm.negativePrice());
+                                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.negativePrice());
                                             return false;
                                         }
                                         EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> {
@@ -329,11 +329,11 @@ public class SettingsGUI {
                                                     if (changePrice(containerBlock.getState(), false, amount, player, containerBlock)) {
                                                         ShopContainer.changePrice(containerBlock.getState(), amount, false);
                                                         ShopHologram.getHologram(containerBlock.getLocation(), player).updateSellPrice();
-                                                        player.sendMessage(lm.shopSellPriceUpdated());
+                                                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.shopSellPriceUpdated());
                                                     }
                                                 });
                                     } else {
-                                        thatplayer.sendMessage(lm.wrongInput());
+                                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(thatplayer, lm.wrongInput());
                                     }
 
                                 } catch (Exception e) {
@@ -355,7 +355,7 @@ public class SettingsGUI {
                                     if (Utils.isNumeric(strings[0])) {
                                         double amount = Double.parseDouble(strings[0]);
                                         if (amount < 0) {
-                                            player.sendMessage(lm.negativePrice());
+                                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.negativePrice());
                                             return false;
                                         }
                                         EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> {
@@ -363,11 +363,11 @@ public class SettingsGUI {
                                                     if (changePrice(containerBlock.getState(), true, amount, player, containerBlock)) {
                                                         ShopContainer.changePrice(containerBlock.getState(), amount, true);
                                                         ShopHologram.getHologram(containerBlock.getLocation(), player).updateBuyPrice();
-                                                        player.sendMessage(lm.shopBuyPriceUpdated());
+                                                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.shopBuyPriceUpdated());
                                                     }
                                                 });
                                     } else {
-                                        thatplayer.sendMessage(lm.wrongInput());
+                                        kr.gomsv.kokonutCore.api.util.MessageUtil.send(thatplayer, lm.wrongInput());
                                     }
 
                                 } catch (Exception e) {
@@ -530,7 +530,7 @@ public class SettingsGUI {
                      (isBuy && shop.getSellPrice() > price && price != 0) ||
                              (!isBuy && price > shop.getBuyPrice() && shop.getBuyPrice() != 0)
              ) {
-                 player.sendMessage(lm.buyGreaterThanSellRequired());
+                 kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.buyGreaterThanSellRequired());
                  return false;
              }
          }
@@ -539,7 +539,7 @@ public class SettingsGUI {
              TileState state = ((TileState)containerBlock.getState());
              state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER, 0);
              state.update();
-             player.sendMessage(lm.disableBuyingOffInChat());
+             kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableBuyingOffInChat());
              ShopContainer.getShopSettings(containerBlock.getLocation()).setDbuy(false);
              ShopHologram.getHologram(containerBlock.getState().getLocation(), player).updateDbuy();
          }
@@ -547,7 +547,7 @@ public class SettingsGUI {
              TileState state = ((TileState)containerBlock.getState());
              state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER, 0);
              state.update();
-             player.sendMessage(lm.disableSellingOffInChat());
+             kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableSellingOffInChat());
              ShopContainer.getShopSettings(containerBlock.getLocation()).setDsell(false);
              ShopHologram.getHologram(containerBlock.getState().getLocation(), player).updateDsell();
          }
@@ -557,7 +557,7 @@ public class SettingsGUI {
                  TileState state = ((TileState)containerBlock.getState());
                  state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("dbuy"), PersistentDataType.INTEGER, 1);
                  state.update();
-                 player.sendMessage(lm.disableBuyingOffInChat());
+                 kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableBuyingOffInChat());
                  ShopContainer.getShopSettings(containerBlock.getLocation()).setDbuy(true);
                  ShopHologram.getHologram(containerBlock.getState().getLocation(), player).updateBuyPrice();
              }
@@ -565,7 +565,7 @@ public class SettingsGUI {
                  TileState state = ((TileState)containerBlock.getState());
                  state.getPersistentDataContainer().set(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"), PersistentDataType.INTEGER, 1);
                  state.update();
-                 player.sendMessage(lm.disableSellingOffInChat());
+                 kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.disableSellingOffInChat());
                  ShopContainer.getShopSettings(containerBlock.getLocation()).setDsell(true);
                  ShopHologram.getHologram(containerBlock.getState().getLocation(), player).updateSellPrice();
              }

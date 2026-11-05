@@ -33,12 +33,12 @@ public class GuiLayoutChecker implements Listener{
             if (isGuiUpdateAvailable) {
                 if (Config.notify_overflowing_gui_items && !requiredOverflowRows.isEmpty()) {
                     EzChestShop.getScheduler().runTaskLater(EzChestShop.getPlugin(), () -> {
-                        event.getPlayer().spigot().sendMessage(lm.overflowingGuiItemsNotification(requiredOverflowRows));
+                        me.deadlight.ezchestshop.utils.CoreChat.send(event.getPlayer(), lm.overflowingGuiItemsNotification(requiredOverflowRows));
                     }, 10l);
                 }
                 if (Config.notify_overlapping_gui_items && !overlappingItems.isEmpty()) {
                     EzChestShop.getScheduler().runTaskLater(EzChestShop.getPlugin(), () -> {
-                        event.getPlayer().spigot().sendMessage(lm.overlappingItemsNotification(overlappingItems));
+                        me.deadlight.ezchestshop.utils.CoreChat.send(event.getPlayer(), lm.overlappingItemsNotification(overlappingItems));
                     }, 10l);
                 }
             }
