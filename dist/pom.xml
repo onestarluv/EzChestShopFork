@@ -17,6 +17,8 @@
 
     <description>한국어 상자 상점, 디스플레이 엔티티 및 Kokonut-Core 별명 연동</description>
     <properties>
+        <!-- 테스트 서버 plugins 폴더 (-Ddeploy.dir=... 로 변경 가능) -->
+        <deploy.dir>D:/egoverse/home1/plugins</deploy.dir>
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -65,7 +67,21 @@
                         <phase>package</phase>
                         <goals><goal>copy-resources</goal></goals>
                         <configuration>
-                            <outputDirectory>${project.basedir}/../../core/plugin</outputDirectory>
+                            <outputDirectory>${project.basedir}/../../plugin</outputDirectory>
+                            <overwrite>true</overwrite>
+                            <resources><resource>
+                                <directory>${project.build.directory}</directory>
+                                <filtering>false</filtering>
+                                <includes><include>${project.build.finalName}.jar</include></includes>
+                            </resource></resources>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>deploy-to-test-server</id>
+                        <phase>package</phase>
+                        <goals><goal>copy-resources</goal></goals>
+                        <configuration>
+                            <outputDirectory>${deploy.dir}</outputDirectory>
                             <overwrite>true</overwrite>
                             <resources><resource>
                                 <directory>${project.build.directory}</directory>

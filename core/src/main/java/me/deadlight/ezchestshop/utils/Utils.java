@@ -563,8 +563,10 @@ public class Utils {
     // Only maximum-count labels use this snapshot. Purchases still use authoritative Vault operations.
     private static double displayBalance(OfflinePlayer player) {
         var economy = EzChestShop.getEconomy();
-        if (economy instanceof kr.gomsv.kokonutCore.api.currency.vault.KokonutVaultEconomy core)
-            return core.getDisplayBalance(player.getUniqueId());
+        if (economy instanceof kr.gomsv.kokonutCore.api.currency.SilverCurrencyService)
+            // Non-blocking shared Core snapshot; NaN shows "…" while it loads.
+            return kr.gomsv.kokonutCore.api.util.CurrencyUtil.snapshot(player.getUniqueId())
+                    .map(kr.gomsv.kokonutCore.api.currency.CurrencyAccount::silver).orElse(Double.NaN);
         return economy.getBalance(player);
     }
     public static String calculateBuyPossibleAmount(OfflinePlayer offlinePlayer, ItemStack[] playerInventory,
