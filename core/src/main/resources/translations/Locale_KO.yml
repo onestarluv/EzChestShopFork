@@ -56,12 +56,12 @@ settings:
     changePrices:
       Title: '&e구매·판매 가격'
       Lore: ['&c왼쪽 클릭: 판매 가격 변경', '&a오른쪽 클릭: 구매 가격 변경']
-      SignPlaceholderBuy: ['', '&a^^ 구매 가격 ^^', '&7새 구매 가격을', '&7입력하세요.']
-      SignPlaceholderSell: ['', '&c^^ 판매 가격 ^^', '&7새 판매 가격을', '&7입력하세요.']
+      SignPlaceholderBuy: ['', '&a^^ 구매 가격 ^^', '&7새 구매 가격을', '&7입력하십시오.']
+      SignPlaceholderSell: ['', '&c^^ 판매 가격 ^^', '&7새 판매 가격을', '&7입력하십시오.']
     hologramMessage:
       Title: '&e상자 위 문구 설정'
       Lore: ['&c왼쪽 클릭: 문구 추가', '&a오른쪽 클릭: 문구 관리', '&8사용 가능한 줄: %lineNumbers%', '<ifhasmax>&8문구를 %messagesleft%개 더 추가할 수 있습니다.</ifhasmax>']
-      LoreMaxReached: ['&c최대 %maxLines%줄까지 사용할 수 있습니다.', '&7클릭하여 기존 문구를 관리하세요.']
+      LoreMaxReached: ['&c최대 %maxLines%줄까지 사용할 수 있습니다.', '&7클릭하여 기존 문구를 관리하십시오.']
       LoreEdit: ['&c왼쪽 클릭: 문구 수정', '&a오른쪽 클릭: 문구 관리', '&8사용 가능한 줄: %lineNumbers%', '<ifhasmax>&8문구를 %messagesleft%개 더 추가할 수 있습니다.</ifhasmax>']
       SignPlaceholderTexts: '###############'
     other:
@@ -78,8 +78,8 @@ settings:
       MessageOn: '&7판매 차단: &a켜짐'
       MessageOff: '&7판매 차단: &c꺼짐'
     shopAdmins:
-      addingAdminWaiting: '&e추가할 관리자의 계정명 또는 별명을 채팅에 입력하세요.'
-      removingAdminWaiting: '&e제거할 관리자의 계정명 또는 별명을 채팅에 입력하세요.'
+      addingAdminWaiting: '&e추가할 관리자의 계정명 또는 별명을 채팅에 입력하십시오.'
+      removingAdminWaiting: '&e제거할 관리자의 계정명 또는 별명을 채팅에 입력하십시오.'
       selfAdmin: '&c자신은 관리자 목록에 추가하거나 제거할 수 없습니다.'
       sucAdminAdded: '&e%player%님을 &a관리자로 추가했습니다.'
       alreadyAdmin: '&c이미 등록된 관리자입니다.'
@@ -120,7 +120,7 @@ customMessageManager:
       Lore: ['&7위치: &eX:%x%, Y:%y%, Z:%z%', '', '&e상자 위 문구:', '&7%hologram-messages%', '', '&c왼쪽 클릭: 문구 삭제', '&a오른쪽 클릭: 문구 수정']
     confirmDelete:
       Title: '&c삭제하시겠습니까?'
-      Lore: ['&7이 문구를 삭제합니다.', '&7삭제 후에는 되돌릴 수 없습니다.', '&c클릭하여 삭제하세요.']
+      Lore: ['&7이 문구를 삭제합니다.', '&7삭제 후에는 되돌릴 수 없습니다.', '&c클릭하여 삭제하십시오.']
     backToCustomMessageManager:
       Title: '&e문구 관리로 돌아가기'
       Lore: []
@@ -131,13 +131,13 @@ customBuySell:
   gui-customAmountSign-title: '&e수량 지정 거래'
   gui-customAmountSign-lore: ['&7원하는 수량만큼 거래합니다.', '&c왼쪽 클릭: 판매', '&a오른쪽 클릭: 구매', '&7최대 판매: &e%sellcount%개', '&7최대 구매: &e%buycount%개']
   signEditorGui:
-    buy: ['&a^^ 최대 %max%개 ^^', '&b구매할 수량을', '&b입력하세요.']
-    sell: ['&c^^ 최대 %max%개 ^^', '&b판매할 수량을', '&b입력하세요.']
+    buy: ['&a^^ 최대 %max%개 ^^', '&b구매할 수량을', '&b입력하십시오.']
+    sell: ['&c^^ 최대 %max%개 ^^', '&b판매할 수량을', '&b입력하십시오.']
   errors:
     buyingIsDisabled: '&c이 상점에서는 구매할 수 없습니다.'
     sellingIsDisabled: '&c이 상점에는 판매할 수 없습니다.'
-    wrongInput: '&c올바른 숫자를 입력하세요. 너무 큰 수는 사용할 수 없습니다.'
-    enterTheAmount: '&e표지판에 원하는 수량을 입력하세요.'
+    wrongInput: '&c올바른 숫자를 입력하십시오. 너무 큰 수는 사용할 수 없습니다.'
+    enterTheAmount: '&e표지판에 원하는 수량을 입력하십시오.'
     unsupportedInteger: '&c수량은 1 이상이어야 합니다.'
 shop-messages:
   successful-buy: '&a아이템을 &e%price% %currency%&a에 구매했습니다.'
@@ -149,7 +149,7 @@ shop-messages:
   notenoughitemtosell: '&c판매할 아이템이 부족합니다.'
   chestisFull: '&c상자에 빈 공간이 없습니다.'
   selftransaction: '&c자신의 상점에서는 거래할 수 없습니다.'
-  openingShopProblem: '&c상점을 열지 못했습니다. 관리자에게 문의하세요.'
+  openingShopProblem: '&c상점을 열지 못했습니다. 관리자에게 문의하십시오.'
   joinEmptyShopActionBar: '&b주변에 재고가 없는 내 상점이 &c%emptyCount%개 &b있습니다.'
 command-messages:
   negativeprice: '&c가격은 0 이상이어야 합니다.'
@@ -174,13 +174,13 @@ command-messages:
     - '&7/상점관리 명령설정 &8- &7거래 시 실행할 명령어 관리'
   alreadyashop: '&c이미 상점으로 등록된 상자입니다.'
   shopcreated: '&a상점을 생성했습니다.'
-  holdsomething: '&c판매할 아이템을 주 손에 들어 주세요.'
+  holdsomething: '&c판매할 아이템을 주 손에 들어 주십시오.'
   notallowdtocreate: '&c이 위치에서는 상점을 생성하거나 삭제할 수 없습니다.'
-  notchest: '&c지원하는 상자를 바라봐 주세요.'
-  lookatchest: '&c상자를 바라봐 주세요.'
+  notchest: '&c지원하는 상자를 바라봐 주십시오.'
+  lookatchest: '&c상자를 바라봐 주십시오.'
   csremoved: '&e상점을 삭제했습니다.'
   notowner: '&c이 상점의 주인이 아닙니다.'
-  notachestorcs: '&c상자로 만든 상점을 바라봐 주세요.'
+  notachestorcs: '&c상자로 만든 상점을 바라봐 주십시오.'
   maxShopLimitReached: '&c상점 개수 제한에 도달했습니다: %shoplimit%개'
   buypriceGreaterThanSellRequired: '&c구매 가격은 판매 가격보다 높아야 합니다.'
   invalidShopItem: '&c이 아이템으로는 상점을 만들 수 없습니다.'

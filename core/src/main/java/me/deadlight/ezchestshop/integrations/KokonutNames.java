@@ -27,7 +27,7 @@ public final class KokonutNames {
             findNickname = api.getMethod("findNicknameByUuid", UUID.class);
             EzChestShop.getPlugin().getLogger().info("Kokonut-Core 별명 입력 연동을 활성화했습니다.");
         } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Kokonut-Core의 별명 API를 찾을 수 없습니다. 코어 버전을 확인하세요.", e);
+            throw new IllegalStateException("Kokonut-Core의 별명 API를 찾을 수 없습니다. 코어 버전을 확인하십시오.", e);
         }
     }
     @SuppressWarnings("unchecked")

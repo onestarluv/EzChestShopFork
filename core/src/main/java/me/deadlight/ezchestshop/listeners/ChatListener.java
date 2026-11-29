@@ -42,7 +42,7 @@ public class ChatListener implements Listener {
             target = me.deadlight.ezchestshop.integrations.KokonutNames.resolve(event.getMessage()).orElse(null);
         } catch (RuntimeException e) {
             EzChestShop.getPlugin().getLogger().log(java.util.logging.Level.SEVERE, "별명 조회에 실패했습니다.", e);
-            EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, "§c별명을 조회하지 못했습니다. 잠시 후 다시 시도하세요."), 0);
+            EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, "§c별명을 조회하지 못했습니다. 잠시 후 다시 시도하십시오."), 0);
             return;
         }
         EzChestShop.getScheduler().scheduleSyncDelayedTask(() -> {

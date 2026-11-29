@@ -87,7 +87,7 @@ public final class EzChestShop extends JavaPlugin {
             Config.useXP = true;
             logConsole(
             "&c[&ekokonut_chestshop&c] &4Vault 또는 경제 플러그인이 없어 경험치 경제로 전환합니다. " +
-                "&e화폐 거래를 사용하려면 Vault와 경제 플러그인을 설치하세요.");
+                "&e화폐 거래를 사용하려면 Vault와 경제 플러그인을 설치하십시오.");
 //            Bukkit.getPluginManager().disablePlugin(this);
 //            return;
         }

@@ -208,7 +208,7 @@ public class GuiEditorGUI {
             fillerItem.setItemMeta(materialMeta);
         }
         ItemMeta fillerMeta = fillerItem.getItemMeta();
-        fillerMeta.setLore(Arrays.asList(ChatColor.GRAY + "- F 키: 항목 추가", ChatColor.GRAY + "  새 항목을 선택하세요."));
+        fillerMeta.setLore(Arrays.asList(ChatColor.GRAY + "- F 키: 항목 추가", ChatColor.GRAY + "  새 항목을 선택하십시오."));
         fillerItem.setItemMeta(fillerMeta);
         GuiItem fillerModified = new GuiItem(fillerItem, event -> event.setCancelled(true));
         gui.getFiller().fill(fillerModified);
@@ -246,7 +246,7 @@ public class GuiEditorGUI {
                 meta.setLore(Arrays.asList(ChatColor.GRAY + "- 왼쪽 클릭: 항목 편집", ChatColor.GRAY + "  항목 설정을 엽니다.",
                         ChatColor.GRAY + "- Q 키: 항목 제거", ChatColor.GRAY + "- Shift 클릭: 이동 시작",
                         ChatColor.GRAY + "  다시 클릭하여 배치합니다.", ChatColor.GRAY + "- F 키: 항목 추가",
-                        ChatColor.GRAY + "  새 항목을 선택하세요."));
+                        ChatColor.GRAY + "  새 항목을 선택하십시오."));
                 item.setItemMeta(meta);
                 gui.setItem(cgi.getSlot(), new GuiItem(item, event -> {
                     event.setCancelled(true);
@@ -279,7 +279,7 @@ public class GuiEditorGUI {
                 meta.setLore(Arrays.asList(ChatColor.GRAY + "- 왼쪽 클릭: 항목 편집", ChatColor.GRAY + "  항목 설정을 엽니다.",
                         ChatColor.GRAY + "- Q 키: 항목 제거", ChatColor.GRAY + "- Shift 클릭: 이동 시작",
                         ChatColor.GRAY + "  다시 클릭하여 배치합니다.", ChatColor.GRAY + "- F 키: 항목 추가",
-                        ChatColor.GRAY + "  새 항목을 선택하세요."));
+                        ChatColor.GRAY + "  새 항목을 선택하십시오."));
                 item.setItemMeta(meta);
                 gui.setItem(cgi.getSlot(), new GuiItem(item, event -> {
                     event.setCancelled(true);
@@ -327,7 +327,7 @@ public class GuiEditorGUI {
                 lore.addAll(Arrays.asList(ChatColor.GRAY + "- 왼쪽 클릭: 항목 편집", ChatColor.GRAY + "  항목 설정을 엽니다.",
                         ChatColor.GRAY + "- Q 키: 항목 제거", ChatColor.GRAY + "- Shift 클릭: 이동 시작",
                         ChatColor.GRAY + "  다시 클릭하여 배치합니다.", ChatColor.GRAY + "- F 키: 항목 추가",
-                        ChatColor.GRAY + "  새 항목을 선택하세요."));
+                        ChatColor.GRAY + "  새 항목을 선택하십시오."));
                 meta.setLore(lore);
                 item.setItemMeta(meta);
                 gui.setItem(slot, new GuiItem(item, event -> {
@@ -419,9 +419,9 @@ public class GuiEditorGUI {
         materialLore.add(ChatColor.GRAY + "아이템 종류: " + ChatColor.YELLOW + material.getType().toString());
         materialLore.add(ChatColor.GRAY + "수량: " + ChatColor.YELLOW + material.getAmount());
         if (guiItemSelector.containsKey(player)) {
-            materialLore.add(ChatColor.GRAY + "클릭하여 변경하세요!");
+            materialLore.add(ChatColor.GRAY + "클릭하여 변경하십시오!");
         } else {
-            materialLore.add(ChatColor.GREEN + "클릭하여 선택하세요!");
+            materialLore.add(ChatColor.GREEN + "클릭하여 선택하십시오!");
         }
         if (item.equals("background")) {
             materialLore.add(ChatColor.GRAY + "Q 키로 기본 배경과");

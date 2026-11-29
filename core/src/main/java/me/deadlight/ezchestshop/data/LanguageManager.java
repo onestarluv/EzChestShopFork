@@ -603,7 +603,7 @@ public class LanguageManager {
         if (player.isOp() || player.hasPermission("ecs.admin")) {
             compb.append(" [관리자 안내]").color(net.md_5.bungee.api.ChatColor.RED)
                     .event(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                            new ComponentBuilder("이 위치의 블록 파괴 권한과 WorldGuard 상점 플래그를 확인하세요.\n스폰 보호나 다른 보호 플러그인이 상점 생성을 막을 수 있습니다.").create()));
+                            new ComponentBuilder("이 위치의 블록 파괴 권한과 WorldGuard 상점 플래그를 확인하십시오.\n스폰 보호나 다른 보호 플러그인이 상점 생성을 막을 수 있습니다.").create()));
         }
         return compb.create();
     }

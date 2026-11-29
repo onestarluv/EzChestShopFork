@@ -329,7 +329,7 @@ public class ShopCommandManager {
                         Utils.getFinalItemName(shop.getShopItem()) + "\n").color(ChatColor.YELLOW);
 
         compb.append(
-                "명령어를 실행할 거래 유형을 선택하세요.\n",
+                "명령어를 실행할 거래 유형을 선택하십시오.\n",
                 ComponentBuilder.FormatRetention.NONE).color(ChatColor.GRAY);
         for (int i = 0; i < ShopAction.values().length; i++) {
             ShopAction action = ShopAction.values()[i];
@@ -362,8 +362,8 @@ public class ShopCommandManager {
         if (shop == null) return;
         compb.append("\n----------------------------------------------------\n").color(ChatColor.YELLOW);
         compb.append(
-                "옵션을 선택하세요. *는 항상 실행됩니다. " +
-                        "구매·판매 옵션에는 거래 수량을 숫자로 입력하세요.\n",
+                "옵션을 선택하십시오. *는 항상 실행됩니다. " +
+                        "구매·판매 옵션에는 거래 수량을 숫자로 입력하십시오.\n",
                 ComponentBuilder.FormatRetention.NONE).color(ChatColor.GRAY);
         compb.append("옵션 편집: " + (shop.getSettings().isAdminshop() ? "관리자 " : "") + "상점 아이템: " +
                 Utils.getFinalItemName(shop.getShopItem()) + "\n").color(ChatColor.YELLOW);
@@ -420,7 +420,7 @@ public class ShopCommandManager {
         compb.append("편집: " + me.deadlight.ezchestshop.commands.KoreanCommand.korean(action.name()) + (option != null ? " " + option : "") + " 명령어 / " + (shop.getSettings().isAdminshop() ? "관리자 " : "") + "상점 아이템: " +
                 Utils.getFinalItemName(shop.getShopItem()) + "\n").color(ChatColor.YELLOW);
         compb.append(
-                "거래 명령어를 추가·수정·삭제합니다. 긴 명령어는 shopCommands.yml에서 편집하세요.\n",
+                "거래 명령어를 추가·수정·삭제합니다. 긴 명령어는 shopCommands.yml에서 편집하십시오.\n",
                 ComponentBuilder.FormatRetention.NONE).color(ChatColor.GRAY);
         final String finalOption = option; // required for the lambda expression below.
         List<ShopCommandManager.ShopCommandEntry> entries = cmdsAtLoc.entries.stream().filter(entry -> action == entry.action &&

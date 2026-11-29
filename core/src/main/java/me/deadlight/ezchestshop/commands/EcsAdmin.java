@@ -139,7 +139,7 @@ public class EcsAdmin implements CommandExecutor, TabCompleter {
                         new GuiEditorGUI().showGuiEditorOverview(player);
                     } else if (firstarg.equalsIgnoreCase("shop-commands")) {
                         if (!Config.shopCommandsEnabled) {
-                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.RED +  "설정 파일에서 이 기능을 활성화하세요!");
+                            kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, ChatColor.RED +  "설정 파일에서 이 기능을 활성화하십시오!");
                             return false;
                         }
                         if (args.length == 1) {
