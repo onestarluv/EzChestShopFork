@@ -208,7 +208,7 @@ public class MainCommands implements CommandExecutor, TabCompleter {
                                                     .collect(Collectors.toList());
                                         }
                                         String[] last = args[3].split(",");
-                                        List<String> online = Bukkit.getOnlinePlayers().stream().filter(p -> !player.getUniqueId().equals(p.getUniqueId())).map(HumanEntity::getName).collect(Collectors.toList());
+                                        List<String> online = Bukkit.getOnlinePlayers().stream().filter(p -> !player.getUniqueId().equals(p.getUniqueId())).map(p -> me.deadlight.ezchestshop.integrations.KokonutNames.display(p)).collect(Collectors.toList());
                                         online.removeAll(Arrays.asList(last));
                                         online.removeAll(adminList);
 

@@ -36,7 +36,7 @@ public class AdminShopGUI {
         LanguageManager lm = new LanguageManager();
         OfflinePlayer offlinePlayerOwner = Bukkit.getOfflinePlayer(UUID
                 .fromString(data.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)));
-        String shopOwner = offlinePlayerOwner.getName();
+        String shopOwner = me.deadlight.ezchestshop.integrations.KokonutNames.displayOrNull(offlinePlayerOwner);
         if (shopOwner == null) {
             boolean result = Utils.reInstallNamespacedKeyValues(data, containerBlock.getLocation());
             if (!result) {
@@ -45,7 +45,7 @@ public class AdminShopGUI {
             }
             containerBlock.getState().update();
             EzShop shop = ShopContainer.getShop(containerBlock.getLocation());
-            shopOwner = Bukkit.getOfflinePlayer(shop.getOwnerID()).getName();
+            shopOwner = me.deadlight.ezchestshop.integrations.KokonutNames.displayOrNull(shop.getOwnerID());
             if (shopOwner == null) {
                 kr.gomsv.kokonutCore.api.util.MessageUtil.send(player, lm.chestShopProblem());
                 System.out.println(

@@ -79,7 +79,7 @@ public class PlayerLookingAtChestShop implements Listener {
                         boolean is_dsell = rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"),
                                 PersistentDataType.INTEGER) == 1;
                         OfflinePlayer offlinePlayerOwner = Bukkit.getOfflinePlayer(UUID.fromString(rightone.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)));
-                        String shopOwner = offlinePlayerOwner.getName();
+                        String shopOwner = me.deadlight.ezchestshop.integrations.KokonutNames.displayOrNull(offlinePlayerOwner);
                         if (shopOwner == null) {
                             shopOwner = ChatColor.RED + "Error";
                         }
@@ -114,7 +114,7 @@ public class PlayerLookingAtChestShop implements Listener {
                         boolean is_dsell = container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("dsell"),
                                 PersistentDataType.INTEGER) == 1;
                         OfflinePlayer offlinePlayerOwner = Bukkit.getOfflinePlayer(UUID.fromString(container.get(me.deadlight.ezchestshop.utils.ShopKeys.key("owner"), PersistentDataType.STRING)));
-                        String shopOwner = offlinePlayerOwner.getName();
+                        String shopOwner = me.deadlight.ezchestshop.integrations.KokonutNames.displayOrNull(offlinePlayerOwner);
                         if (shopOwner == null) {
                             shopOwner = ChatColor.RED + "Error";
                         }

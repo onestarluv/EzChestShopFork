@@ -89,7 +89,7 @@ public class ShopHologram {
             textReplacements.put("%buy%", Utils.formatNumber(shop.getBuyPrice(), Utils.FormatType.HOLOGRAM));
             textReplacements.put("%sell%", Utils.formatNumber(shop.getSellPrice(), Utils.FormatType.HOLOGRAM));
             textReplacements.put("%currency%", Config.currency);
-            textReplacements.put("%owner%", Bukkit.getOfflinePlayer(shop.getOwnerID()).getName());
+            textReplacements.put("%owner%", me.deadlight.ezchestshop.integrations.KokonutNames.display(shop.getOwnerID()));
             textReplacements.put("%maxbuy%", possibleCounts.get(0));
             textReplacements.put("%maxsell%", possibleCounts.get(1));
             textReplacements.put("%maxStackSize%", shop.getShopItem().getMaxStackSize() + "");
@@ -432,7 +432,7 @@ public class ShopHologram {
         PlayerBlockBoundHologram playerHolo = blockHolo.getPlayerHologram(player);
         if (playerHolo != null) {
             shop = ShopContainer.getShop(location);
-            playerHolo.updateTextReplacement("%owner%", Bukkit.getOfflinePlayer(shop.getOwnerID()).getName(), true, true);
+            playerHolo.updateTextReplacement("%owner%", me.deadlight.ezchestshop.integrations.KokonutNames.display(shop.getOwnerID()), true, true);
         }
     }
 

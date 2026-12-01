@@ -30,6 +30,36 @@ public final class KokonutNames {
             throw new IllegalStateException("Kokonut-Core의 별명 API를 찾을 수 없습니다. 코어 버전을 확인하십시오.", e);
         }
     }
+    /**
+     * 화면에 보일 이름(블로킹 없음): Kokonut-Core 캐시의 별명, 없거나 아직 불러오는 중이면 계정명, 그것도 없으면 "알 수 없음".
+     * 상점 주인·손님 이름을 보여 줄 때 getName() 대신 쓴다.
+     */
+    public static String display(OfflinePlayer player) {
+        if (player == null) return "알 수 없음";
+        String account = player.getName() == null ? "알 수 없음" : player.getName();
+        try {
+            Optional<String> cached = kr.gomsv.kokonutCore.api.util.ServerNicknameUtil.cachedNickname(player.getUniqueId());
+            return cached != null && cached.isPresent() ? cached.get() : account;
+        } catch (LinkageError olderCore) {
+            return account;
+        }
+    }
+
+    /** Like {@link #display(OfflinePlayer)} but {@code null} when the account name is unknown (상점 데이터 손상 판정용). */
+    public static String displayOrNull(OfflinePlayer player) {
+        return player == null || player.getName() == null ? null : display(player);
+    }
+
+    /** {@link #displayOrNull(OfflinePlayer)} by UUID. */
+    public static String displayOrNull(UUID id) {
+        return id == null ? null : displayOrNull(Bukkit.getOfflinePlayer(id));
+    }
+
+    /** {@link #display(OfflinePlayer)} by UUID. */
+    public static String display(UUID id) {
+        return id == null ? "알 수 없음" : display(Bukkit.getOfflinePlayer(id));
+    }
+
     @SuppressWarnings("unchecked")
     public static Optional<OfflinePlayer> resolve(String identifier) {
         if (identifier == null || identifier.isBlank()) return Optional.empty();

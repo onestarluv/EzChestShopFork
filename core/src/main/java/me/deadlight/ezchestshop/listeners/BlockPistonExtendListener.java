@@ -184,7 +184,7 @@ public class BlockPistonExtendListener implements Listener {
 
     private ItemMeta addLore(ItemMeta meta, PersistentDataContainer container) {
         if (Config.settings_add_shulkershop_lore) {
-            List<String> nlore = lm.shulkerboxLore(Bukkit.getOfflinePlayer(UUID.fromString(getContainerString(container, "owner"))).getName(),
+            List<String> nlore = lm.shulkerboxLore(me.deadlight.ezchestshop.integrations.KokonutNames.display(UUID.fromString(getContainerString(container, "owner"))),
                     Utils.getFinalItemName(Utils.decodeItem(getContainerString(container, "item"))),
                     getContainerDouble(container, "buy"),
                     getContainerDouble(container, "sell"));
